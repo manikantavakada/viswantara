@@ -70,7 +70,6 @@ header.over-field .quote:hover{background:var(--gold)}
 .motion-frame{position:relative;overflow:hidden;background:var(--green)}
 .motion-frame video{aspect-ratio:4/3;width:100%;object-fit:cover}
 .story .motion-frame video{aspect-ratio:1/1.08}
-.film-toggle{position:absolute;bottom:18px;right:18px;border-radius:50%;background:#0a281ebf;color:white;border:1px solid #fff9;width:44px;height:44px}
 .storefront .story{padding-top:0;border:0}
 .storefront .editorial+.story{padding-top:6vw}
 .storefront .steps{background:#ede9da}

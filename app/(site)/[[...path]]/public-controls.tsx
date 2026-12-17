@@ -55,29 +55,11 @@ export function PublicControls({marks}:{marks:string[][]}) {
     const playback = new IntersectionObserver(entries=>{
       for(const entry of entries) {
         const video=entry.target as HTMLVideoElement
-        if(entry.isIntersecting && !reduced.matches && !video.dataset.stopped) void video.play().catch(()=>{})
+        if(entry.isIntersecting && !reduced.matches) void video.play().catch(()=>{})
         else video.pause()
       }
     },{threshold:.15})
-    films.forEach(video=>{
-      const toggle=video.nextElementSibling as HTMLButtonElement
-      const sync=()=>{
-        toggle.textContent=video.paused?'▷':'Ⅱ'
-        toggle.setAttribute('aria-label',video.paused?'Play animation':'Pause animation')
-      }
-      video.addEventListener('play',sync,options)
-      video.addEventListener('pause',sync,options)
-      toggle.addEventListener('click',()=>{
-        if(video.paused) {
-          delete video.dataset.stopped
-          void video.play().catch(()=>{})
-        } else {
-          video.dataset.stopped='true'
-          video.pause()
-        }
-      },options)
-      playback.observe(video)
-    })
+    films.forEach(video=>playback.observe(video))
     reduced.addEventListener('change',()=>{
       if(reduced.matches) films.forEach(video=>video.pause())
     },options)

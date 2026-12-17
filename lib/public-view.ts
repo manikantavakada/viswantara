@@ -31,10 +31,10 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
  <svg width="39" height="44" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 2Q12 7 4 8v12q0 13 16 21 16-8 16-21V8Q27 7 20 2Z"/><path d="m12 21 6 6 11-13"/></svg>
  <div><strong>Quality assured</strong><small>Strict export compliance</small></div></div>
  ${marks.map(([src,name])=>`<div>${picture(src,name+' mark',128,true)}<b>${name}</b></div>`).join('')}</a>`
- const motion = (name:'routes'|'grains',alt:string) => `<div class="motion-frame">
-   <video muted playsinline loop preload="none" aria-label="${alt}" poster="/motion/${name}.webp" src="/motion/${name}.mp4"></video>
-   <button class="film-toggle" aria-label="Play animation">▷</button></div>`
- const destinations = `<section class="world dark">${motion('routes','Illustrated trade routes from India')}
+ const destinations = `<section class="world dark">
+   <div class="motion-frame">
+     <video muted playsinline loop preload="none" aria-label="Illustrated trade routes from India" poster="/motion/routes.webp" src="/motion/routes.mp4"></video>
+   </div>
    <div>${heading('Global markets',`From India to <i>${countries.length} markets.</i>`)}
    <div class="countries">${Object.entries(regions).map(([region,list])=>`<details open><summary>${region}</summary><p>${list.join(' · ')}</p></details>`).join('')}</div>
    ${page==='markets'?button('Partner With Us'):line('Explore global markets','markets')}</div></section>`

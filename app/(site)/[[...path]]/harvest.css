@@ -224,8 +224,8 @@ header.site-head .quote:hover,.storefront .button:hover{background:#ba3823;color
 
 /* A compact markets overview keeps the globe and destinations together. */
 .storefront .world{padding:clamp(32px,3vw,54px) clamp(28px,4vw,72px);gap:clamp(28px,4vw,72px);grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
-.storefront .world .motion-frame{width:100%;max-width:540px;justify-self:center}
-.storefront .world .motion-frame video{display:block;aspect-ratio:1.35;object-fit:cover}
+.storefront .world .motion-frame{width:100%;max-width:540px;justify-self:center;background:transparent;border:0;border-radius:0;box-shadow:none}
+.storefront .world .motion-frame video{display:block;aspect-ratio:1.35;object-fit:cover;mask-image:radial-gradient(ellipse closest-side,black 84%,transparent 100%)}
 .storefront .world h2{font-size:clamp(42px,4vw,66px);margin:12px 0 18px}
 .storefront .world .countries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;margin:16px 0 20px}
 .storefront .world .countries details{padding:9px 0}
