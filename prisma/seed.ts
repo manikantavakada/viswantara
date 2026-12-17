@@ -55,7 +55,10 @@ async function seed() {
   }
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase()
   const password = process.env.ADMIN_PASSWORD
-  if (!email || !password || password.length < 12) throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD (12 or more characters).')
+  if (!email || !password || password.length < 12) {
+    console.warn('ADMIN_EMAIL/ADMIN_PASSWORD not configured; skipping admin seed.')
+    return
+  }
   if (!await db.admin.findUnique({where:{email}})) {
     await db.admin.create({data:{email,passwordHash:await passwordHash(password)}})
   }
