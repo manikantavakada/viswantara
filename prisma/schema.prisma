@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Admin {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  sessions     Session[]
+}
+
+model Session {
+  digest    String   @id
+  adminId   String
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String
+  image       String
+  visible     Boolean   @default(true)
+  seoTitle    String    @default("")
+  seoDescription String @default("")
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Product {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  categoryId  String
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  name        String
+  description String
+  images      String[]
+  origin      String
+  grade       String
+  packaging   String
+  minimum     String
+  shelfLife   String
+  specs       Json      @default("{}")
+  featured    Boolean   @default(false)
+  visible     Boolean   @default(true)
+  seoTitle    String    @default("")
+  seoDescription String @default("")
+  createdAt   DateTime  @default(now())
+
+  @@index([categoryId])
+}
+
+model Certificate {
+  id          String @id @default(cuid())
+  name        String @unique
+  description String
+  image       String
+  position    Int    @default(0)
+}
+
+model Media {
+  url       String   @id
+  name      String
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  key   String @id
+  value String
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+model Enquiry {
+  id          String        @id @default(cuid())
+  name        String
+  company     String
+  email       String
+  phone       String
+  country     String
+  product     String
+  quantity    String
+  message     String
+  status      EnquiryStatus @default(NEW)
+  createdAt   DateTime      @default(now())
+  notifiedAt  DateTime?
+
+  @@index([status, createdAt])
+}
+
+model RateLimit {
+  key       String   @id
+  count     Int      @default(1)
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}

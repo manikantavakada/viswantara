@@ -1,0 +1,120 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+
+export function PublicControls({marks}:{marks:string[][]}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [mark,setMark] = useState<number|null>(null)
+  useEffect(()=>{
+    let slide = 0
+    const controller = new AbortController()
+    const options = {signal:controller.signal}
+    const menu = document.querySelector<HTMLButtonElement>('.menu')
+    menu?.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true')),options)
+    document.addEventListener('keydown',event=>{
+      if (event.key==='Escape' && menu?.getAttribute('aria-expanded')==='true') {
+        menu.setAttribute('aria-expanded','false')
+        menu.focus()
+      }
+    },options)
+    const prints = document.querySelectorAll<HTMLElement>('.print')
+    const selectors = document.querySelectorAll<HTMLButtonElement>('.photo-select button')
+    function showPhoto(index:number) {
+      slide = (index + prints.length) % prints.length
+      prints.forEach((photo,i)=>{
+        photo.dataset.rank = String((i-slide+prints.length)%prints.length)
+        photo.setAttribute('aria-hidden',String(i!==slide))
+        selectors[i].setAttribute('aria-pressed',String(i===slide))
+      })
+    }
+    selectors.forEach((button,index)=>button.addEventListener('click',()=>showPhoto(index),options))
+    const stack = document.querySelector<HTMLElement>('.prints')
+    let startX=0
+    stack?.addEventListener('pointerdown',event=>{
+      startX=event.clientX
+      stack.setPointerCapture(event.pointerId)
+    },options)
+    stack?.addEventListener('pointerup',event=>{
+      if(stack.hasPointerCapture(event.pointerId)) showPhoto(slide+(event.clientX-startX>35?-1:1))
+    },options)
+    document.querySelectorAll<HTMLButtonElement>('[data-mark]').forEach(button=>button.addEventListener('click',()=>{
+      setMark(Number(button.dataset.mark))
+      dialog.current?.showModal()
+    },options))
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const heroTimer = window.setInterval(()=>{
+      if(prints.length && !reduced.matches && !document.hidden && !document.querySelector('.album:hover') && !document.querySelector('.album:focus-within')) showPhoto(slide+1)
+    },2000)
+    const header=document.querySelector('header')
+    function updateScroll() {
+      header?.classList.toggle('solid',window.scrollY>36)
+    }
+    updateScroll()
+    window.addEventListener('scroll',updateScroll,{...options,passive:true})
+    const films=document.querySelectorAll<HTMLVideoElement>('.motion-frame video')
+    const playback = new IntersectionObserver(entries=>{
+      for(const entry of entries) {
+        const video=entry.target as HTMLVideoElement
+        if(entry.isIntersecting && !reduced.matches && !video.dataset.stopped) void video.play().catch(()=>{})
+        else video.pause()
+      }
+    },{threshold:.15})
+    films.forEach(video=>{
+      const toggle=video.nextElementSibling as HTMLButtonElement
+      const sync=()=>{
+        toggle.textContent=video.paused?'▷':'Ⅱ'
+        toggle.setAttribute('aria-label',video.paused?'Play animation':'Pause animation')
+      }
+      video.addEventListener('play',sync,options)
+      video.addEventListener('pause',sync,options)
+      toggle.addEventListener('click',()=>{
+        if(video.paused) {
+          delete video.dataset.stopped
+          void video.play().catch(()=>{})
+        } else {
+          video.dataset.stopped='true'
+          video.pause()
+        }
+      },options)
+      playback.observe(video)
+    })
+    reduced.addEventListener('change',()=>{
+      if(reduced.matches) films.forEach(video=>video.pause())
+    },options)
+    const animations:{revert():void}[]=[]
+    let observer:IntersectionObserver|undefined
+    if(!reduced.matches){
+      import('@/lib/anime.mjs').then(({animate,stagger})=>{
+        if(controller.signal.aborted) return
+        observer=new IntersectionObserver(entries=>{
+          for(const entry of entries) {
+            if(!entry.isIntersecting) continue
+            observer?.unobserve(entry.target)
+            const elements=Array.from(entry.target.children).filter(child=>child.tagName!=='SCRIPT')
+            if(elements.length) animations.push(animate(elements,{
+              opacity:[0,1],y:[35,0],ease:'outCubic',duration:800,delay:stagger(68)
+            }))
+          }
+        },{threshold:0,rootMargin:'0px 0px -3% 0px'})
+        document.querySelectorAll('.selection-list,.story,.world,.steps,.marks,.category-grid,.offering-grid,.cta,.footgrid,.product-specs').forEach(el=>{
+          if(el.getBoundingClientRect().top>window.innerHeight*.75) observer?.observe(el)
+        })
+      })
+    }
+    return ()=>{
+      window.clearInterval(heroTimer)
+      controller.abort()
+      observer?.disconnect()
+      playback.disconnect()
+      animations.forEach(animation=>animation.revert())
+    }
+  },[marks])
+  const selected = mark===null?undefined:marks[mark]
+  const decode = (value:string) => {
+    const entities:Record<string,string>={'&amp;':'&','&quot;':'"','&#39;':"'",'&lt;':'<','&gt;':'>'}
+    return value.replace(/&(amp|quot|#39|lt|gt);/g,entity=>entities[entity])
+  }
+  return <dialog ref={dialog} aria-label="Registration details"><button aria-label="Close" onClick={()=>dialog.current?.close()}>×</button>{selected&&<div>
+    <img src={decode(selected[0])} alt={decode(selected[1])}/><h3>{decode(selected[1])}</h3><p>{decode(selected[2])}</p><a className="line" href="/contact">Request documentation</a>
+  </div>}</dialog>
+}
