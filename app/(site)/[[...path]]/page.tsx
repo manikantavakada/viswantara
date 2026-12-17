@@ -38,7 +38,8 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   const title = item?.seoTitle || item?.name || (section==='home'?'Vishwvantara Exports':labels[section])
   const description = item?.seoDescription || item?.description || (section==='home'?data.content.heroDescription:
     labels[section]+' at Vishwvantara Exports, the Andhra Pradesh company behind Vishvanta.')
-  const image = product?.images[0] ?? category?.image ?? data.content.hero
+  const productImages=product&&Array.isArray(product.images)?product.images.filter((x):x is string=>typeof x==='string'):[]
+  const image = productImages[0] ?? category?.image ?? data.content.hero
   return {title,description,alternates:{canonical:path},openGraph:{title,description,url:path,images:[image]},twitter:{card:'summary_large_image',title,description,images:[image]}}
 }
 
@@ -46,6 +47,7 @@ export default async function PublicPage({params,searchParams}:Props) {
   const {data,section,page,product,category} = await resolve(params)
   const query = await searchParams
   const {content:c} = data
+  const productImages=product&&Array.isArray(product.images)?product.images.filter((x):x is string=>typeof x==='string'):[]
   for (const font of ['montserrat','hurricane','dm-sans']) {
     preload('/fonts/'+font+'.woff2',{as:'font',type:'font/woff2',crossOrigin:'anonymous'})
   }
@@ -53,7 +55,7 @@ export default async function PublicPage({params,searchParams}:Props) {
   const {html,marks} = renderPublic(data,page,typeof query.product==='string'?query.product:'',typeof query.result==='string'?query.result:'')
   const tel = (number:string) => number.replace(/[^+\d]/g,'')
   const structured = product ? {
-    '@context':'https://schema.org','@type':'Product',name:product.name,description:product.description,image:product.images.map(url=>new URL(url,siteUrl()).href),brand:{'@type':'Brand',name:'Vishvanta'},
+    '@context':'https://schema.org','@type':'Product',name:product.name,description:product.description,image:productImages.map(url=>new URL(url,siteUrl()).href),brand:{'@type':'Brand',name:'Vishvanta'},
   } : {
     '@context':'https://schema.org','@type':'Organization',name:'Vishwvantara Exports Private Limited',url:siteUrl().href,logo:new URL(c.logo,siteUrl()).href,email:c.email,telephone:c.phone,address:{'@type':'PostalAddress',streetAddress:c.address,addressCountry:'IN'},sameAs:[c.instagram,c.youtube,c.facebook],
   }

@@ -34,7 +34,8 @@ function Breadcrumb({category,product}:{category?:Category,product?:Product}) {
 }
 
 function ProductCard({product}:{product:Product}) {
-  const img=product.images[0]
+  const images=Array.isArray(product.images)?product.images.filter((x):x is string=>typeof x==='string'):[]
+  const img=images[0]
   return <article className="offering">
     <a className="offering-image" aria-label={'View '+product.name} href={productPath(product.slug)}>
       {img ? <Image src={img} alt={product.name} fill sizes="(max-width: 760px) 90vw, 30vw"/>:<Image src={categoryPhoto(product.category)} alt={product.category.name+" category photograph"} fill sizes="(max-width: 760px) 90vw, 30vw"/>}
@@ -76,6 +77,7 @@ function ProductGroups({products,category}:{products:Product[],category:Category
 
 export function Catalog({data,category,product}:{data:Data,category?:Category,product?:Product}) {
   if(product) {
+    const images=Array.isArray(product.images)?product.images.filter((x):x is string=>typeof x==='string'):[]
     const specifications = [
       ['Origin',product.origin],['Grade',product.grade],['Packaging',product.packaging],['Minimum order',product.minimum],['Shelf life',product.shelfLife],
       ...Object.entries(product.specs&&typeof product.specs==='object'&&!Array.isArray(product.specs)?product.specs:{}).filter(([,value])=>typeof value==='string'),
@@ -85,7 +87,7 @@ export function Catalog({data,category,product}:{data:Data,category?:Category,pr
     return <>
       <Breadcrumb category={product.category} product={product}/>
       <section className="product-feature">
-        <CatalogGallery name={product.name} images={product.images} reference={categoryPhoto(product.category)}/>
+        <CatalogGallery name={product.name} images={images} reference={categoryPhoto(product.category)}/>
         <div className="product-copy">
           <a className="label" href={categoryPath(product.category.slug)}>{product.category.name}</a>
           <h1>{product.name}</h1>

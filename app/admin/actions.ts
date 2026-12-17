@@ -3,7 +3,8 @@
 import { redirect } from 'next/navigation'
 import { Prisma } from '@prisma/client'
 import { z } from 'zod'
-import { v2 as cloudinary } from 'cloudinary'
+import { mkdir, writeFile } from 'node:fs/promises'
+import path from 'node:path'
 import sharp from 'sharp'
 import { db } from '@/lib/db'
 import { allowed, endSession, fingerprint, requireAdmin, startSession } from '@/lib/security'
@@ -128,7 +129,6 @@ export async function saveContent(form:FormData) {
 
 export async function upload(form:FormData) {
   await requireAdmin()
-  if (!process.env.CLOUDINARY_URL) redirect('/admin/media?result=storage')
   const file = form.get('file')
   if (!(file instanceof File) || !file.size || file.size>8*1024*1024) redirect('/admin/media?result=invalid')
   let failed = false
@@ -137,15 +137,13 @@ export async function upload(form:FormData) {
     const raw = Buffer.from(await file.arrayBuffer())
     if (video && raw.subarray(4,8).toString()!=='ftyp') throw new Error('Invalid MP4')
     const bytes = video ? raw : await sharp(raw,{limitInputPixels:25_000_000}).rotate().resize({width:2200,withoutEnlargement:true}).webp({quality:85}).toBuffer()
-    const response = await new Promise<{secure_url:string}>((resolve,reject)=>{
-      cloudinary.uploader.upload_stream({resource_type:video?'video':'image',format:video?'mp4':'webp',folder:'vishvanta'},(error,result)=>{
-        if(error||!result) reject(error??new Error('Upload failed'))
-        else resolve(result)
-      }).end(bytes)
-    })
-    const url = new URL(response.secure_url)
-    if (url.protocol!=='https:'||url.hostname!=='res.cloudinary.com') throw new Error('Invalid asset URL')
-    await db.media.create({data:{url:url.href,name:file.name.slice(0,180)}})
+    const extension = video ? 'mp4' : 'webp'
+    const filename = `${Date.now()}-${crypto.randomUUID()}.${extension}`
+    const uploadDir = process.env.UPLOAD_DIR ?? path.join(process.cwd(), 'public', 'uploads')
+    await mkdir(uploadDir, { recursive: true })
+    await writeFile(path.join(uploadDir, filename), bytes, { flag: 'wx' })
+    const url = `${process.env.NEXT_PUBLIC_UPLOAD_PATH ?? '/uploads'}/${filename}`
+    await db.media.create({data:{url,name:file.name.slice(0,180)}})
   } catch { failed=true }
   redirect('/admin/media?result='+(failed?'invalid':'saved'))
 }

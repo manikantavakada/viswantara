@@ -30,12 +30,13 @@ async function seed() {
       specs:item.specs??{},featured:item.slug==='ghee',
     }
     const existing = await db.product.upsert({where:{slug:item.slug},update:{},create:data})
+    const existingImages=Array.isArray(existing.images)?existing.images.filter((x):x is string=>typeof x==='string'):[]
     if (previous && existing.description===previous[3] && existing.name===previous[2]) {
       await db.product.updateMany({
         where:{id:existing.id,name:previous[2],description:previous[3]},
         data:{name:data.name,description:data.description,
           ...(existing.origin==='India'?{origin:data.origin}:{}),
-          ...(existing.images.length===1&&existing.images[0]===originalImage?{images}:{}),
+          ...(existingImages.length===1&&existingImages[0]===originalImage?{images}:{}),
           ...(existing.specs && typeof existing.specs==='object' && !Object.keys(existing.specs).length?{specs:data.specs}:{}),
         },
       })

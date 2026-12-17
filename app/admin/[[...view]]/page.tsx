@@ -42,7 +42,7 @@ async function Catalog({section,id,confirm}:{section:string,id?:string,confirm:b
   if (!id) {
     const rows=kind==='product'?await db.product.findMany({orderBy:{name:'asc'},include:{category:true}}):kind==='category'?await db.category.findMany({orderBy:{name:'asc'}}):await db.certificate.findMany({orderBy:{position:'asc'}})
     return <>{heading(labels[section],btn(base+'/new','+ Add '+kind))}<Table columns={['Image','Name','Status','Action']}>
-      {rows.map(row=><tr key={row.id}><td>{('image' in row?row.image:row.images[0])&&<img src={'image' in row?row.image:row.images[0]} alt="" width={64} height={64}/>}</td><td>{row.name}{'category' in row&&<><br/><small>{row.category.name}</small></>}</td><td>{'visible' in row?(row.visible?'Visible':'Hidden'):'Published'}</td><td><a href={base+'/'+row.id}>Edit ↗</a></td></tr>)}
+      {rows.map(row=>{const rowImages='images' in row&&Array.isArray(row.images)?row.images.filter((x):x is string=>typeof x==='string'):[]; const thumb='image' in row?row.image:rowImages[0]; return <tr key={row.id}><td>{thumb&&<img src={thumb} alt="" width={64} height={64}/>}</td><td>{row.name}{'category' in row&&<><br/><small>{row.category.name}</small></>}</td><td>{'visible' in row?(row.visible?'Visible':'Hidden'):'Published'}</td><td><a href={base+'/'+row.id}>Edit ↗</a></td></tr>})}
     </Table></>
   }
   const existing=id!=='new'
@@ -68,7 +68,7 @@ async function Catalog({section,id,confirm}:{section:string,id?:string,confirm:b
         {field('minimum','Minimum order',product?.minimum)}{field('shelfLife','Shelf life',product?.shelfLife)}
         <label className="check"><input type="checkbox" name="featured" defaultChecked={product?.featured}/> Featured</label>
         {field('specs','Additional specifications · one Label: value per line',product?.specs && typeof product.specs==='object' && !Array.isArray(product.specs)?Object.entries(product.specs).map(([key,value])=>key+': '+value).join('\n'):'',{long:true,max:4000})}
-        <ImageOrder initial={product?.images??[]} assets={assets.filter(asset=>!asset.url.endsWith('.mp4'))}/>
+        <ImageOrder initial={product&&Array.isArray(product.images)?product.images.filter((x):x is string=>typeof x==='string'):[]} assets={assets.filter(asset=>!asset.url.endsWith('.mp4'))}/>
       </>:<AssetPicker name="image" label="Image" initial={item&&'image' in item?item.image:undefined} assets={assets}/>}
       {kind==='certificate'?field('position','Display order',String(certificate?.position??0),{type:'number'}):<>
         {field('seoTitle','SEO title',category?.seoTitle,{max:120})}{field('seoDescription','SEO description',category?.seoDescription)}

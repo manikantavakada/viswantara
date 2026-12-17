@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
 }
 
 model Admin {
@@ -43,7 +43,7 @@ model Product {
   category    Category  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   name        String
   description String
-  images      String[]
+  images      Json      @default("[]")
   origin      String
   grade       String
   packaging   String

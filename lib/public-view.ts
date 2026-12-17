@@ -14,7 +14,7 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
  const countries = Object.values(data.markets).flat().map(escape)
  const regions = Object.fromEntries(Object.entries(data.markets).map(([key,list])=>[escape(key),list.map(escape)]))
  const marks = data.certificates.map(row=>[escape(row.image),escape(row.name),escape(row.description)])
- const products: Entry[] = data.products.map(p=>[p.slug,escape(p.category.name),escape(p.name),escape(p.description),escape(p.images[0] ?? p.category.image),p.category.slug])
+ const products: Entry[] = data.products.map(p=>{const images=Array.isArray(p.images)?p.images.filter((x):x is string=>typeof x==='string'):[]; return [p.slug,escape(p.category.name),escape(p.name),escape(p.description),escape(images[0] ?? p.category.image),p.category.slug]})
  const categories: Entry[] = data.categories.map(c=>[c.slug,escape(c.name),escape(c.name),escape(c.description),escape(c.image),c.slug])
  const flagship = products.find(p=>data.products.find(row=>row.slug===p[0])?.featured) ?? products[0]
  const button = (label='Request a Quote',target='partner') => `<a class="button" href="${pathFor(target)}">${label}</a>`
