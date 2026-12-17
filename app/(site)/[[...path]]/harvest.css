@@ -183,10 +183,10 @@ header.site-head .quote:hover,.storefront .button:hover{background:#ba3823;color
 
 .storefront .story{align-items:center}
 .process-film{position:relative;width:100%;aspect-ratio:1.65;overflow:hidden;border-radius:24px;background:#132e25}
-.process-scene{position:absolute;inset:0;background-image:linear-gradient(0deg,#0a211caa,transparent 48%),url('/images/process-scenes.webp');background-size:100% 100%,auto 400%;opacity:0;animation:process-scenes 16s infinite}
+.process-scene{position:absolute;inset:0;background-image:linear-gradient(0deg,#0a211caa,transparent 48%),url('/images/process-scenes.webp');background-size:100% 100%,auto 400%;opacity:0;animation:process-scenes 14s infinite}
 .process-scene span{position:absolute;bottom:22px;left:25px;color:white;font:700 clamp(16px,1.5vw,23px) Montserrat,sans-serif}
-.scene-0{background-position:center,center 0%;animation-delay:0s}.scene-1{background-position:center,center 33.333%;animation-delay:4s}.scene-2{background-position:center,center 66.666%;animation-delay:8s}.scene-3{background-position:center,center 100%;animation-delay:12s}
-@keyframes process-scenes{0%,22%{opacity:1}25%,97%{opacity:0}100%{opacity:1}}
+.scene-0{background-position:center,center 0%;animation-delay:0s}.scene-1{background-position:center,center 0%;animation-delay:2s}.scene-2{background-position:center,center 33.333%;animation-delay:4s}.scene-3{background-position:center,center 66.666%;animation-delay:6s}.scene-4{background-position:center,center 66.666%;animation-delay:8s}.scene-5{background-position:center,center 100%;animation-delay:10s}.scene-6{background-position:center,center 100%;animation-delay:12s}
+@keyframes process-scenes{0%,12%{opacity:1}14.28%,99%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.process-scene{animation:none}.scene-0{opacity:1}}
 
 .storefront .steps{align-items:center;gap:clamp(40px,7vw,130px);background:#f0eddf}
