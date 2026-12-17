@@ -10,7 +10,12 @@ export const siteContent = cache(async () => {
     db.certificate.findMany({orderBy:[{position:'asc'},{name:'asc'}]}),
   ])
   const content = {...settings,...Object.fromEntries(rows.map(({key,value})=>[key,value]))}
-  const markets = JSON.parse(content.countries) as Record<string,string[]>
+  let markets:Record<string,string[]>
+  try {
+    markets = JSON.parse(content.countries) as Record<string,string[]>
+  } catch {
+    markets = JSON.parse(settings.countries) as Record<string,string[]>
+  }
   return {content,categories,products,certificates,markets}
 })
 
