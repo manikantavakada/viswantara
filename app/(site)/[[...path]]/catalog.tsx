@@ -18,8 +18,8 @@ const categoryName = (category:Category) => {
 
 function categoryPhoto(category:Category) {
   const original='/images/products/'+category.slug+(category.slug==='onion'?'.jpg':'.png')
-  if(category.image===original) {
-    return categoryPhotos[category.slug]??category.image
+  if((category.image===original || category.image===categoryPhotos[category.slug]) && categoryPhotos[category.slug]) {
+    return `/images/category-premium/${category.slug}.png`
   }
   return category.image
 }
