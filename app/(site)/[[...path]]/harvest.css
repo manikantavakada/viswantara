@@ -182,6 +182,14 @@ header.site-head .quote:hover,.storefront .button:hover{background:#ba3823;color
 }
 
 .storefront .story{align-items:center}
+.story-image{width:100%;aspect-ratio:1.65;border-radius:24px;background:url('/images/process-scenes.webp') center top / auto 400% no-repeat}
+.journey-film{position:relative;aspect-ratio:1.12;overflow:hidden;border-radius:24px;background:#102f26;isolation:isolate}
+.journey-frame{position:absolute;inset:0;opacity:0;background-image:linear-gradient(0deg,#081d18d9,transparent 65%),var(--journey-image);background-size:cover;background-position:center;animation:journey-cycle 14s calc(var(--frame) * 2s) infinite}
+.journey-frame div{position:absolute;left:clamp(22px,3vw,48px);bottom:clamp(24px,3vw,50px);right:22px;color:white;display:grid;gap:12px}
+.journey-frame span{font:700 11px Montserrat,sans-serif;letter-spacing:.14em}.journey-frame strong{font:800 clamp(24px,3vw,45px)/1.08 Montserrat,sans-serif;letter-spacing:-.04em}
+@keyframes journey-cycle{0%,12%{opacity:1;transform:scale(1)}14.28%,99%{opacity:0;transform:scale(1.04)}100%{opacity:1}}
+@media(max-width:760px){.journey-film{aspect-ratio:1.35}}
+@media(prefers-reduced-motion:reduce){.journey-frame{animation:none}.journey-frame:first-child{opacity:1}}
 .process-film{position:relative;width:100%;aspect-ratio:1.65;overflow:hidden;border-radius:24px;background:#132e25}
 .process-scene{position:absolute;inset:0;background-image:linear-gradient(0deg,#0a211caa,transparent 48%),url('/images/process-scenes.webp');background-size:100% 100%,auto 400%;opacity:0;animation:process-scenes 14s infinite}
 .process-scene span{position:absolute;bottom:22px;left:25px;color:white;font:700 clamp(16px,1.5vw,23px) Montserrat,sans-serif}
