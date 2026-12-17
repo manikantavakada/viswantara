@@ -38,9 +38,15 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
    <div>${heading('Global markets',`From India to <i>${countries.length} markets.</i>`)}
    <div class="countries">${Object.entries(regions).map(([region,list])=>`<details open><summary>${region}</summary><p>${list.join(' · ')}</p></details>`).join('')}</div>
    ${page==='markets'?button('Partner With Us'):line('Explore global markets','markets')}</div></section>`
- const story = `<section class="split story"><div class="story-image" role="img" aria-label="Indian agriculture and sourcing"></div>
-   <div>${heading('About Vishwvantara','Connecting the <i>Universe Globally</i>')}
-   <p>${c.story}</p>${page==='about'?line('Meet Vishvanta','brand'):line('Our story','about')}</div></section>`
+ const storyStages = ['Sourcing', 'Quality checks', 'Packing', 'Dispatch']
+ const story = `<section class="split story">
+   <div class="process-film" role="img" aria-label="From sourcing through quality checks, packing and dispatch">
+     ${storyStages.map((stage, index) => `<div class="process-scene scene-${index}" aria-hidden="true"><span>0${index + 1} &nbsp; ${stage}</span></div>`).join('')}
+   </div>
+   <div>${heading(page==='about'?'Our Story':'About Vishwvantara','From Indian farms <i>to global markets.</i>')}
+   <p>${c.story}</p>
+   ${page==='about'?'<p>We founded Vishwvantara to give international buyers a reliable source of authentic Indian food. By working directly with farmers and pairing traditional know-how with modern quality checks, we help bring Indian produce to kitchens around the world.</p>':''}
+   ${page==='about'?line('Meet Vishvanta','brand'):line('Our story','about')}</div></section>`
  const process = `<section class="split steps"><div>${heading('Our export process','From inquiry <i>to delivery</i>')}
  ${[['Product inquiry & quotation','Tell us your product, quantity, packaging and destination through our website, email or phone. Our export team provides a quotation with grade, price and shipping terms.'],['Order confirmation & agreement','Once your order is confirmed, we finalise a proforma invoice with the agreed terms. Payment options may include irrevocable confirmed LC at sight, advance TT or other agreed secure trade methods.'],['Sourcing & quality check','Products are sourced from farms, mills or suppliers, with batch quality inspections against agreed export requirements. Third-party inspection by SGS or Intertek can be arranged if required.'],['Packaging & labeling','We arrange packaging and labeling to suit international requirements and your specifications. Private labeling and branding are available for bulk buyers.'],['Documentation & certifications','Depending on the product and shipment, documentation can include the commercial invoice, packing list, bill of lading or airway bill, FSSAI and phytosanitary certificates, certificate of origin, insurance and other required documents.'],['Shipping & logistics','We coordinate shipping with logistics partners. Sea freight (FCL or LCL) and air freight can be arranged according to your shipment needs.'],['Delivery & customer support','We provide shipment documents for destination customs clearance and continue to assist buyers after delivery.']].map(([name,desc],i)=>`<details name="process-stages" ${i?'':'open'}><summary>0${i+1} &nbsp; ${name}</summary><p>${desc}</p></details>`).join('')}</div><div class="journey-film" role="img" aria-label="Illustrated export journey from inquiry to delivery">${[['inquiry','Your inquiry'],['agreement','A shared agreement'],['quality','Careful quality checks'],['packing','Packed for your market'],['documents','Export documentation'],['shipping','Across the ocean'],['delivery','On the road to you']].map(([image,title],i)=>`<div class="journey-frame" style="--frame:${i};--journey-image:url('/images/export-journey/${image}.png')"><div><span>THE EXPORT JOURNEY &nbsp; / &nbsp; 0${i+1}</span><strong>${title}</strong></div></div>`).join('')}</div></section>`
  const slides = [
@@ -84,7 +90,22 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
  }
  const intro = (tag:string,title:string,text:string) => `<section class="intro editorial"><div>${label(tag)}<h1>${title}</h1><p>${text}</p></div>${visual[page]?picture(...visual[page],1200):''}</section>`
 
- const about = () => intro('About us','Rooted in <i>Andhra Pradesh.</i>','Vishwvantara Exports Private Limited brings the flavours of our region to kitchens around the world.')+story+`<section class="intro dark">${heading('What guides us','Integrity, quality <i>and lasting trust.</i>')}<p>Long-term relationships start with clear commitments. We agree on specifications with buyers, check quality before dispatch and keep our partners informed.</p></section>`+cta
+ const about = () => intro('About us','Rooted in <i>Andhra Pradesh.</i>',
+   '<strong>Vishwvantara Exports Private Limited</strong> connects Indian growers with importers, distributors and retailers worldwide. Under our <strong>Vishvanta</strong> brand, we export rice, spices, pulses and ghee. We manage sourcing, processing, quality checks and export packaging so buyers can count on consistent products from shipment to shipment.')+story+`
+   <section class="about-values" aria-label="Mission, vision and why choose us">
+     <article>
+       ${picture('/images/about-values/mission.jpg','',828)}
+       <div><h2>Our Mission</h2><p>Maintain quality from farm to shipment and earn buyers’ trust through consistent products and dependable service.</p></div>
+     </article>
+     <article>
+       ${picture('/images/about-values/vision.jpg','',640)}
+       <div><h2>Our Vision</h2><p>Grow as a reliable global exporter of authentic Indian food, known for quality, integrity and consistency.</p></div>
+     </article>
+     <article class="dark">
+       <div><h2>Why Choose Us</h2><p>We coordinate the details that matter to buyers, from product grading and quality checks to packaging, export documentation and shipment.</p>
+       ${line('Explore quality and traceability','quality')}</div>
+     </article>
+   </section>`+cta
  const brand = () => `<section class="split brand-feature"><div>${label('Our brand')}<h1>Vishvanta</h1><p>${c.brand}</p>${flagship?line('Explore '+flagship[1],'product/'+flagship[0]):line('Explore products','products')}</div>${picture(c.brandImage,'Golden ghee and a spoon in a copper bowl')}</section><section class="split pack"><div>${flagship?pack(flagship):picture(c.brandImage,"Vishvanta brand imagery")}</div><div>${heading('Vishvanta Buffalo Ghee','No adulteration, <i>only tradition.</i>')}<p>${flagship?.[3]??""}</p>${button('Request a Quote',flagship?'partner/'+flagship[0]:'partner')}</div></section>`+cta
  const quality = () => intro('Quality & traceability','Care at <i>every step.</i>','From sourcing to dispatch, we check product quality, packing and documentation against agreed requirements. Contact us for the records relevant to your order.')+`<section class="range"><h2>Registrations <i>& compliance</i></h2><div class="marks">${marks.map(([src,name,desc],i)=>`<button data-mark="${i}">${picture(src,desc+' mark',256,true)}<b>${name}</b></button>`).join('')}</div></section>`+process+cta
  const markets = () => destinations.replace('<h2>', '<h1>').replace('</h2>', '</h1>')+process+cta

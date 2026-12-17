@@ -182,7 +182,15 @@ header.site-head .quote:hover,.storefront .button:hover{background:#ba3823;color
 }
 
 .storefront .story{align-items:center}
-.story-image{width:100%;aspect-ratio:1.65;border-radius:24px;background:url('/images/process-scenes.webp') center top / auto 400% no-repeat}
+.about-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);padding:clamp(32px,5vw,96px) var(--pad)}
+.about-values article{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#f0eddf}
+.about-values article.dark{background:var(--green);color:var(--paper);justify-content:center}
+.about-values article img{display:block;width:100%;aspect-ratio:1.9;object-fit:cover}
+.about-values article div{padding:clamp(22px,3vw,48px)}
+.storefront .about-values article h2{margin:0 0 12px;font-size:clamp(24px,2.4vw,40px);text-wrap:wrap}
+.about-values article p{margin:0;line-height:1.6}
+.about-values .line{margin-top:20px}
+@media(max-width:760px){.about-values{grid-template-columns:1fr}}
 .journey-film{position:relative;aspect-ratio:1.12;overflow:hidden;border-radius:24px;background:#102f26;isolation:isolate}
 .journey-frame{position:absolute;inset:0;opacity:0;background-image:linear-gradient(0deg,#081d18d9,transparent 65%),var(--journey-image);background-size:cover;background-position:center;animation:journey-cycle 14s calc(var(--frame) * 2s) infinite}
 .journey-frame div{position:absolute;left:clamp(22px,3vw,48px);bottom:clamp(24px,3vw,50px);right:22px;color:white;display:grid;gap:12px}
@@ -191,10 +199,13 @@ header.site-head .quote:hover,.storefront .button:hover{background:#ba3823;color
 @media(max-width:760px){.journey-film{aspect-ratio:1.35}}
 @media(prefers-reduced-motion:reduce){.journey-frame{animation:none}.journey-frame:first-child{opacity:1}}
 .process-film{position:relative;width:100%;aspect-ratio:1.65;overflow:hidden;border-radius:24px;background:#132e25}
-.process-scene{position:absolute;inset:0;background-image:linear-gradient(0deg,#0a211caa,transparent 48%),url('/images/process-scenes.webp');background-size:100% 100%,auto 400%;opacity:0;animation:process-scenes 14s infinite}
+.process-scene{position:absolute;inset:0;background-image:linear-gradient(0deg,#0a211caa,transparent 48%),url('/images/process-scenes.webp');background-size:100% 100%,auto 400%;opacity:0;animation:process-scenes 8s step-end infinite}
 .process-scene span{position:absolute;bottom:22px;left:25px;color:white;font:700 clamp(16px,1.5vw,23px) Montserrat,sans-serif}
-.scene-0{background-position:center,center 0%;animation-delay:0s}.scene-1{background-position:center,center 0%;animation-delay:2s}.scene-2{background-position:center,center 33.333%;animation-delay:4s}.scene-3{background-position:center,center 66.666%;animation-delay:6s}.scene-4{background-position:center,center 66.666%;animation-delay:8s}.scene-5{background-position:center,center 100%;animation-delay:10s}.scene-6{background-position:center,center 100%;animation-delay:12s}
-@keyframes process-scenes{0%,12%{opacity:1}14.28%,99%{opacity:0}100%{opacity:1}}
+.scene-0{background-position:center,center 0%}
+.scene-1{background-position:center,center 33.333%;animation-delay:2s}
+.scene-2{background-position:center,center 66.666%;animation-delay:4s}
+.scene-3{background-position:center,center 100%;animation-delay:6s}
+@keyframes process-scenes{0%{opacity:1}25%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.process-scene{animation:none}.scene-0{opacity:1}}
 
 .storefront .steps{align-items:center;gap:clamp(40px,7vw,130px);background:#f0eddf}
