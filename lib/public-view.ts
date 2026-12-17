@@ -57,9 +57,13 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
    }).join('')}</div></section>`
  const home = () => `<section class="harvest">
    <div class="harvest-copy">
-     <div class="origin">Andhra Pradesh, India</div>
+     <div class="origin">Indian food exports · Andhra Pradesh</div>
      <h1><span>${c.headline}</span><i>${c.headlineAccent}</i></h1>
      <p>${c.heroDescription}</p>
+     <div class="export-glance" aria-label="Export products and markets">
+       <div><span>What we export</span><strong>Rice · Ghee · Spices · Pulses · Onions</strong></div>
+       <div><span>Markets we serve</span><strong>Middle East · Asia · Africa · Europe · North America</strong><a href="/markets">Explore destinations</a></div>
+     </div>
      <div class="actions">${button()}${line('Explore Products','products')}</div>
    </div>
    <div class="album" role="group" aria-label="From the farms">

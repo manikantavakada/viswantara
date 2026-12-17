@@ -52,6 +52,12 @@ header.site-head .quote:hover,.storefront .button:hover{background:#ba3823;color
 @keyframes write-on{from{clip-path:inset(-25% 105% -25% -10%)}to{clip-path:inset(-25% -15% -25% -10%)}}
 .storefront :is(.editorial,.enquiry) img[src*="field.jpg"]{object-position:83% center}
 .harvest p{text-wrap:balance;font-size:clamp(16px,1.27vw,23px);line-height:1.57;color:#3b5049;max-width:47ch;margin:0 0 28px}
+.export-glance{display:grid;gap:13px;margin:0 0 26px;padding:18px 0;border-block:1px solid #173b2b29;max-width:580px}
+.export-glance div{display:grid;grid-template-columns:130px 1fr;column-gap:14px;align-items:baseline}
+.export-glance span{font:700 10px var(--display);letter-spacing:.11em;text-transform:uppercase;color:#a63b28}
+.export-glance strong{font-size:14px;line-height:1.5;font-weight:650}
+.export-glance a{grid-column:2;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:4px}
+@media(max-width:600px){.export-glance div{grid-template-columns:1fr;gap:4px}.export-glance a{grid-column:1}.export-glance{margin-bottom:20px;padding:14px 0;gap:12px}}
 .album{position:relative;min-width:0;display:grid;justify-items:center;gap:2.8vw}
 .prints{position:relative;width:86%;aspect-ratio:1.13;touch-action:pan-y;cursor:pointer;isolation:isolate}
 .print{
