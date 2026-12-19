@@ -41,6 +41,15 @@ export function PublicControls({marks}:{marks:string[][]}) {
       setMark(Number(button.dataset.mark))
       dialog.current?.showModal()
     },options))
+    // Let buyers hold a scene while reading. Closing it restores the seven-scene loop.
+    const stages = document.querySelectorAll<HTMLDetailsElement>('.steps details')
+    const journey = document.querySelector<HTMLElement>('.journey-film')
+    stages.forEach((stage,index)=>stage.querySelector('summary')?.addEventListener('click',()=>{
+      if (!journey) return
+      // The native summary toggles after the click handler runs.
+      if (stage.open) delete journey.dataset.stage
+      else journey.dataset.stage=String(index)
+    },options))
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const heroTimer = window.setInterval(()=>{
       if(prints.length && !reduced.matches && !document.hidden && !document.querySelector('.album:hover') && !document.querySelector('.album:focus-within')) showPhoto(slide+1)
@@ -78,7 +87,7 @@ export function PublicControls({marks}:{marks:string[][]}) {
             }))
           }
         },{threshold:0,rootMargin:'0px 0px -3% 0px'})
-        document.querySelectorAll('.selection-list,.story,.world,.steps,.marks,.category-grid,.offering-grid,.cta,.footgrid,.product-specs').forEach(el=>{
+        document.querySelectorAll('.trade-strip,.credentials,.market-views,.label-story,.about-values,.selection-list,.story,.world,.steps,.marks,.category-grid,.offering-grid,.cta,.footgrid,.product-specs').forEach(el=>{
           if(el.getBoundingClientRect().top>window.innerHeight*.75) observer?.observe(el)
         })
       })

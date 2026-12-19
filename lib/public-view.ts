@@ -1,4 +1,4 @@
-
+import { categoryPhoto } from './catalog'
 import type { siteContent } from './content'
 
 const entities: Record<string,string> = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}
@@ -26,18 +26,28 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
  const pack = (p: Entry) => picture(p[4], p[2],384,true)
  const label = (title: string) => `<div class="label">${title}</div>`
  const heading = (tag: string,title: string) => label(tag)+`<h2>${title}</h2>`
- const cta = `<section class="cta dark"><h2>Bring Vishvanta <i>to your market.</i></h2>${button('Partner With Us')}</section>`
- const trust = `<a href="/quality" class="trust"><div class="assurance">
- <svg width="39" height="44" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 2Q12 7 4 8v12q0 13 16 21 16-8 16-21V8Q27 7 20 2Z"/><path d="m12 21 6 6 11-13"/></svg>
- <div><strong>Quality assured</strong><small>Strict export compliance</small></div></div>
- ${marks.map(([src,name])=>`<div>${picture(src,name+' mark',128,true)}<b>${name}</b></div>`).join('')}</a>`
+ const cta = `<section class="cta dark"><div>${label('Trade enquiries')}<h2>Bring Vishvanta <i>to your market.</i></h2><p>Share your product, pack size, volume and destination with our export team.</p>${button('Partner With Us')}</div></section>`
+ const promises = [
+   ['Direct sourcing','M16 29V15M16 21Q2 21 3 7Q16 7 16 21ZM16 15Q16 3 29 3Q29 15 16 15Z'],
+   ['Batch inspections','M16 2L28 7V15Q28 24 16 30Q4 24 4 15V7ZM10 15L14 19L22 11'],
+   ['Private labels','M3 4H16L30 18L18 30L3 16ZM12 10A2 2 0 1 1 8 10A2 2 0 1 1 12 10'],
+   ['Export documents','M6 3H19L26 10V29H6ZM19 3V10H26M11 16H21M11 21H18'],
+   ['Sea & air freight','M3 15L16 11L29 15L25 24M7 24L3 15M8 13V6H24V13M16 6V2M16 11V22M2 27Q6 23 10 27T18 27T26 27L30 27']
+ ]
+ const ribbon = `<div class="trade-strip">${promises.map(([text,path])=>`<div><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>${text}</div>`).join('')}</div>`
+ const trust = `<section class="credentials"><div>${heading('Quality & traceability','How we check <i>each shipment.</i>')}
+   <p>We compare every batch with the agreed grade, packing and labelling requirements. Buyers can also request independent inspection by SGS or Intertek.</p>
+   ${line('View registrations','quality')}</div>
+   <div class="proof">${marks.map(([src,name],index)=>`<button data-mark="${index}">${picture(src,name+' mark',128,true)}<b>${name}</b></button>`).join('')}</div></section>`
+ const ports = [['UAE','uae'],['Sri Lanka','sri-lanka'],['Thailand','thailand']].filter(([name])=>countries.includes(name))
+ const landscapes = ports.length ? `<div class="market-views">${ports.map(([name,file])=>`<figure>${picture('/images/trade/'+file+'.webp','',750)}<figcaption>${name}</figcaption></figure>`).join('')}</div>` : ''
  const destinations = `<section class="world dark">
    <div class="motion-frame">
      <video muted playsinline loop preload="none" aria-label="Illustrated trade routes from India" poster="/motion/routes.webp" src="/motion/routes.mp4"></video>
    </div>
    <div>${heading('Global markets',`From India to <i>${countries.length} markets.</i>`)}
    <div class="countries">${Object.entries(regions).map(([region,list])=>`<details open><summary>${region}</summary><p>${list.join(' · ')}</p></details>`).join('')}</div>
-   ${page==='markets'?button('Partner With Us'):line('Explore global markets','markets')}</div></section>`
+   ${page==='markets'?button('Partner With Us'):line('Explore global markets','markets')}</div></section>${landscapes}`
  const storyStages = ['Sourcing', 'Quality checks', 'Packing', 'Dispatch']
  const story = `<section class="split story">
    <div class="process-film" role="img" aria-label="From sourcing through quality checks, packing and dispatch">
@@ -55,12 +65,14 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
    [c.heroThird,'Fresh turmeric rhizomes','Turmeric'],
  ]
  const range = `<section class="selection" id="collection">
-   <div class="selection-title"><h2><i>Discover</i> Our products</h2>${line('View all products','products')}</div>
-   <div class="selection-list">${categories.map(row=>{
-     const count = products.filter(product=>product[5]===row[0]).length
-     return `<a href="/products/${row[0]}" class="choice">${picture(row[4] === "/images/catalog/category-onion-1.webp" ? "/images/catalog/onion-2.webp" : row[4],"",384)}
-       <span>${row[1]}</span><small>${count} ${count===1?'product':'products'}</small></a>`
+   <div class="selection-title"><div>${heading('Our portfolio','The Indian <i>harvest.</i>')}</div>${line('View all products','products')}</div>
+   <div class="selection-list">${data.categories.map((row,index)=>{
+     const count = products.filter(product=>product[5]===row.slug).length
+     return `<a href="/products/${row.slug}" class="choice">${picture(escape(categoryPhoto(row)),"",1080)}
+       <small>${String(index+1).padStart(2,'0')} &nbsp; / &nbsp; ${count} ${count===1?'product':'products'}</small><span>${escape(row.name)}</span></a>`
    }).join('')}</div></section>`
+ const feature = `<section class="label-story"><div>${heading('Our consumer brand','Vishvanta<i>™</i>')}
+   <p>${c.brand}</p>${button('Discover Vishvanta','brand')}</div>${picture(c.brandImage,'Vishvanta ghee',1080)}</section>`
  const home = () => `<section class="harvest">
    <div class="harvest-copy">
      <div class="origin">Indian food exports · Andhra Pradesh</div>
@@ -81,10 +93,10 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
      <div class="photo-select">${slides.map(([,alt,name],index)=>`
        <button aria-label="Show ${alt}" aria-pressed="${index===0}">${name}</button>`).join('')}</div>
    </div>
- </section>${trust}${range}${story}${destinations}${process}${cta}`
+ </section>${ribbon}${story}${range}${feature}${trust}${destinations}${process}${cta}`
  const visual:Record<string,[string,string]> = {
-   about:[c.hero,'Rice harvest in Andhra Pradesh'],
-   quality:[c.processImage,'Harvested turmeric'],
+   about:['/images/trade/roots.webp','A seedling in sunlit soil'],
+   quality:['/images/trade/supply.webp','Illustration of a food supply warehouse beside fields'],
    privacy:['/images/harvest.webp','Sunlit rice panicles'],
    terms:[c.hero,'Rice fields'],
  }
@@ -106,14 +118,15 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
        ${line('Explore quality and traceability','quality')}</div>
      </article>
    </section>`+cta
- const brand = () => `<section class="split brand-feature"><div>${label('Our brand')}<h1>Vishvanta</h1><p>${c.brand}</p>${flagship?line('Explore '+flagship[1],'product/'+flagship[0]):line('Explore products','products')}</div>${picture(c.brandImage,'Golden ghee and a spoon in a copper bowl')}</section><section class="split pack"><div>${flagship?pack(flagship):picture(c.brandImage,"Vishvanta brand imagery")}</div><div>${heading('Vishvanta Buffalo Ghee','No adulteration, <i>only tradition.</i>')}<p>${flagship?.[3]??""}</p>${button('Request a Quote',flagship?'partner/'+flagship[0]:'partner')}</div></section>`+cta
+ const brand = () => `<section class="split brand-feature"><div>${label('Our brand')}<h1>Vishvanta</h1><p>${c.brand}</p>${flagship?line('Explore '+flagship[1],'product/'+flagship[0]):line('Explore products','products')}</div>${picture(c.brandImage,'Golden ghee and a spoon in a copper bowl',1200)}</section><section class="split pack"><div>${flagship?pack(flagship):picture(c.brandImage,"Vishvanta brand imagery")}</div><div>${heading('Vishvanta Buffalo Ghee','A taste of <i>tradition.</i>')}<p>${flagship?.[3]??""}</p>${button('Request a Quote',flagship?'partner/'+flagship[0]:'partner')}</div></section>`+cta
  const quality = () => intro('Quality & traceability','Care at <i>every step.</i>','From sourcing to dispatch, we check product quality, packing and documentation against agreed requirements. Contact us for the records relevant to your order.')+`<section class="range"><h2>Registrations <i>& compliance</i></h2><div class="marks">${marks.map(([src,name,desc],i)=>`<button data-mark="${i}">${picture(src,desc+' mark',256,true)}<b>${name}</b></button>`).join('')}</div></section>`+process+cta
  const markets = () => destinations.replace('<h2>', '<h1>').replace('</h2>', '</h1>')+process+cta
  const enquiry = (product: Entry | undefined, contact=false) => `<section class="split enquiry"><div>${label(contact?'Contact us':'Partner with us')}<h1>${contact?'Get in <i>touch.</i>':'Request a <i>quote.</i>'}</h1>
  <p>${contact?'Vishwvantara Exports Pvt Ltd<br>'+c.address:'We work with importers, distributors, retailers and food producers. Tell us what you need, how much and where it’s going so we can discuss packing and pricing.'}</p>
  <a href="mailto:${c.email}">${c.email}</a><br><a href="tel:${c.phone.replace(/[^+\d]/g,'')}">${c.phone}</a> · <a href="tel:${c.phoneAlt.replace(/[^+\d]/g,'')}">${c.phoneAlt}</a>
- ${contact?`<iframe class="map" title="Office location in Upparagudem" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=${encodeURIComponent(data.content.address)}&amp;output=embed"></iframe>`:picture(c.hero,'Harvest in Andhra Pradesh',1080)}</div>
+ ${contact?`<iframe class="map" title="Office location in Upparagudem" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=${encodeURIComponent(data.content.address)}&amp;output=embed"></iframe>`:picture('/images/trade/partners.webp','Trading partners meeting',1080)}</div>
  <form action="/api/enquiries" method="post">
+ <h2 class="wide">Your enquiry</h2>
  <input type="hidden" name="returnTo" value="${contact?'contact':'partner'}">
  <label class="trap" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
  ${result==='received'?'<div class="status-panel wide" role="status"><strong>Thank you for your enquiry.</strong><p>Our export team has received your details.</p></div>':''}

@@ -1,5 +1,6 @@
 import './atelier.css'
 import './harvest.css'
+import './trade.css'
 import Image from 'next/image'
 import { preload } from 'react-dom'
 import { notFound, permanentRedirect } from 'next/navigation'
@@ -72,8 +73,9 @@ export default async function PublicPage({params,searchParams}:Props) {
     {isCatalog?<main className="storefront" id="main" tabIndex={-1}><Catalog data={data} category={category} product={product}/></main>:<main className="storefront" id="main" tabIndex={-1} dangerouslySetInnerHTML={{__html:html}}/>}
     <footer className="site-foot"><div className="footgrid">
       <div><a className="logo" href="/"><Image src={c.logo} width={250} height={75} alt="Vishwvantara Exports"/></a>
-      <p>Connecting the Universe Globally</p><div className="social">{[['Instagram',c.instagram],['YouTube',c.youtube],['Facebook',c.facebook]].filter(([,url])=>url).map(([label,url])=><a key={label} href={url}>{label}</a>)}</div></div>
+      <p>Indian food exports from Upparagudem, Andhra Pradesh.</p><div className="social">{[['Instagram',c.instagram],['YouTube',c.youtube],['Facebook',c.facebook]].filter(([,url])=>url).map(([label,url])=><a key={label} href={url}>{label}</a>)}</div></div>
       <div><b>Explore</b>{['about','products','brand','quality','markets'].map(key=><a key={key} href={'/'+key}>{labels[key]}</a>)}</div>
+      <div><b>Our products</b>{data.categories.map(item=><a href={'/products/'+item.slug} key={item.id}>{item.name}</a>)}</div>
       <div><b>Business enquiries</b><a href="/partner">Partner With Us</a><a href="/contact">Contact Us</a><a href={'mailto:'+c.email}>{c.email}</a>{[c.phone,c.phoneAlt].filter(Boolean).map(number=><a key={number} href={'tel:'+tel(number)}>{number}</a>)}</div>
     </div><div className="base">© Vishwvantara Exports Private Limited <a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a></div></footer>
     <a className="whatsapp" href={'https://wa.me/'+c.whatsapp.replace(/\D/g,'')} aria-label="Contact us on WhatsApp"><svg viewBox="0 0 32 32" width="29" aria-hidden><path fill="none" stroke="currentColor" strokeWidth="2" d="M4 28l1.7-6A12 12 0 1 1 10 26.4Z"/><path fill="currentColor" d="M11 9q-4 2-1 7t9 7q4 0 4-4l-4-2-2 2q-4-2-5-5l2-2-2-3Z"/></svg></a>

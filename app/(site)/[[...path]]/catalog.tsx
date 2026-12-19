@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { catalogCategories, categoryPhotos } from '@/lib/catalog'
+import { catalogCategories, categoryPhoto } from '@/lib/catalog'
 import { products as originalCategories } from '@/lib/fixtures'
 import type { siteContent } from '@/lib/content'
 import { CatalogGallery } from './catalog-gallery'
@@ -16,14 +16,6 @@ const categoryName = (category:Category) => {
   return category.name===original?.[1] ? catalogCategories[category.slug]?.title??category.name : category.name
 }
 
-function categoryPhoto(category:Category) {
-  const original='/images/products/'+category.slug+(category.slug==='onion'?'.jpg':'.png')
-  if((category.image===original || category.image===categoryPhotos[category.slug]) && categoryPhotos[category.slug]) {
-    return `/images/category-premium/${category.slug}.png`
-  }
-  return category.image
-}
-
 function Breadcrumb({category,product}:{category?:Category,product?:Product}) {
   return <nav className="crumbs" aria-label="Breadcrumb">
     <a href="/">Home</a><span aria-hidden> / </span>
@@ -37,7 +29,7 @@ function ProductCard({product}:{product:Product}) {
   const images=Array.isArray(product.images)?product.images.filter((x):x is string=>typeof x==='string'):[]
   const img=images[0]
   return <article className="offering">
-    <a className="offering-image" aria-label={'View '+product.name} href={productPath(product.slug)}>
+    <a className="offering-image" data-photo={product.category.slug==='rice' && !img?.endsWith('-card.webp')} aria-label={'View '+product.name} href={productPath(product.slug)}>
       {img ? <Image src={img} alt={product.name} fill sizes="(max-width: 760px) 90vw, 30vw"/>:<Image src={categoryPhoto(product.category)} alt={product.category.name+" category photograph"} fill sizes="(max-width: 760px) 90vw, 30vw"/>}
     </a>
     <div className="offering-copy">
@@ -86,14 +78,14 @@ export function Catalog({data,category,product}:{data:Data,category?:Category,pr
     const related=data.products.filter(item=>item.id!==product.id&&item.categoryId===product.categoryId&&(!family||family.matches(item.slug)))
     return <>
       <Breadcrumb category={product.category} product={product}/>
-      <section className="product-feature">
+      <section className="product-feature" data-category={product.category.slug}>
         <CatalogGallery name={product.name} images={images} reference={categoryPhoto(product.category)}/>
         <div className="product-copy">
           <a className="label" href={categoryPath(product.category.slug)}>{product.category.name}</a>
           <h1>{product.name}</h1>
           <p className="catalog-lead">{product.description}</p>
           <a className="button" href={quotePath(product.slug)}>Request a Quote</a>
-          {specifications.length>0&&<dl className="product-specs">{specifications.map(([key,value],index)=><div key={key+'-'+index}><dt>{key}</dt><dd>{String(value)}</dd></div>)}</dl>}
+          {specifications.length>0&&<section className="product-specs"><h2 className="spec-heading">Product specifications</h2><dl>{specifications.map(([key,value],index)=><div key={key+'-'+index}><dt>{key}</dt><dd>{String(value)}</dd></div>)}</dl></section>}
           {(!product.packaging||!product.minimum||!product.shelfLife)&&<p className="buyer-note">Ask our export team to confirm the available pack sizes, minimum order and shelf life for your shipment.</p>}
         </div>
       </section>
@@ -128,7 +120,7 @@ export function Catalog({data,category,product}:{data:Data,category?:Category,pr
     <Breadcrumb/>
     <section className="catalog-index-head">
       <div className="label">Vishvanta collection</div>
-      <h1>The export <i>catalog</i></h1>
+      <h1>Indian foods <i>for export</i></h1>
       <p className="catalog-lead">Browse varieties and formats across the Vishvanta range. Compare the details that matter for your market and request a quote for a specific product.</p>
     </section>
     <section className="category-grid" aria-label="Product categories">
@@ -136,7 +128,7 @@ export function Catalog({data,category,product}:{data:Data,category?:Category,pr
         const count=data.products.filter(product=>product.categoryId===category.id).length
         return <a className="category-tile" key={category.id} href={categoryPath(category.slug)}>
           <div className="tile-photo"><Image src={categoryPhoto(category)} alt="" fill sizes="(max-width: 760px) 90vw, (max-width: 1050px) 44vw, 30vw"/></div>
-          <div className="tile-copy"><div><h2>{categoryName(category)}</h2><p>{count} {count===1?'offering':'offerings'}</p></div></div>
+          <div className="tile-copy"><div><h2>{categoryName(category)}</h2><p>{count} {count===1?'offering':'offerings'}</p></div><b>Explore</b></div>
         </a>
       })}
     </section>

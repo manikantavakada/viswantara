@@ -54,3 +54,10 @@ export const categoryPhotos:Record<string,string> = {
   onion:media['category-onion'][0][0],chillies:media['category-dry-chillies'][0][0],
 }
 export const liveAliases = Object.fromEntries(offerings.filter(p=>p.legacy).map(p=>[p.legacy!,p.slug]))
+
+// Keep custom photography selected in the admin panel.
+export function categoryPhoto({slug,image}:{slug:string,image:string}) {
+  const original='/images/products/'+slug+(slug==='onion'?'.jpg':'.png')
+  if (!Object.hasOwn(categoryPhotos,slug) || (image!==original && image!==categoryPhotos[slug])) return image
+  return ['ghee','rice','chillies'].includes(slug) ? `/images/trade/${slug}.webp` : `/images/category-premium/${slug}.png`
+}
