@@ -119,9 +119,10 @@ export function Catalog({data,category,product}:{data:Data,category?:Category,pr
   return <>
     <Breadcrumb/>
     <section className="catalog-index-head">
-      <div className="label">Vishvanta collection</div>
-      <h1>Indian foods <i>for export</i></h1>
+      <div className="label">Our Business Portfolio</div>
+      <h1>Diverse Products.<br/><i>Global Possibilities.</i></h1>
       <p className="catalog-lead">Browse varieties and formats across the Vishvanta range. Compare the details that matter for your market and request a quote for a specific product.</p>
+      <a className="line" download href="/product-catalogue.pdf">Download Product Catalogue ↓</a>
     </section>
     <section className="category-grid" aria-label="Product categories">
       {data.categories.map(category=>{

@@ -9,6 +9,21 @@ export function PublicControls({marks}:{marks:string[][]}) {
     let slide = 0
     const controller = new AbortController()
     const options = {signal:controller.signal}
+    // Keep the enquiry API and the admin inbox compatible with the new buyer fields.
+    const form = document.querySelector<HTMLFormElement>('#enquiry form')
+    if (form && 'FormDataEvent' in window) {
+      const extras = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-extra] [name]')
+      extras.forEach(field=>{
+        field.closest('label')!.hidden = false
+        field.required = field.name === 'Business type'
+      })
+      form.addEventListener('formdata',event=>{
+        const values = event.formData
+        const lines = Array.from(extras).filter(field=>field.value).map(field=>field.name + ': ' + field.value)
+        lines.push(String(values.get('message') || ''))
+        values.set('message',lines.join('\n'))
+      },options)
+    }
     const menu = document.querySelector<HTMLButtonElement>('.menu')
     menu?.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true')),options)
     document.addEventListener('keydown',event=>{
@@ -87,7 +102,7 @@ export function PublicControls({marks}:{marks:string[][]}) {
             }))
           }
         },{threshold:0,rootMargin:'0px 0px -3% 0px'})
-        document.querySelectorAll('.trade-strip,.credentials,.market-views,.label-story,.about-values,.selection-list,.story,.world,.steps,.marks,.category-grid,.offering-grid,.cta,.footgrid,.product-specs').forEach(el=>{
+        document.querySelectorAll('.trade-strip,.quality-route ol,.market-views,.campaign,.about-values,.divisions,.commodities,.spread,.invitation,.downloads,.story,.world,.steps,.marks,.category-grid,.offering-grid,.cta,.footgrid,.product-specs').forEach(el=>{
           if(el.getBoundingClientRect().top>window.innerHeight*.75) observer?.observe(el)
         })
       })
