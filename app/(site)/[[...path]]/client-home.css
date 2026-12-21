@@ -458,3 +458,11 @@
     pointer-events: none;
   }
 }
+
+@media (min-width: 1321px) {
+  #client-home footer {
+    width: 100vw;
+    margin-left: calc((1320px - 100vw) / 2);
+    padding-inline: calc((100vw - 1320px) / 2 + 40px);
+  }
+}
