@@ -488,3 +488,8 @@
   #client-home .card h3 { font-size: 24px; }
   #client-home .card p { font-size: 15px; }
 }
+
+/* Use the site's sans-serif face for bold supporting text. */
+#client-home :is(b, strong, .tag, .box, .btn, button, form label, footer b) {
+  font-family: 'DM Sans', Arial, sans-serif;
+}
