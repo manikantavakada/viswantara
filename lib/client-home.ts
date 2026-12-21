@@ -185,6 +185,6 @@ export const clientHome = String.raw`
 <a class="" href="mailto:Enquiry@vishvanta.com">
 <svg class="contactMark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#ffda82" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2ZM2 5l10 8 10-8"/></svg>Enquiry@vishvanta.com</a>
 <address>
-<svg class="contactMark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#ffda82" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><strong>Vishvanta Agri Foods LLC</strong><br>Flat No. 304, Al Nahda, Dubai,<br>United Arab Emirates</address></div><aside>© 2026 Vishwvantara Exports Pvt Ltd. All Rights Reserved. 
+<svg class="contactMark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#ffda82" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><strong>Vishvanta Agri Foods LLC</strong><br>Flat No. 304, Al Nahda, Dubai,<br>United Arab Emirates</address></div><aside>© 2026 Vishwvantara Exports Pvt Ltd. All Rights Reserved.
 <a href="#main">Back to top ↑</a></aside>
 </footer>`

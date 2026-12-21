@@ -281,7 +281,7 @@
 #client-home #contact form,#client-home #contact>div{width:100%}
 #client-home #contact form{margin-top:20px}}
 @media(max-width:700px){
-#client-home #contact form{padding:18px;gap:12px}} 
+#client-home #contact form{padding:18px;gap:12px}}
 @media(min-width:701px){
 #client-home #markets{justify-content:flex-end}
 #client-home #markets img{left:0;right:auto;width:60%;mask-image:linear-gradient(90deg,black 68%,transparent 97%),linear-gradient(transparent,black 8%,black 91%,transparent);mask-composite:intersect}
@@ -443,4 +443,3 @@
 #client-home #quality+.line{margin-block:18px 26px;gap:12px}
 #client-home #quality+.line .box{padding:16px 8px;gap:9px}
 #client-home #quality+.line .box:last-child{flex-direction:row;justify-content:center}}
-
