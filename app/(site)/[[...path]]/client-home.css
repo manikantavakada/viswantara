@@ -466,3 +466,25 @@
     padding-inline: calc((100vw - 1320px) / 2 + 40px);
   }
 }
+
+/* A quieter type scale for the reference sections below the hero. */
+#client-home { font-size: 16px; line-height: 1.5; color: #243750; }
+#client-home :is(h2, #products h2, .scene h2, #contact h2) {
+  font-size: clamp(28px, 2.5vw, 38px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #10294a;
+}
+#client-home .card h3 { font-size: clamp(21px, 1.8vw, 26px); font-weight: 400; line-height: 1.2; }
+#client-home .scene em { font-size: clamp(16px, 1.3vw, 19px); font-weight: 400; line-height: 1.35; }
+#client-home .tag { font-size: 12px; font-weight: 600; }
+#client-home :is(.box, .trust .box, .btn, button, form label) { font-weight: 600; }
+#client-home #contact form h3 { font-size: 23px; font-weight: 400; }
+#client-home #brochures .books b { font-size: clamp(17px, 1.4vw, 20px); font-weight: 400; }
+@media (max-width: 700px) {
+  #client-home { font-size: 15px; }
+  #client-home :is(h2, #products h2, .scene h2, #contact h2) { font-size: 28px; }
+  #client-home .card h3 { font-size: 22px; }
+  #client-home .card p { font-size: 15px; }
+}
