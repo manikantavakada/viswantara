@@ -443,3 +443,18 @@
 #client-home #quality+.line{margin-block:18px 26px;gap:12px}
 #client-home #quality+.line .box{padding:16px 8px;gap:9px}
 #client-home #quality+.line .box:last-child{flex-direction:row;justify-content:center}}
+
+/* Extend the homepage background across wide screens while keeping content centered. */
+@media (min-width: 1321px) {
+  #client-home { position: relative; isolation: isolate; }
+  #client-home::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: #fcf8f0;
+    z-index: -1;
+    pointer-events: none;
+  }
+}
