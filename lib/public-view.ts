@@ -55,7 +55,7 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
  const slides = [
    [c.hero,'Rice harvest in Andhra Pradesh','Harvest'],
    [c.heroSecond,'Buffalo ghee in a copper bowl','Ghee'],
-   [c.heroThird,'Fresh turmeric rhizomes','Turmeric'],
+   ['/images/home/chillies.webp','Dry red chillies','Red chillies'],
  ]
  const home = () => `<section class="harvest">
    <div class="harvest-copy">

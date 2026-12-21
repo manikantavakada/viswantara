@@ -5,34 +5,34 @@
 #client-home :where(button){cursor:pointer}
 
 #client-home *{box-sizing:border-box}
-#client-home{background:#fcf8f0;color:#081f44;margin:0;font:17px/1.33 'DM Sans',sans-serif,sans-serif}
+#client-home{background:#fcf8f0;color:#081f44;margin:0;font:17px/1.33 Arial,sans-serif,sans-serif}
 #client-home{max-width:1320px;margin:auto}
 #client-home a{text-decoration:none;color:inherit}
 #client-home img{display:block;width:100%;object-fit:cover}
 #client-home .row,#client-home .logo,#client-home .line,#client-home .btn,#client-home .badge,#client-home .box,#client-home footer,#client-home .actions{display:flex;align-items:center}
 #client-home .row,#client-home footer{justify-content:space-between}
 #client-home footer a:hover{text-decoration:underline}
-#client-home .logo{font:bold clamp(27px,3.2vw,43px)/1 Montserrat,sans-serif;letter-spacing:-.05em;gap:10px}
-#client-home .logo small,#client-home .word small{display:block;text-align:center;font:bold .35em 'DM Sans',sans-serif;letter-spacing:.07em;margin-top:5px}
-#client-home sup{font:normal .28em 'DM Sans',sans-serif;vertical-align:top}
+#client-home .logo{font:bold clamp(27px,3.2vw,43px)/1 Georgia,sans-serif;letter-spacing:-.05em;gap:10px}
+#client-home .logo small,#client-home .word small{display:block;text-align:center;font:bold .35em Arial,sans-serif;letter-spacing:.07em;margin-top:5px}
+#client-home sup{font:normal .28em Arial,sans-serif;vertical-align:top}
 #client-home .logo svg{width:1.55em;height:1.55em}
-#client-home button,#client-home .btn{background:linear-gradient(165deg,#237239,#003718 75%);font:bold 15px 'DM Sans',sans-serif;border-radius:40px;border:1px solid #12512e;color:white;justify-content:center;padding:12px 22px;gap:10px;cursor:pointer;width:fit-content;text-align:center}
+#client-home button,#client-home .btn{background:linear-gradient(165deg,#237239,#003718 75%);font:bold 15px Arial,sans-serif;border-radius:40px;border:1px solid #12512e;color:white;justify-content:center;padding:12px 22px;gap:10px;cursor:pointer;width:fit-content;text-align:center}
 #client-home .btn:hover,#client-home button:hover{box-shadow:0 3px 12px #88602040;filter:brightness(1.14)}
 #client-home .light{background:#fffaf2;color:#073b25;border:1px solid #a4772b}
 #client-home .actions{gap:12px;flex-wrap:wrap}
 #client-home section{padding:18px 4%}
 #client-home .row>div{width:41%;z-index:1}
 #client-home .row>img{width:58%;mix-blend-mode:multiply}
-#client-home .tag{display:flex;align-items:center;color:#885609;font:bold clamp(13px,1.32vw,17px) 'DM Sans',sans-serif;letter-spacing:.065em;gap:12px;text-transform:uppercase;margin-bottom:13px}
+#client-home .tag{display:flex;align-items:center;color:#885609;font:bold clamp(13px,1.32vw,17px) Arial,sans-serif;letter-spacing:.065em;gap:12px;text-transform:uppercase;margin-bottom:13px}
 #client-home .tag:before,#client-home .tag:after{content:'';width:36px;height:2px;background:#c39947}
 #client-home .tag:after{width:55px}
-#client-home h2,#client-home h3,#client-home .word{font:bold clamp(34px,3.9vw,52px)/1.03 Montserrat,sans-serif;letter-spacing:-.036em;margin:0}
+#client-home h2,#client-home h3,#client-home .word{font:bold clamp(34px,3.9vw,52px)/1.03 Georgia,sans-serif;letter-spacing:-.036em;margin:0}
 #client-home em,#client-home .word small{color:#075029}
 #client-home p{margin:10px 0 18px;max-width:56ch}
 #client-home .line,#client-home .cards{margin:0 3%;gap:14px}
 #client-home .line{justify-content:center}
 #client-home .box,#client-home .card,#client-home form,#client-home .trust,#client-home .place{border:1px solid #eadbb8;background:linear-gradient(140deg,#fffefa,#faf3e6);border-radius:19px;box-shadow:0 7px 13px #75420920,0 2px 2px #be92345c}
-#client-home .box{flex:1;align-self:stretch;gap:10px;font:bold 15px/1.14 'DM Sans',sans-serif;padding:16px 10px;justify-content:center}
+#client-home .box{flex:1;align-self:stretch;gap:10px;font:bold 15px/1.14 Arial,sans-serif;padding:16px 10px;justify-content:center}
 #client-home .box small{display:block;font-weight:400;font-size:13px;margin-top:3px}
 #client-home .icon{width:38px;height:38px;flex:none;color:#966215}
 #client-home .badge{background:linear-gradient(145deg,#28743e,#00391d 75%);border-radius:100%;width:59px;height:59px;justify-content:center;flex:none}
@@ -62,13 +62,13 @@
 #client-home .scene>div{width:47%}
 #client-home .scene h2,#client-home #contact h2{font-size:clamp(34px,3.5vw,46px)}
 #client-home .scene p{font-size:16px;margin-bottom:10px}
-#client-home .scene em{display:block;font:bold italic clamp(18px,1.8vw,23px) Montserrat,sans-serif;margin-top:7px}
+#client-home .scene em{display:block;font:bold italic clamp(18px,1.8vw,23px) Georgia,sans-serif;margin-top:7px}
 #client-home .scene+.line{margin-top:8px;gap:12px}
 #client-home .line .btn{font-size:13px;padding:10px}
 #client-home .scene#markets>div,#client-home .scene#partner>div{width:41%}
 #client-home #markets img{object-position:bottom;width:66%}
 #client-home #partner img{object-position:50% 44%;width:55%}
-#client-home .place{flex:1;text-align:center;overflow:hidden;align-self:stretch;font:bold 20px/1 Montserrat,sans-serif;padding-bottom:11px}
+#client-home .place{flex:1;text-align:center;overflow:hidden;align-self:stretch;font:bold 20px/1 Georgia,sans-serif;padding-bottom:11px}
 #client-home .place img{aspect-ratio:1.8;object-position:top}
 #client-home .place span{display:block;font-size:30px;margin:-16px auto 6px;position:relative}
 #client-home #contact{margin:28px 0;gap:30px}
@@ -77,7 +77,7 @@
 #client-home #contact .box{display:block;text-align:center;font-size:14px;padding:12px 5px;overflow-wrap:anywhere}
 #client-home #contact svg{display:block;margin:auto;color:#06532d;width:28px}
 #client-home form{width:49%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:24px 30px}
-#client-home input,#client-home select{font:16px 'DM Sans',sans-serif;padding:9px 12px;min-width:0;background:white;border:1px solid #dfdace;border-radius:6px;color:inherit}
+#client-home input,#client-home select{font:16px Arial,sans-serif;padding:9px 12px;min-width:0;background:white;border:1px solid #dfdace;border-radius:6px;color:inherit}
 #client-home input,#client-home form button{grid-column:1/-1}
 #client-home form button{border-radius:12px;width:100%;font-size:19px}
 #client-home footer{align-items:flex-start;background:#003a27;color:white;padding:28px 4%;border-top:6px solid #ca9e46;gap:22px;font-size:15px}
@@ -183,12 +183,12 @@
 #client-home #brand .range img{height:0;flex:1;min-height:0;width:100%;mask:none;object-fit:cover;filter:none;mix-blend-mode:normal}
 #client-home #brand .range a:first-child img{object-fit:contain}
 #client-home .range a:nth-child(2),#client-home .range a:nth-child(3){height:clamp(155px,15vw,205px)}
-#client-home .range b{padding:13px 5px;font:bold 18px Montserrat,sans-serif;color:white;text-align:center;background:#102e58;border-top:3px solid #e7be61}
+#client-home .range b{padding:13px 5px;font:bold 18px Georgia,sans-serif;color:white;text-align:center;background:#102e58;border-top:3px solid #e7be61}
 #client-home .range a:nth-child(2) b{background:#9c2c1b}
 #client-home .range a:last-child b{background:#07532e}
 #client-home #contact .line{display:grid;grid-template-columns:1fr 1.3fr}
 #client-home #contact .box:last-child{grid-column:1/-1;padding:15px}
-#client-home address{font:normal 15px/1.4 'DM Sans',sans-serif;margin-top:5px}
+#client-home address{font:normal 15px/1.4 Arial,sans-serif;margin-top:5px}
 #client-home footer>div:last-child{max-width:315px}
 #client-home footer{flex-wrap:wrap}
 #client-home .place{display:flex;flex-direction:column;align-items:center}
@@ -210,14 +210,14 @@
 #client-home #brand .duo{display:block;width:60%;border:2px solid #c69535;border-radius:24px;overflow:hidden;background:linear-gradient(110deg,#0a295a 0%,#164478 20%,#fff8e7 20.2%,#fff9ef 79.8%,#086041 80%,#003a28);box-shadow:0 7px 20px #60420d21}
 #client-home #brand .duo img{mask:none;filter:none;mix-blend-mode:normal;width:100%;height:395px;object-fit:contain}
 #client-home .duo span{display:flex;border-top:3px solid #daae50}
-#client-home .duo b{width:50%;padding:14px 2px;background:#092854;color:#fff;text-align:center;font: bold 21px Montserrat,sans-serif}
+#client-home .duo b{width:50%;padding:14px 2px;background:#092854;color:#fff;text-align:center;font: bold 21px Georgia,sans-serif}
 #client-home .duo b+b{background:#005335}
 #client-home #brochures{padding:10px 4% 40px}
 #client-home .books{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
 #client-home .books a{display:flex;align-items:center;gap:7%;padding:24px 6%;border-radius:20px;background:linear-gradient(115deg,#e3edf7,#fafdff);border:1px solid #cedae5}
 #client-home .books a+a{background:linear-gradient(115deg,#d7eada,#fafdf7);border-color:#ccdcca}
 #client-home .books img{width:23%;transform:rotate(-6deg);box-shadow:4px 6px 10px #09204036}
-#client-home .books b{font:bold clamp(21px,2vw,29px) Montserrat,sans-serif}
+#client-home .books b{font:bold clamp(21px,2vw,29px) Georgia,sans-serif}
 #client-home .books small{display:block;margin:14px 0 0;color:#075039;font-weight:bold;font-size:15px}
 #client-home .books a:hover img{transform:rotate(0deg)}
 #client-home footer{background:radial-gradient(ellipse at top right,#076446,transparent 62%),linear-gradient(110deg,#081b44,#003d39);border-image:linear-gradient(90deg,#b98126,#ffdf85,#ad7526) 1;padding:36px 4% 18px;gap:26px 15px}
@@ -269,9 +269,9 @@
 #client-home #contact>div{width:42%}
 #client-home form h3,#client-home form small,#client-home .wide{grid-column:1/-1}
 #client-home form h3{font-size:28px}
-#client-home form small{font:13px/1.4 'DM Sans',sans-serif;color:#46556a}
-#client-home form label{font:bold 14px 'DM Sans',sans-serif;min-width:0}
-#client-home form input,#client-home form select,#client-home form textarea{display:block;width:100%;margin-top:6px;padding:11px 9px;font:16px 'DM Sans',sans-serif;border:1px solid #d4cebf;border-radius:7px;color:#122947;background:white}
+#client-home form small{font:13px/1.4 Arial,sans-serif;color:#46556a}
+#client-home form label{font:bold 14px Arial,sans-serif;min-width:0}
+#client-home form input,#client-home form select,#client-home form textarea{display:block;width:100%;margin-top:6px;padding:11px 9px;font:16px Arial,sans-serif;border:1px solid #d4cebf;border-radius:7px;color:#122947;background:white}
 #client-home form textarea{resize:vertical}
 #client-home form :focus-visible{outline:2px solid #126039}
 #client-home #contact address{line-height:1.5}
@@ -414,7 +414,7 @@
 #client-home #brochures .books img{width:44px;transform:rotate(-4deg);box-shadow:2px 3px 7px #10294533}
 #client-home .books span{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1}
 #client-home #brochures .books b{font-size:clamp(18px,1.65vw,23px)}
-#client-home #brochures .books small{font:600 13px 'DM Sans',sans-serif;white-space:nowrap;margin:0;padding:9px 13px;border-radius:24px;background:#102d50;color:white}
+#client-home #brochures .books small{font:600 13px Arial,sans-serif;white-space:nowrap;margin:0;padding:9px 13px;border-radius:24px;background:#102d50;color:white}
 #client-home #brochures .books a+a small{background:#075339}
 @media(max-width:1050px){
 #client-home #brochures{display:block}
