@@ -1,0 +1,446 @@
+/* Scope the reference design below the existing hero. */
+#client-home :where(*:not(svg,svg *)){all:revert;box-sizing:border-box}
+#client-home :where(section){scroll-margin-top:var(--head)}
+#client-home :where(input,select,textarea,button){font-family:inherit}
+#client-home :where(button){cursor:pointer}
+
+#client-home *{box-sizing:border-box}
+#client-home{background:#fcf8f0;color:#081f44;margin:0;font:17px/1.33 'DM Sans',sans-serif,sans-serif}
+#client-home{max-width:1320px;margin:auto}
+#client-home a{text-decoration:none;color:inherit}
+#client-home img{display:block;width:100%;object-fit:cover}
+#client-home .row,#client-home .logo,#client-home .line,#client-home .btn,#client-home .badge,#client-home .box,#client-home footer,#client-home .actions{display:flex;align-items:center}
+#client-home .row,#client-home footer{justify-content:space-between}
+#client-home footer a:hover{text-decoration:underline}
+#client-home .logo{font:bold clamp(27px,3.2vw,43px)/1 Montserrat,sans-serif;letter-spacing:-.05em;gap:10px}
+#client-home .logo small,#client-home .word small{display:block;text-align:center;font:bold .35em 'DM Sans',sans-serif;letter-spacing:.07em;margin-top:5px}
+#client-home sup{font:normal .28em 'DM Sans',sans-serif;vertical-align:top}
+#client-home .logo svg{width:1.55em;height:1.55em}
+#client-home button,#client-home .btn{background:linear-gradient(165deg,#237239,#003718 75%);font:bold 15px 'DM Sans',sans-serif;border-radius:40px;border:1px solid #12512e;color:white;justify-content:center;padding:12px 22px;gap:10px;cursor:pointer;width:fit-content;text-align:center}
+#client-home .btn:hover,#client-home button:hover{box-shadow:0 3px 12px #88602040;filter:brightness(1.14)}
+#client-home .light{background:#fffaf2;color:#073b25;border:1px solid #a4772b}
+#client-home .actions{gap:12px;flex-wrap:wrap}
+#client-home section{padding:18px 4%}
+#client-home .row>div{width:41%;z-index:1}
+#client-home .row>img{width:58%;mix-blend-mode:multiply}
+#client-home .tag{display:flex;align-items:center;color:#885609;font:bold clamp(13px,1.32vw,17px) 'DM Sans',sans-serif;letter-spacing:.065em;gap:12px;text-transform:uppercase;margin-bottom:13px}
+#client-home .tag:before,#client-home .tag:after{content:'';width:36px;height:2px;background:#c39947}
+#client-home .tag:after{width:55px}
+#client-home h2,#client-home h3,#client-home .word{font:bold clamp(34px,3.9vw,52px)/1.03 Montserrat,sans-serif;letter-spacing:-.036em;margin:0}
+#client-home em,#client-home .word small{color:#075029}
+#client-home p{margin:10px 0 18px;max-width:56ch}
+#client-home .line,#client-home .cards{margin:0 3%;gap:14px}
+#client-home .line{justify-content:center}
+#client-home .box,#client-home .card,#client-home form,#client-home .trust,#client-home .place{border:1px solid #eadbb8;background:linear-gradient(140deg,#fffefa,#faf3e6);border-radius:19px;box-shadow:0 7px 13px #75420920,0 2px 2px #be92345c}
+#client-home .box{flex:1;align-self:stretch;gap:10px;font:bold 15px/1.14 'DM Sans',sans-serif;padding:16px 10px;justify-content:center}
+#client-home .box small{display:block;font-weight:400;font-size:13px;margin-top:3px}
+#client-home .icon{width:38px;height:38px;flex:none;color:#966215}
+#client-home .badge{background:linear-gradient(145deg,#28743e,#00391d 75%);border-radius:100%;width:59px;height:59px;justify-content:center;flex:none}
+#client-home .badge .icon{color:#ffdf80;width:36px}
+#client-home .trust{padding:17px 0;margin-bottom:14px}
+#client-home .trust .box{background:none;box-shadow:none;border:none;border-radius:0;border-right:1px solid #cfbc99;padding:0;font-size:17px;gap:16px}
+#client-home .trust .box:last-child{border:none}
+#client-home #about img{height:clamp(275px,24vw,320px);width:59%;object-fit:fill;clip-path:inset(0 0 0 1.5%)}
+#client-home #products h2{font-size:clamp(31px,3.55vw,47px)}
+#client-home #products p{max-width:none;margin-bottom:0}
+#client-home .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#client-home .card{text-align:center;overflow:hidden;display:block;border-bottom:4px solid #dab05a;padding-bottom:12px;transition:transform .2s}
+#client-home .card:hover{transform:translateY(-4px)}
+#client-home .card img{aspect-ratio:1.92;border-radius:0 0 38% 0;border-bottom:3px solid #d7ae56;object-position:50% 64%}
+#client-home .card .badge{position:relative;margin:-47px auto 7px;border:2px solid #edc568;width:70px;height:70px;box-shadow:0 3px 8px #0003}
+#client-home .card h3{font-size:clamp(26px,2.55vw,34px)}
+#client-home .card p{max-width:29ch;margin:10px auto;padding:0 12px}
+#client-home .arrow{display:inline-block;border:1px solid #9f721b;color:#805208;font-size:22px;padding:1px 13px;border-radius:30px}
+#client-home #brand{margin-top:28px;background:radial-gradient(ellipse at 76% 82%,#f0dfbe,transparent 55%)}
+#client-home #brand>div{width:36%}
+#client-home #brand img{width:62%;height:clamp(355px,32vw,425px);object-fit:contain}
+#client-home .word{text-align:center;width:fit-content;margin:20px auto;font-size:clamp(43px,5.4vw,72px)}
+#client-home .word small{font-size:.3em;letter-spacing:.12em}
+#client-home .word svg{display:block;width:1.6em;height:.86em;margin:auto}
+#client-home .scene{position:relative;isolation:isolate;margin-top:25px;min-height:245px;display:flex;align-items:center}
+#client-home .scene img{position:absolute;right:0;top:0;width:60%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 24%);z-index:-1}
+#client-home .scene>div{width:47%}
+#client-home .scene h2,#client-home #contact h2{font-size:clamp(34px,3.5vw,46px)}
+#client-home .scene p{font-size:16px;margin-bottom:10px}
+#client-home .scene em{display:block;font:bold italic clamp(18px,1.8vw,23px) Montserrat,sans-serif;margin-top:7px}
+#client-home .scene+.line{margin-top:8px;gap:12px}
+#client-home .line .btn{font-size:13px;padding:10px}
+#client-home .scene#markets>div,#client-home .scene#partner>div{width:41%}
+#client-home #markets img{object-position:bottom;width:66%}
+#client-home #partner img{object-position:50% 44%;width:55%}
+#client-home .place{flex:1;text-align:center;overflow:hidden;align-self:stretch;font:bold 20px/1 Montserrat,sans-serif;padding-bottom:11px}
+#client-home .place img{aspect-ratio:1.8;object-position:top}
+#client-home .place span{display:block;font-size:30px;margin:-16px auto 6px;position:relative}
+#client-home #contact{margin:28px 0;gap:30px}
+#client-home #contact>div{width:49%}
+#client-home #contact .line{margin:0;gap:9px}
+#client-home #contact .box{display:block;text-align:center;font-size:14px;padding:12px 5px;overflow-wrap:anywhere}
+#client-home #contact svg{display:block;margin:auto;color:#06532d;width:28px}
+#client-home form{width:49%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:24px 30px}
+#client-home input,#client-home select{font:16px 'DM Sans',sans-serif;padding:9px 12px;min-width:0;background:white;border:1px solid #dfdace;border-radius:6px;color:inherit}
+#client-home input,#client-home form button{grid-column:1/-1}
+#client-home form button{border-radius:12px;width:100%;font-size:19px}
+#client-home footer{align-items:flex-start;background:#003a27;color:white;padding:28px 4%;border-top:6px solid #ca9e46;gap:22px;font-size:15px}
+#client-home footer .logo{font-size:31px}
+#client-home footer>div{display:grid;gap:8px}
+#client-home footer b{font-size:18px}
+#client-home footer p{max-width:30ch}
+#client-home iframe{width:100%;height:80dvh;border:none}
+@media(max-width:1100px){
+#client-home .line{gap:7px}
+#client-home .box,#client-home .trust .box{font-size:14px;gap:6px}
+#client-home .badge{width:45px;height:45px}
+#client-home .icon,#client-home .badge .icon{width:29px}
+#client-home .btn{padding:11px 14px;font-size:14px}
+#client-home .scene+.line{flex-wrap:wrap}
+#client-home .scene+.line .box{min-width:155px}
+#client-home footer{flex-wrap:wrap}}
+@media(max-width:900px){
+#client-home .line{flex-wrap:wrap}
+#client-home .trust .box{min-width:130px;flex-direction:column;text-align:center}
+#client-home .box{min-width:130px}
+#client-home .row>div,#client-home #brand>div{width:48%}
+#client-home .row>img,#client-home #about img,#client-home #brand img{width:51%;height:auto}
+#client-home .cards{gap:10px}
+#client-home .card p{font-size:15px}
+#client-home .card h3{font-size:23px}
+#client-home .card .badge{width:52px;height:52px;margin-top:-30px}
+#client-home .place{min-width:120px;font-size:16px}
+#client-home #contact{display:block}
+#client-home #contact>div,#client-home form{width:100%}
+#client-home form{margin-top:20px}
+#client-home .scene img{width:54%;mask-image:linear-gradient(90deg,transparent,#000 34%)}
+#client-home #markets img{width:57%}
+#client-home .scene#markets>div,#client-home .scene#partner>div,#client-home .scene>div{width:50%}}
+@media(max-width:700px){
+#client-home .row,#client-home .scene{display:flex;flex-direction:column;gap:16px}
+#client-home .row>div,#client-home #brand>div,#client-home .row>img,#client-home #about img,#client-home #brand img,#client-home .scene>div,#client-home .scene#markets>div,#client-home .scene#partner>div,#client-home .scene img,#client-home #partner img,#client-home #markets img{width:100%}
+#client-home .scene img{position:static;mask-image:none;border-radius:16px;height:auto;aspect-ratio:2}
+#client-home .cards{grid-template-columns:1fr;max-width:400px;margin:auto;gap:22px}
+#client-home .card h3{font-size:29px}
+#client-home .card p{font-size:17px}
+#client-home .trust .box{min-width:105px;border:none}
+#client-home .line .box{padding:10px 5px}
+#client-home .scene+.line .box{min-width:135px}
+#client-home section{padding:20px 5%}
+#client-home .logo{font-size:clamp(22px,6.6vw,32px)}
+#client-home .actions{gap:6px}
+#client-home .btn{font-size:13px;padding:11px 12px}
+#client-home .scene{margin-top:12px}
+#client-home .place{min-width:130px;max-width:210px}
+#client-home form{padding:16px;grid-template-columns:1fr}
+#client-home footer{display:grid;grid-template-columns:1fr 1fr;font-size:14px}
+#client-home footer>div:first-child,#client-home footer>div:last-child{grid-column:1/-1}
+#client-home footer .logo{font-size:26px}
+#client-home #contact .box{min-width:120px}
+#client-home #brand img{max-height:340px;object-fit:contain}}
+#client-home #brand{background:radial-gradient(ellipse at 65% 85%,#f7eedc,transparent 50%)}
+#client-home #brand img{mask-image:linear-gradient(transparent,#000 4%,#000 95%,transparent)}
+#client-home .card:last-child img{object-position:center 48%}
+#client-home .card{display:flex;flex-direction:column;align-items:center}
+#client-home .arrow{margin-top:auto}
+#client-home .place img{aspect-ratio:1.97}
+#client-home .place span{line-height:1.12}
+@media(min-width:701px){
+#client-home #partner{min-height:clamp(290px,26vw,350px)}
+#client-home #partner img{object-fit:fill;object-position:center;height:100%}
+#client-home #markets img{mask-image:linear-gradient(90deg,transparent 6%,#000 29%)}
+#client-home .scene p{max-width:47ch}}
+#client-home{background:#fcf8f0}
+#client-home .logo .Vishwvantara{width:1.65em;height:auto;clip-path:ellipse(49.9% 49.9%)}
+#client-home .logo .Corporate{width:6.45em;height:auto;filter:contrast(1.25);mix-blend-mode:multiply}
+#client-home footer .logo .Corporate{filter:contrast(1.65) grayscale(1) invert(1);mix-blend-mode:screen}
+#client-home #brand{background:none}
+#client-home #brand>div,#client-home .word{background:#fcf8f0}
+#client-home footer .logo{background:#003a27}
+#client-home .word{width:70%;margin:13px auto}
+#client-home .word .Vishvanta{width:100%;height:auto;mix-blend-mode:multiply;filter:contrast(1.04)}
+#client-home #about img,#client-home #brand img{mix-blend-mode:darken;filter:brightness(1.055) contrast(1.065)}
+#client-home #about img{clip-path:inset(0 0 0 2.5%)}
+#client-home #brand img{filter:brightness(1.04) contrast(1.055)}
+#client-home .scene img,#client-home #markets img{mask-image:linear-gradient(90deg,transparent 4%,black 30%),linear-gradient(transparent,black 9%,black 90%,transparent);mask-composite:intersect}
+#client-home #markets img{mask-image:linear-gradient(90deg,transparent 10%,black 34%),linear-gradient(transparent,black 9%,black 90%,transparent)}
+#client-home #partner img{mask-image:linear-gradient(90deg,transparent,black 18%),linear-gradient(transparent,black 6%,black 94%,transparent)}
+#client-home .box,#client-home .card,#client-home form,#client-home .trust,#client-home .place{background:#fffdf8;box-shadow:0 3px 7px #633d0715}
+#client-home .trust .box{background:none;box-shadow:none}
+@media(max-width:700px){
+#client-home .scene img,#client-home #markets img,#client-home #partner img{mask-image:none}
+#client-home .logo{font-size:min(7vw,32px)}}
+#client-home .cards .card img{object-position:50% 24%}
+#client-home #quality+.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#client-home #quality+.line .box{min-width:0}
+@media(max-width:1000px){
+#client-home #quality+.line .box{flex-direction:column;text-align:center;justify-content:flex-start}}
+@media(max-width:700px){
+#client-home #quality+.line{grid-template-columns:repeat(2,minmax(0,1fr))}
+#client-home #quality+.line .box:last-child{grid-column:1/-1;flex-direction:row;justify-content:center}}
+#client-home #brand{margin:30px 3%;padding:28px 3%;border:1px solid #e9d5ac;border-radius:26px;background:#fcf8f0;gap:3%}
+#client-home #brand>div{width:34%}
+#client-home #brand .word{max-width:245px}
+#client-home #brand .range{width:63%;display:grid;grid-template-columns:1.58fr 1fr;gap:14px}
+#client-home .range a{display:flex;flex-direction:column;overflow:hidden;border-radius:19px;background:#fff;box-shadow:0 4px 14px #49320c1c;border:1px solid #e5c78b}
+#client-home .range a:first-child{grid-row:span 2}
+#client-home #brand .range img{height:0;flex:1;min-height:0;width:100%;mask:none;object-fit:cover;filter:none;mix-blend-mode:normal}
+#client-home #brand .range a:first-child img{object-fit:contain}
+#client-home .range a:nth-child(2),#client-home .range a:nth-child(3){height:clamp(155px,15vw,205px)}
+#client-home .range b{padding:13px 5px;font:bold 18px Montserrat,sans-serif;color:white;text-align:center;background:#102e58;border-top:3px solid #e7be61}
+#client-home .range a:nth-child(2) b{background:#9c2c1b}
+#client-home .range a:last-child b{background:#07532e}
+#client-home #contact .line{display:grid;grid-template-columns:1fr 1.3fr}
+#client-home #contact .box:last-child{grid-column:1/-1;padding:15px}
+#client-home address{font:normal 15px/1.4 'DM Sans',sans-serif;margin-top:5px}
+#client-home footer>div:last-child{max-width:315px}
+#client-home footer{flex-wrap:wrap}
+#client-home .place{display:flex;flex-direction:column;align-items:center}
+#client-home .place span{z-index:1}
+@media(max-width:950px){
+#client-home #brand{flex-direction:column;gap:20px}
+#client-home #brand>div,#client-home #brand .range{width:100%}
+#client-home #brand>div{text-align:center}
+#client-home #brand .tag,#client-home #brand .btn,#client-home #brand p{justify-content:center;margin-inline:auto}
+#client-home .range b{font-size:15px}}
+@media(max-width:560px){
+#client-home #brand .range{grid-template-columns:1fr 1fr;gap:8px}
+#client-home .range a:first-child{grid-column:span 2;grid-row:auto;height:285px}
+#client-home .range b{font-size:14px;padding:10px 3px}
+#client-home .range a:not(:first-child) b{height:54px;display:grid;place-items:center}
+#client-home #contact .line{grid-template-columns:1fr}
+#client-home #contact .box{width:100%}}
+#client-home #brand{background:linear-gradient(110deg,#fcf8f0 38%,#ffefc5 64%,#f6da91);overflow:hidden;padding-block:24px}
+#client-home #brand .duo{display:block;width:60%;border:2px solid #c69535;border-radius:24px;overflow:hidden;background:linear-gradient(110deg,#0a295a 0%,#164478 20%,#fff8e7 20.2%,#fff9ef 79.8%,#086041 80%,#003a28);box-shadow:0 7px 20px #60420d21}
+#client-home #brand .duo img{mask:none;filter:none;mix-blend-mode:normal;width:100%;height:395px;object-fit:contain}
+#client-home .duo span{display:flex;border-top:3px solid #daae50}
+#client-home .duo b{width:50%;padding:14px 2px;background:#092854;color:#fff;text-align:center;font: bold 21px Montserrat,sans-serif}
+#client-home .duo b+b{background:#005335}
+#client-home #brochures{padding:10px 4% 40px}
+#client-home .books{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+#client-home .books a{display:flex;align-items:center;gap:7%;padding:24px 6%;border-radius:20px;background:linear-gradient(115deg,#e3edf7,#fafdff);border:1px solid #cedae5}
+#client-home .books a+a{background:linear-gradient(115deg,#d7eada,#fafdf7);border-color:#ccdcca}
+#client-home .books img{width:23%;transform:rotate(-6deg);box-shadow:4px 6px 10px #09204036}
+#client-home .books b{font:bold clamp(21px,2vw,29px) Montserrat,sans-serif}
+#client-home .books small{display:block;margin:14px 0 0;color:#075039;font-weight:bold;font-size:15px}
+#client-home .books a:hover img{transform:rotate(0deg)}
+#client-home footer{background:radial-gradient(ellipse at top right,#076446,transparent 62%),linear-gradient(110deg,#081b44,#003d39);border-image:linear-gradient(90deg,#b98126,#ffdf85,#ad7526) 1;padding:36px 4% 18px;gap:26px 15px}
+#client-home footer .logo{background:transparent}
+#client-home footer b{color:#ffdb86}
+#client-home footer aside{width:100%;border-top:1px solid #ffffff55;padding-top:16px;display:flex;justify-content:space-between;color:#ffdf98;font-size:14px}
+@media(min-width:951px){
+#client-home footer{display:grid;grid-template-columns:1.15fr .7fr .87fr 1.3fr}
+#client-home footer aside{grid-column:1/-1}
+#client-home footer .logo{font-size:clamp(23px,2.3vw,31px)}}
+#client-home #brand .duo{background:linear-gradient(90deg,#102d59 0%,#204d84 49%,#0b6243 51%,#00412b 100%)}
+@media(max-width:950px){
+#client-home #brand{background:#fcf8f0}
+#client-home #brand .duo{width:100%}
+#client-home #brand .duo img{height:min(65vw,395px)}
+#client-home .books{gap:10px}
+#client-home .books a{padding:16px 4%}}
+@media(max-width:700px){
+#client-home .books{grid-template-columns:1fr}
+#client-home .duo b{font-size:16px}
+#client-home footer>div:last-of-type,#client-home footer aside{grid-column:1/-1}
+#client-home footer aside{gap:12px}
+#client-home footer aside a{white-space:nowrap}
+#client-home footer .logo{font-size:24px}}
+#client-home #brand{position:relative;isolation:isolate;margin:24px 0 0;border:none;border-radius:0;padding:16px 3% 16px 5%;background:radial-gradient(ellipse 40% 50% at 67% 52%,#ffe39a,transparent);gap:0;flex-direction:row}
+#client-home #brand>div{width:35%;background:none;text-align:left}
+#client-home #brand>div{z-index:auto}
+#client-home #brand .word{background:#fcf8f0;mix-blend-mode:multiply;max-width:226px;margin:14px auto}
+#client-home #brand .btn{margin:0;background:linear-gradient(135deg,#17623a,#00361e);color:white;border:1px solid #be9344}
+#client-home #brand .tag{justify-content:flex-start}
+#client-home #brand .stage{width:65%;z-index:1;display:block}
+#client-home #brand .stage svg{display:block}
+#client-home #brand .silk{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(90deg,transparent 30%,black 46%,black 93%,transparent);z-index:-1}
+#client-home #brand+#quality{margin-top:2px}
+@media(max-width:900px){
+#client-home #brand{flex-direction:column;padding:20px 3% 0;gap:0;background:radial-gradient(ellipse 50% 28% at 50% 73%,#ffe6ab,transparent)}
+#client-home #brand>div{width:100%;text-align:center}
+#client-home #brand .word{max-width:190px}
+#client-home #brand .tag{justify-content:center}
+#client-home #brand .btn{margin:auto}
+#client-home #brand .stage{width:100%;max-width:620px;position:relative}
+#client-home #brand .silk{width:145%;left:-42%;top:auto;bottom:0;height:min(62vw,417px);mask-image:linear-gradient(90deg,transparent 29%,black 38%,black 92%,transparent)}}
+#client-home #partner img{object-fit:cover;object-position:50% 48%}
+#client-home footer address,#client-home footer a[href^="tel:"],#client-home footer a[href^="mailto:"]{position:relative;padding-left:29px;overflow-wrap:anywhere;min-height:22px}
+#client-home .contactMark{position:absolute;width:19px;height:19px;top:1px;left:0}
+@media(min-width:701px) and (max-width:970px){
+#client-home #partner img{width:54%;height:auto;top:50%;transform:translateY(-50%)}}
+#client-home #contact form{gap:14px 16px;padding:26px;width:55%}
+#client-home #contact>div{width:42%}
+#client-home form h3,#client-home form small,#client-home .wide{grid-column:1/-1}
+#client-home form h3{font-size:28px}
+#client-home form small{font:13px/1.4 'DM Sans',sans-serif;color:#46556a}
+#client-home form label{font:bold 14px 'DM Sans',sans-serif;min-width:0}
+#client-home form input,#client-home form select,#client-home form textarea{display:block;width:100%;margin-top:6px;padding:11px 9px;font:16px 'DM Sans',sans-serif;border:1px solid #d4cebf;border-radius:7px;color:#122947;background:white}
+#client-home form textarea{resize:vertical}
+#client-home form :focus-visible{outline:2px solid #126039}
+#client-home #contact address{line-height:1.5}
+#client-home #contact .box{padding-block:18px}
+@media(max-width:1000px){
+#client-home #contact{display:block}
+#client-home #contact form,#client-home #contact>div{width:100%}
+#client-home #contact form{margin-top:20px}}
+@media(max-width:700px){
+#client-home #contact form{padding:18px;gap:12px}} 
+@media(min-width:701px){
+#client-home #markets{justify-content:flex-end}
+#client-home #markets img{left:0;right:auto;width:60%;mask-image:linear-gradient(90deg,black 68%,transparent 97%),linear-gradient(transparent,black 8%,black 91%,transparent);mask-composite:intersect}
+#client-home #markets>div{width:45%}}
+@media(max-width:700px){
+#client-home #markets img{order:-1}}
+#client-home #markets img{clip-path:inset(0 0 0 3.6%);transform:translateX(-3.6%)}
+@media(max-width:700px){
+#client-home #markets img{transform:translateX(-1.8%)}}
+#client-home #markets,#client-home #about{display:grid;grid-template-columns:54fr 43fr;gap:3%;padding:22px 3%;align-items:center}
+#client-home .scene#markets>div,#client-home #about>div{width:100%}
+#client-home #markets img,#client-home #about img{grid-row:1;grid-column:1;order:-1;position:static;transform:none;clip-path:none;mask:none;filter:none;mix-blend-mode:normal;width:100%;height:auto;aspect-ratio:2;object-fit:cover;border:1px solid #c39947;border-radius:0}
+@media(max-width:700px){
+#client-home #markets,#client-home #about{grid-template-columns:1fr;gap:18px;padding-inline:5%}}
+#client-home #about .seedFrame{grid-column:1;grid-row:1;position:relative;padding:3px;background:linear-gradient(125deg,#9e660e,#ffdf81 24%,#ba7e18 44%,#ffe9a3 72%,#ab7516);border-radius:34% 3% 34% 3% / 93% 6% 93% 6%;box-shadow:0 10px 17px -10px #774c1975}
+#client-home #about .seedFrame img{display:block;border:0;border-radius:inherit;aspect-ratio:2;object-fit:cover}
+@media(max-width:700px){
+#client-home #about .seedFrame{padding:2px}}
+#client-home #about .seedFrame{grid-column:1;grid-row:1;position:relative;padding:0;background:#fcf8f0;outline:1px solid #be9039;outline-offset:4px;border-radius:50% 50% 10px 10px / 44% 44% 10px 10px;box-shadow:0 10px 17px -10px #774c1975}
+#client-home #about .seedFrame img{display:block;border:0;border-radius:inherit;aspect-ratio:2;object-fit:cover}
+@media(max-width:700px){
+#client-home #about .seedFrame{padding:0}}
+#client-home #about{grid-template-columns:43fr 53fr;gap:4%;padding:12px 5%}
+#client-home #about .seedFrame{max-width:466px;justify-self:end;outline:none;box-shadow:none;border-radius:50% 50% 8px 8px / 30% 30% 8px 8px;overflow:hidden}
+#client-home #about .seedFrame img{filter:saturate(.82)}
+#client-home #markets .mapArt{position:relative;grid-column:1;grid-row:1;margin:0;width:100%;overflow:hidden;border:1px solid #c39947}
+#client-home #markets .mapArt img{border:0}
+
+@media(max-width:700px){
+#client-home #about{grid-template-columns:1fr;gap:14px}
+#client-home #about .seedFrame{width:78%;justify-self:center}}
+#client-home #about .seedFrame,#client-home #markets .mapArt{background:none;border:0;outline:none;box-shadow:none;border-radius:0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 82%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+#client-home #about .seedFrame img,#client-home #markets .mapArt img{border-radius:0;border:0}
+#client-home #quality img{object-fit:cover;object-position:center}
+#client-home #quality img,#client-home #partner img{border:none;border-radius:0;outline:none;box-shadow:none;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 93%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+#client-home .card img,#client-home .place img,#client-home .card,#client-home .place,#client-home .trust,#client-home .box,#client-home .books a,#client-home form{border:0;outline-offset:3px}
+#client-home .card .badge{border:0}
+#client-home #brand{margin:12px 0 0;padding:0 4%;justify-content:space-between;align-items:center}
+#client-home #brand>div{width:39%;padding:12px 0}
+#client-home #brand .stage{width:55%}
+#client-home #brand .word{width:48%;max-width:204px;margin:10px auto}
+#client-home #brand .tag{margin-bottom:8px}
+#client-home #brand p{margin:8px 0 14px}
+#client-home #brand+#quality{margin-top:0}
+@media(min-width:701px) and (max-width:900px){
+#client-home #brand{flex-direction:row}
+#client-home #brand>div{text-align:left;width:42%}
+#client-home #brand .btn{margin:0}
+#client-home #brand .tag{justify-content:flex-start}
+#client-home #brand .silk{inset:0;width:100%;height:100%;mask-image:linear-gradient(90deg,transparent 40%,black 55%,black 93%,transparent)}
+}
+@media(max-width:700px){
+#client-home #brand{margin:0;padding:20px 4% 0}
+#client-home #brand>div{width:100%;padding:0}
+#client-home #brand .word{max-width:154px;margin:8px auto}
+#client-home #brand p{margin:6px auto 12px}
+#client-home #brand .stage{width:95%;max-width:455px}
+#client-home #brand .silk{height:min(57vw,306px)}}
+@media(min-width:701px){
+#client-home #brand .silk{mask-image:linear-gradient(90deg,transparent 41%,black 53%,black 93%,transparent)}}
+#client-home #contact .formtop{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;gap:5px;flex-wrap:wrap}
+#client-home #contact form{padding:18px 22px;gap:8px 14px;margin-top:0}
+#client-home #contact form h3{font-size:24px}
+#client-home #contact form label{font-size:13px}
+#client-home #contact form :is(input,select,textarea){margin-top:4px;padding:7px 9px;font-size:15px}
+#client-home #contact form button{padding:10px;font-size:17px}
+#client-home #contact form>small{text-align:center;font-size:12px}
+@media(min-width:1001px){
+#client-home #contact{display:grid;grid-template-columns:44fr 53fr;gap:3%;align-items:stretch;margin:16px 0}
+#client-home #contact>div,#client-home #contact form{width:100%}
+#client-home #contact>div{display:flex;flex-direction:column;justify-content:space-between;padding:4px 0}
+#client-home #contact .line{gap:14px}
+#client-home #contact .box{padding:17px 6px;font-size:16px}
+#client-home #contact .box small{font-size:14px}
+#client-home #contact .box svg{margin:0 auto 5px}
+#client-home #contact address{max-width:51ch;text-wrap:balance;margin:6px auto 0}
+#client-home #contact p{margin:12px 0 18px;line-height:1.45}
+}
+@media(max-width:1000px){
+#client-home #contact form{margin-top:18px}
+#client-home #contact form :is(input,select,textarea){font-size:16px;padding:10px}}
+@media(max-width:700px){
+#client-home #contact form{padding:16px;gap:12px}}
+#client-home footer{display:grid;grid-template-columns:1.06fr .55fr .7fr 1.18fr 1fr;gap:24px 18px;padding-inline:3%}
+#client-home footer aside{grid-column:1/-1}
+#client-home footer>div{min-width:0;align-content:start}
+#client-home footer .logo{font-size:clamp(22px,2vw,27px)}
+#client-home footer .office{max-width:none;grid-template-rows:auto 1fr auto auto;align-self:stretch}
+#client-home footer .office address{margin:0;line-height:1.45}
+#client-home footer .office a{font-size:14px}
+#client-home footer b{font-size:17px}
+@media(max-width:1160px){
+#client-home footer{grid-template-columns:1fr 1fr 1fr 1fr}
+#client-home footer>div:first-child{grid-column:1/3}
+#client-home footer .office{grid-column:span 2}
+#client-home footer .logo{font-size:27px}}
+@media(max-width:700px){
+#client-home footer{grid-template-columns:1fr 1fr;padding-inline:5%}
+#client-home footer .office{grid-column:1/-1}
+#client-home footer .logo{font-size:24px}
+#client-home footer .office+.office{border-top:1px solid #ffffff44;padding-top:18px}}
+#client-home footer{grid-template-columns:1.05fr .68fr 1.24fr 1fr;gap:26px 3%;align-items:start}
+#client-home footer>div:first-child{display:flex;justify-content:center;align-self:center}
+#client-home footer .logo{flex-direction:column;gap:14px;max-width:100%;width:255px}
+#client-home footer .logo .Vishwvantara{width:126px;height:auto}
+#client-home footer .logo .Corporate{width:100%;height:auto}
+#client-home footer .social{display:flex;gap:11px;margin-top:6px}
+#client-home footer .social a{display:grid;place-items:center;color:#ffdc89;border:1px solid #e6c57588;width:35px;height:35px;border-radius:50%}
+#client-home footer .social svg{width:21px;height:21px}
+@media(max-width:1000px){
+#client-home footer{grid-template-columns:1fr 1fr;gap:26px}
+#client-home footer>div:first-child,#client-home footer .office{grid-column:auto}}
+@media(max-width:700px){
+#client-home footer{grid-template-columns:1fr;gap:22px}
+#client-home footer>div:nth-child(2){display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#client-home footer>div:nth-child(2)>b{width:100%;text-align:center}
+#client-home footer .social{width:100%;justify-content:center}
+#client-home footer .logo{width:220px}
+#client-home footer .logo .Vishwvantara{width:105px}
+#client-home footer .office{max-width:none}}
+#client-home footer .social a:is(:hover,:focus-visible){background:#ffdc89;color:#082447}
+#client-home footer .office{grid-template-rows:auto auto auto auto;align-content:start;gap:11px}
+#client-home footer .office address{margin:0}
+#client-home #brochures{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3%;padding:10px 4% 24px}
+#client-home #contact{margin-bottom:0}
+#client-home #brochures .tag{margin:0}
+#client-home #brochures .tag:after{display:none}
+#client-home #brochures .books{margin:0;gap:16px}
+#client-home #brochures .books a{padding:10px 18px;gap:16px;border-radius:13px}
+#client-home #brochures .books img{width:44px;transform:rotate(-4deg);box-shadow:2px 3px 7px #10294533}
+#client-home .books span{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1}
+#client-home #brochures .books b{font-size:clamp(18px,1.65vw,23px)}
+#client-home #brochures .books small{font:600 13px 'DM Sans',sans-serif;white-space:nowrap;margin:0;padding:9px 13px;border-radius:24px;background:#102d50;color:white}
+#client-home #brochures .books a+a small{background:#075339}
+@media(max-width:1050px){
+#client-home #brochures{display:block}
+#client-home #brochures .tag{margin-bottom:10px}
+#client-home #brochures .books a{padding:9px 12px;gap:12px}}
+@media(max-width:850px){
+#client-home .books span{display:grid;gap:5px}
+#client-home #brochures .books a small,#client-home #brochures .books a+a small{background:none;color:#075339;padding:0}}
+@media(max-width:700px){
+#client-home #brochures .books{gap:8px}
+#client-home #brochures .books img{width:35px}
+#client-home #brochures{padding:0 5% 20px}}
+#client-home #about .seedFrame{mask-image:linear-gradient(90deg,transparent,#000 5%,#000 89%,transparent),linear-gradient(transparent,#000 5.5%,#000 94.5%,transparent);mask-composite:intersect}
+@media(max-width:700px){}
+#client-home #brand+#quality{margin-top:20px;padding-block:30px}
+#client-home #quality .tag{margin-bottom:16px}
+#client-home #quality em{margin:12px 0;line-height:1.25}
+#client-home #quality p{font-size:17px;line-height:1.52;margin:0;max-width:50ch;text-wrap:balance}
+#client-home #quality+.line{margin-block:20px 35px;gap:16px}
+#client-home #quality+.line .box{padding:21px 12px;gap:12px;line-height:1.25}
+#client-home #quality+.line small{margin-top:7px;line-height:1.35;font-size:14px}
+@media(max-width:1180px){
+#client-home #quality+.line .box{flex-direction:column;text-align:center;justify-content:flex-start}}
+@media(max-width:700px){
+#client-home #brand+#quality{margin-top:8px;padding-block:18px 0;gap:20px}
+#client-home #quality+.line{margin-block:18px 26px;gap:12px}
+#client-home #quality+.line .box{padding:16px 8px;gap:9px}
+#client-home #quality+.line .box:last-child{flex-direction:row;justify-content:center}}
+

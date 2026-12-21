@@ -10,7 +10,7 @@ export function PublicControls({marks}:{marks:string[][]}) {
     const controller = new AbortController()
     const options = {signal:controller.signal}
     // Keep the enquiry API and the admin inbox compatible with the new buyer fields.
-    const form = document.querySelector<HTMLFormElement>('#enquiry form')
+    const form = document.querySelector<HTMLFormElement>('#enquiry form, #client-home form')
     if (form && 'FormDataEvent' in window) {
       const extras = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-extra] [name]')
       extras.forEach(field=>{

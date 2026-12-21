@@ -27,27 +27,6 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
  const label = (title: string) => `<div class="label">${title}</div>`
  const heading = (tag: string,title: string) => label(tag)+`<h2>${title}</h2>`
  const cta = `<section class="cta dark"><div>${label('Trade enquiries')}<h2>Bring Vishvanta <i>to your market.</i></h2><p>Share your product, pack size, volume and destination with our export team.</p>${button('Partner With Us')}</div></section>`
- const promises = [
-   ['Responsible Sourcing','M16 29V15M16 21Q2 21 3 7Q16 7 16 21ZM16 15Q16 3 29 3Q29 15 16 15Z'],
-   ['Quality Assurance','M16 2L28 7V15Q28 24 16 30Q4 24 4 15V7ZM10 15L14 19L22 11'],
-   ['Product Traceability','M3 4H16L30 18L18 30L3 16ZM12 10A2 2 0 1 1 8 10A2 2 0 1 1 12 10'],
-   ['Export Excellence','M6 3H19L26 10V29H6ZM19 3V10H26M11 16H21M11 21H18'],
-   ['Lasting Partnerships','M3 15L16 11L29 15L25 24M7 24L3 15M8 13V6H24V13M16 6V2M16 11V22M2 27Q6 23 10 27T18 27T26 27L30 27']
- ]
- const ribbon = `<div class="trade-strip">${promises.map(([text,path])=>`<div><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>${text}</div>`).join('')}</div>`
- const checks = [
-   ['Responsible Sourcing','Supplier selection and evaluation'],
-   ['Quality Assurance','Product-specific quality standards'],
-   ['Testing & Compliance','Applicable regulatory requirements'],
-   ['Product Traceability','From sourcing to shipment'],
-   ['Export-Ready Packaging','Product protection and presentation']
- ]
- const trust = `<section class="quality-route">
-   <div class="panorama">${heading('Our Approach · Quality & Traceability','Quality at Every Step.<br><i>Confidence in Every Shipment.</i>')}
-   <p>Our approach to quality covers supplier selection, product specifications, packaging and shipment preparation. We focus on consistency, traceability and the requirements of each market.</p></div>
-   <ol>${checks.map(([title,desc],i)=>`<li><small>0${i+1}</small><b>${title}</b>${desc}</li>`).join('')}</ol>
-   <div class="credential-row">${line('View registrations','quality')}
-   <div class="proof">${marks.map(([src,name],index)=>`<button data-mark="${index}">${picture(src,name+' mark',128,true)}<b>${name}</b></button>`).join('')}</div></div></section>`
  const ports = [['UAE','uae'],['Sri Lanka','sri-lanka'],['Saudi Arabia','saudi'],['China','china'],['Thailand','thailand']]
  const landscapes = `<section class="atlas dark">
    <div class="spread"><div>${heading('Global Markets','Connecting Markets.<br><i>Creating Opportunities.</i>')}</div>
@@ -78,32 +57,6 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
    [c.heroSecond,'Buffalo ghee in a copper bowl','Ghee'],
    [c.heroThird,'Fresh turmeric rhizomes','Turmeric'],
  ]
- const company = `<section class="company story dark">
-   <div>${heading('The Company','Indian Roots.<br><i>International Vision.</i>')}
-   <p>Vishwvantara Exports Pvt Ltd is an India-based food export company. We source and supply agricultural commodities, food products and consumer goods under our own brand, Vishvanta.</p>
-   <p>From whole red chillies and rice to Vishvanta ghee, we build lasting relationships through consistent quality and dependable service.</p>
-   ${line('Discover Vishwvantara','about')}</div>${film}
-   <svg class="voyage" aria-hidden="true" viewBox="0 0 1200 72" fill="none">
-     <path id="passage" d="M0 60 Q185 -28 398 39 T806 36 T1200 48" stroke="currentColor" stroke-dasharray="4 6"/>
-     <circle r="5" fill="currentColor"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#passage"/></animateMotion></circle>
-   </svg></section>`
- const divisions = [
-   ['chillies','Agricultural Commodities','We source Indian agricultural commodities, including Teja and Sannam red chillies, to meet buyer specifications.','products/chillies'],
-   ['rice','Food & Value-Added Products','Our range includes rice and other foods selected for consistent quality across markets.','products/rice'],
-   ['ghee','Vishvanta Consumer Products','Our Vishvanta range brings Indian foods, including cow and buffalo ghee, to retail shelves.','brand']
- ]
- const range = `<section class="selection" id="collection">
-   <div class="spread"><div>${heading('Our Business Portfolio','Diverse Products.<br><i>Global Possibilities.</i>')}</div><div><p>A growing portfolio of carefully sourced foods and Vishvanta products for international markets.</p>${line('View all products','products')}</div></div>
-   <div class="divisions">${divisions.map(([photo,title,desc,path],i)=>`<a href="/${path}">${picture('/images/trade/'+photo+'.webp','',1080)}<small>0${i+1}</small><h3>${title}</h3><p>${desc}</p></a>`).join('')}</div>
-   <div role="navigation" class="commodities" aria-label="Product categories">${data.categories.map(row=>`<a href="/products/${row.slug}">${picture(escape(categoryPhoto(row)),"",128)}${escape(row.name)}</a>`).join('')}</div></section>`
- const feature = `<section class="campaign">${picture('/images/trade/tins.webp','Vishvanta cow and buffalo ghee tins',828)}
-   <div>${heading('Our Consumer Brand','Vishvanta<sup>™</sup>')}
-   <p>Vishvanta™ is the flagship consumer brand of Vishwvantara Exports Pvt Ltd. Our range begins with pure cow and buffalo ghee, bringing the flavours of Indian cooking to households around the world.</p>${button('Explore Vishvanta','brand')}</div></section>`
- const partner = `<section class="invitation dark"><div>${heading('Partner With Us','Let’s Build Lasting<br><i>Global Partnerships.</i>')}
-   <p>We welcome importers, distributors, wholesalers, retailers and institutional buyers seeking dependable sourcing, consistent product quality and long-term business opportunities.</p>
-   <a class="button" href="#enquiry">Partner With Us</a></div>
-   <aside>${label('Trade Partner Support')}${['Reliable Supply Chain','Diverse Product Portfolio','Dedicated Business Support','Mutual Growth'].map(item=>`<div>${item}</div>`).join('')}</aside></section>`
- const brochures = `<section class="downloads"><h2>Brochures</h2>${[['profile','Corporate Profile','company-profile'],['catalogue','Product Catalogue','product-catalogue']].map(([cover,title,file])=>`<a download href="/${file}.pdf">${picture('/images/trade/'+cover+'.webp','',256)}<span>${title}<small>Download PDF ↓</small></span></a>`).join('')}</section>`
  const home = () => `<section class="harvest">
    <div class="harvest-copy">
      <div class="origin">Indian food exports · Andhra Pradesh</div>
@@ -124,7 +77,7 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
      <div class="photo-select">${slides.map(([,alt,name],index)=>`
        <button aria-label="Show ${alt}" aria-pressed="${index===0}">${name}</button>`).join('')}</div>
    </div>
- </section>${ribbon}${company}${range}${feature}${trust}${destinations}${process}${partner}${enquiry(undefined)}${brochures}`
+ </section>`
  const visual:Record<string,[string,string]> = {
    about:['/images/trade/roots.webp','A seedling in sunlit soil'],
    quality:['/images/trade/supply.webp','Illustration of a food supply warehouse beside fields'],
@@ -152,13 +105,10 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
  const brand = () => `<section class="split brand-feature"><div>${label('Our brand')}<h1>Vishvanta</h1><p>${c.brand}</p>${flagship?line('Explore '+flagship[1],'product/'+flagship[0]):line('Explore products','products')}</div>${picture(c.brandImage,'Golden ghee and a spoon in a copper bowl',1200)}</section><section class="split pack"><div>${flagship?pack(flagship):picture(c.brandImage,"Vishvanta brand imagery")}</div><div>${heading('Vishvanta Buffalo Ghee','A taste of <i>tradition.</i>')}<p>${flagship?.[3]??""}</p>${button('Request a Quote',flagship?'partner/'+flagship[0]:'partner')}</div></section>`+cta
  const quality = () => intro('Quality & traceability','Care at <i>every step.</i>','From sourcing to dispatch, we check product quality, packing and documentation against agreed requirements. Contact us for the records relevant to your order.')+`<section class="range"><h2>Registrations <i>& compliance</i></h2><div class="marks">${marks.map(([src,name,desc],i)=>`<button data-mark="${i}">${picture(src,desc+' mark',256,true)}<b>${name}</b></button>`).join('')}</div></section>`+process+cta
  const markets = () => destinations.replace('<h2>', '<h1>').replace('</h2>', '</h1>')+process+cta
- const enquiry = (product: Entry | undefined, contact=false) => `<section id="enquiry" class="split enquiry">${page==='home'?`<div>${heading('Contact & Business Enquiries','Let’s Discuss Your <i>Business Requirements.</i>')}
- <p>Whether you want to source products, explore distribution opportunities or discuss a partnership, our team is ready to assist you.</p>
- <address><b>Corporate Office (India)</b>Vishwvantara Exports Pvt Ltd<br>${c.address}<br><a href="tel:+919160555946">+91-9160555946</a><br><a href="mailto:enquiry@vishwvantara.com">enquiry@vishwvantara.com</a></address>
- <address><b>Regional Office (GCC)</b>Vishvanta Agri Foods LLC<br>Flat No. 304, Al Nahda, Dubai, United Arab Emirates<br><a href="tel:+971555979546">+971-555979546</a><br><a href="mailto:enquiry@vishvanta.com">enquiry@vishvanta.com</a></address></div>`:`<div>${label(contact?'Contact us':'Partner with us')}<h1>${contact?'Get in <i>touch.</i>':'Request a <i>quote.</i>'}</h1>
+ const enquiry = (product: Entry | undefined, contact=false) => `<section id="enquiry" class="split enquiry"><div>${label(contact?'Contact us':'Partner with us')}<h1>${contact?'Get in <i>touch.</i>':'Request a <i>quote.</i>'}</h1>
  <p>${contact?'Vishwvantara Exports Pvt Ltd<br>'+c.address:'We work with importers, distributors, retailers and food producers. Tell us what you need, how much and where it’s going so we can discuss packing and pricing.'}</p>
  <a href="mailto:${c.email}">${c.email}</a><br><a href="tel:${c.phone.replace(/[^+\d]/g,'')}">${c.phone}</a> · <a href="tel:${c.phoneAlt.replace(/[^+\d]/g,'')}">${c.phoneAlt}</a>
- ${contact?`<iframe class="map" title="Office location in Upparagudem" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=${encodeURIComponent(data.content.address)}&amp;output=embed"></iframe>`:picture('/images/trade/partners.webp','Trading partners meeting',1080)}</div>`}
+ ${contact?`<iframe class="map" title="Office location in Upparagudem" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=${encodeURIComponent(data.content.address)}&amp;output=embed"></iframe>`:picture('/images/trade/partners.webp','Trading partners meeting',1080)}</div>
  <form action="/api/enquiries" method="post">
  <h2 class="wide">Business enquiry</h2><small class="wide">* Required fields</small>
  <input type="hidden" name="returnTo" value="${contact?'contact':'partner'}">
