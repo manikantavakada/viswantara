@@ -8,16 +8,6 @@ const $ = (s) => document.querySelector(s),
   msg = $("#message"),
   drafts = {},
   notice = $("#status");
-function setMenu(open) {
-  menu.classList.toggle("open", open);
-  toggle.setAttribute("aria-expanded", open);
-  toggle.textContent = open ? "×" : "☰";
-}
-toggle.onclick = () => setMenu(!menu.classList.contains("open"));
-menu.onclick = () => setMenu(false);
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") setMenu(false);
-});
 let current;
 function route() {
   const id = location.hash.slice(1),
