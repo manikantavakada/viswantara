@@ -4,7 +4,8 @@ import { navigation } from './navigation'
 
 // Keep the supplied documents isolated from the site's global typography and layout.
 function documentResponse(html: string, section: string) {
-  html = html.replace(/<header[\s\S]*?<\/header>/, navigation(section))
+  html = html.replace(/src="\/screens\/(about|products)\.js"/g, 'src="/screens/$1.js?v=shared-navigation"')
+    .replace(/<header[\s\S]*?<\/header>/, navigation(section))
     .replace('</head>', '<link rel="stylesheet" href="/screens/navigation.css"></head>')
     .replace('</body>', '<script src="/screens/navigation.js"></script></body>')
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
