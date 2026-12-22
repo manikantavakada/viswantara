@@ -5,7 +5,7 @@ import './client-home.css'
 import { clientHome } from '@/lib/client-home'
 import Image from 'next/image'
 import { preload } from 'react-dom'
-import { notFound, permanentRedirect } from 'next/navigation'
+import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { siteContent, siteUrl } from '@/lib/content'
 import { renderPublic } from '@/lib/public-view'
@@ -22,6 +22,14 @@ async function resolve(params:Props['params']) {
   if(!extra.length && section==='categories' && slug) {
     const aliases:Record<string,string> = {'black-gram':'gram','dry-chillies':'chillies'}
     permanentRedirect('/products/'+encodeURIComponent(Object.hasOwn(aliases,slug)?aliases[slug]:slug))
+  }
+  if (!extra.length && section === 'product') {
+    const details: Record<string, string> = {
+      rice: 'rice', 'indian-basmati-rice': 'rice', 'indian-sona-masoori': 'rice',
+      chillies: 'chillies', 'teja-s17': 'chillies', 'sanam-334': 'chillies',
+      ghee: 'ghee', 'vishvanta-buffalo-ghee': 'ghee', 'vishvanta-cow-ghee': 'ghee',
+    }
+    if (Object.hasOwn(details, slug)) redirect('/products/' + details[slug])
   }
   const data = await siteContent()
   if(!extra.length && section==='products' && slug && !data.categories.some(row=>row.slug===slug)) {
