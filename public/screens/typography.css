@@ -1,0 +1,143 @@
+/* Shared type scale for the content pages and homepage sections. */
+:root {
+  --site-body: 'DM Sans', Arial, sans-serif;
+  --site-heading: Georgia, 'Times New Roman', serif;
+  --site-body-size: 16px;
+  --site-title-size: clamp(36px, 3vw, 44px);
+  --site-heading-size: clamp(30px, 2.7vw, 42px);
+  --site-card-size: clamp(23px, 2vw, 28px);
+  --site-section-space: 32px;
+}
+body[data-screen], #client-home {
+  font-family: var(--site-body);
+  font-size: var(--site-body-size);
+  line-height: 1.6;
+}
+body[data-screen] :is(main, dialog, .cta) :is(h1, h2, h3),
+#client-home :is(h2, h3) {
+  font-family: var(--site-heading);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+body[data-screen] main h1 {
+  font-size: var(--site-title-size);
+}
+body[data-screen] :is(main, .cta) h2,
+#client-home :is(h2, #products h2, .scene h2, #contact h2) {
+  font-size: var(--site-heading-size);
+}
+body[data-screen] main h3, #client-home .card h3 {
+  font-size: var(--site-card-size);
+}
+body[data-screen] main :is(.copy p, .hero-copy p) {
+  font-size: var(--site-body-size);
+  line-height: 1.65;
+  max-width: 48ch;
+}
+body[data-screen] main :is(h1, h2) em { font-weight: 400; }
+body[data-screen] main .eyebrow {
+  font: 600 12px/1.4 var(--site-body);
+  letter-spacing: .1em;
+  margin-block: 0 16px;
+}
+body[data-screen] :is(.btn, .button, .link, label) {
+  font-family: var(--site-body);
+  font-size: 14px;
+  font-weight: 600;
+}
+body[data-screen] .btn {
+  padding: 12px 22px;
+  border-radius: 30px;
+  line-height: 1.4;
+}
+body[data-screen] :is(input, select, textarea) {
+  font: 400 16px/1.5 var(--site-body);
+}
+body[data-screen] dialog h2 {
+  font-size: 26px;
+  line-height: 1.25;
+}
+body[data-screen="products"] .wrap {
+  width: min(1200px, calc(100% - 92px));
+}
+body[data-screen="products"] .hero {
+  width: min(1200px, calc(100% - 92px));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  padding-block: var(--site-section-space);
+}
+body[data-screen="products"] .copy {
+  min-width: 0;
+  padding: 0;
+}
+body[data-screen="products"] .copy p {
+  margin-block: 18px 24px;
+}
+body[data-screen="products"] .crumb {
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+body[data-screen="products"] .rule {
+  margin-block: var(--site-section-space) 24px;
+  gap: 20px;
+}
+body[data-screen="products"] .rule:before,
+body[data-screen="products"] .rule:after {
+  height: 1px;
+  flex-shrink: 0;
+}
+body[data-screen="products"] .pad {
+  padding: 24px;
+  gap: 0;
+}
+body[data-screen="products"] .pad p { margin-block: 12px 20px; }
+body[data-screen="products"] .duo {
+  margin-block: var(--site-section-space);
+}
+body[data-screen="products"] .duo h3 { font-size: 24px; }
+body[data-screen="products"] .brandbox {
+  padding: 32px;
+  margin-bottom: var(--site-section-space);
+}
+body[data-screen="products"] .tag {
+  font: italic 19px/1.4 var(--site-heading);
+}
+body[data-screen="products"] dt {
+  font: 600 16px/1.5 var(--site-body);
+}
+body[data-screen="products"] dd { font-size: 16px; line-height: 1.6; }
+body[data-screen="products"] dl div { padding-block: 16px; }
+body[data-screen="products"] .cta { padding-block: 40px; }
+body[data-screen="products"] .cta h2 { margin-bottom: 24px; }
+@media (max-width: 820px) {
+  :root {
+    --site-body-size: 15px;
+    --site-title-size: 34px;
+    --site-heading-size: 30px;
+    --site-card-size: 24px;
+    --site-section-space: 24px;
+  }
+  body[data-screen="products"] .wrap,
+  body[data-screen="products"] .hero {
+    width: calc(100% - 40px);
+  }
+  body[data-screen="products"] .hero { gap: 24px; }
+  body[data-screen="products"] .copy { width: 100%; }
+  body[data-screen="products"] .lead { width: 100%; }
+  body[data-screen="products"] .rule { gap: 12px; }
+  body[data-screen="products"] .rule:before,
+  body[data-screen="products"] .rule:after { width: 24px; }
+  body[data-screen="products"] .pad,
+  body[data-screen="products"] .brandbox { padding: 24px 20px; }
+  body[data-screen="products"] .duo h3 { font-size: 22px; }
+  body[data-screen="products"] dt,
+  body[data-screen="products"] dd { font-size: 14px; }
+  body[data-screen="products"] .cta { padding: 32px 20px; }
+}
+@media print {
+  body[data-screen="products"] .hero { width: 100%; gap: 16px; padding-block: 16px; }
+  body[data-screen="products"] main h1 { font-size: 34px; }
+  body[data-screen="products"] main h2 { font-size: 28px; }
+  body[data-screen="products"] main h3 { font-size: 20px; }
+}

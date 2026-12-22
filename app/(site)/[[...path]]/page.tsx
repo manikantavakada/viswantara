@@ -78,6 +78,7 @@ export default async function PublicPage({params,searchParams}:Props) {
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <link rel="stylesheet" href="/screens/navigation.css"/>
+    <link rel="stylesheet" href="/screens/typography.css?v=1"/>
     <div style={{display:'contents'}} dangerouslySetInnerHTML={{__html:navigation(section,c.logo)}}/>
     <Script src="/screens/navigation.js" strategy="afterInteractive"/>
     {isCatalog?<main className="storefront" id="main" tabIndex={-1}><Catalog data={data} category={category} product={product}/></main>:<main className="storefront" id="main" tabIndex={-1} dangerouslySetInnerHTML={{__html:html}}/>}
