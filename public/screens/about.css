@@ -1477,3 +1477,26 @@ body {
     max-height: none;
   }
 }
+
+/* Give desktop sections balanced columns and natural artwork proportions. */
+@media (min-width: 761px) {
+  :root { --content: 1200px; }
+  .hero { padding-top: 32px; }
+  .hero-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    min-height: 0;
+  }
+  .hero-copy { padding-block: 24px; }
+  .hero-copy h1 {
+    font-size: clamp(36px, 3vw, 44px);
+    letter-spacing: -.025em;
+    line-height: 1.25;
+  }
+  .hero-copy p { max-width: 48ch; line-height: 1.75; }
+  .hero-visual { height: auto; aspect-ratio: 4 / 3; }
+  .hero-visual img { object-fit: cover; object-position: center; }
+  .feature-strip { margin-top: 24px; }
+  main h2 { letter-spacing: -.025em; }
+  .split > * { min-width: 0; }
+}
