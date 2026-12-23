@@ -1221,23 +1221,6 @@ body {
   }
 }
 
-/* Hero title: exactly two lines on desktop, without changing surrounding layout */
-@media (min-width: 761px) {
-  .hero-copy h1 {
-    font-size: clamp(30px, 2.85vw, 41px);
-    max-width: none;
-    letter-spacing: -0.045em;
-  }
-  .hero-title-first {
-    white-space: nowrap;
-  }
-}
-@media (max-width: 760px) {
-  .hero-title-first {
-    white-space: normal;
-  }
-}
-
 /* Restore the original editorial asymmetric image treatment. */
 .about .photo.rice.new-section-art {
   border-radius: 27px 104px 68px 24px;
@@ -1487,7 +1470,11 @@ body {
     gap: clamp(28px, 4vw, 56px);
     min-height: 0;
   }
-  .hero-copy { padding-block: 24px; }
+  .hero-copy {
+    --site-title-size: clamp(38px, 3vw, 44px);
+    min-width: 0;
+    padding-block: 24px;
+  }
   .hero-copy h1 {
     font-size: clamp(36px, 3vw, 44px);
     letter-spacing: -.025em;
