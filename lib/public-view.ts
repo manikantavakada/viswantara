@@ -60,13 +60,9 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
  const home = () => `<section class="harvest">
    <div class="harvest-copy">
      <div class="origin">Indian food exports · Andhra Pradesh</div>
-     <h1><span>${c.headline}</span><i>${c.headlineAccent}</i></h1>
-     <p>${c.heroDescription}</p>
-     <div class="export-glance" aria-label="Export products and markets">
-       <div><span>What we export</span><strong>Rice · Ghee · Spices · Pulses · Onions</strong></div>
-       <div><span>Markets we serve</span><strong>Middle East · Asia · Africa · Europe · North America</strong><a href="/markets">Explore destinations</a></div>
-     </div>
-     <div class="actions">${button()}${line('Explore Products','products')}</div>
+     <h1>From Our Roots<br>to <em>Your World.</em></h1>
+     <p>Connecting India with global markets through a diverse portfolio of agricultural commodities, food products and our own consumer brand, Vishvanta, driven by quality, integrity and lasting partnerships.</p>
+     <div class="actions"><a class="button" href="/products">Explore Our Products →</a><a class="button hero-partner" href="/#partner">Partner With Us</a></div>
    </div>
    <div class="album" role="group" aria-label="From the farms">
      <div class="sun-art" aria-hidden="true"></div>

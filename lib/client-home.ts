@@ -17,7 +17,7 @@ export const clientHome = String.raw`
 <h2>Indian Roots.<br>International Vision.</h2>
 <p>Vishwvantara Exports Pvt Ltd is an India-based food export company. We source and supply agricultural commodities, food products and consumer goods under our own brand, Vishvanta.<br><br>From whole red chillies and rice to Vishvanta ghee, we build lasting relationships through consistent quality and dependable service.</p>
 <a class="btn light" href="#markets">Discover Vishwvantara →</a></div>
-<div class="seedFrame"><img loading="lazy" alt="Seedling growing in sunlit soil" src="/images/home/roots.webp"></div>
+<div class="company-globe motion-frame"><video muted playsinline loop preload="none" aria-label="Animated globe showing trade routes from India" poster="/motion/routes.webp" src="/motion/routes.mp4"></video></div>
 </section>
 <section id=products>
 <div class=tag>Our Business Portfolio</div>
@@ -76,15 +76,15 @@ export const clientHome = String.raw`
 </section>
 <div class="line ">
 <div class=box>
-<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 23V12Q1 12 2 3Q12 3 12 12Q12 2 22 2Q22 13 12 13M6 7L12 13L18 6"/></svg><span>Responsible Sourcing<small>Supplier selection and evaluation</small></span></div>
+<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 23V12Q1 12 2 3Q12 3 12 12Q12 2 22 2Q22 13 12 13M6 7L12 13L18 6"/></svg><span>Sourcing at Origin<small>Direct sourcing from producers</small></span></div>
 <div class=box>
-<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 4H4v18h16V4h-4M8 2h8v5H8ZM8 12h8m-8 5h8"/></svg><span>Quality Assurance<small>Product-specific quality standards</small></span></div>
+<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 4H4v18h16V4h-4M8 2h8v5H8ZM8 12h8m-8 5h8"/></svg><span>Food Safety &amp; Quality<small>Product specifications and quality checks</small></span></div>
 <div class=box>
-<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 2h8M10 2v7L3 21h18L14 9V2M7 15h10"/></svg><span>Testing & Compliance<small>Applicable regulatory requirements</small></span></div>
+<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 2h8M10 2v7L3 21h18L14 9V2M7 15h10"/></svg><span>Batch Traceability<small>Traceability from sourcing to shipment</small></span></div>
 <div class=box>
-<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 14h8v8H2ZM14 14h8v8h-8ZM8 2h8v8H8ZM6 14v-2h12v2M12 10v2"/></svg><span>Product Traceability<small>From sourcing to shipment</small></span></div>
+<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 14h8v8H2ZM14 14h8v8h-8ZM8 2h8v8H8ZM6 14v-2h12v2M12 10v2"/></svg><span>Export-Grade Packing<small>Product protection and presentation</small></span></div>
 <div class=box>
-<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2L3 5v8q0 6 9 10 9-4 9-10V5ZM7 12l4 4 6-7"/></svg><span>Export-Ready Packaging<small>Product protection and presentation</small></span></div></div>
+<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2L3 5v8q0 6 9 10 9-4 9-10V5ZM7 12l4 4 6-7"/></svg><span>Reliable Global Supply<small>Coordinated packing and shipment</small></span></div></div>
 <section class=scene id=markets>
 <div>
 <div class=tag>Global Markets</div>

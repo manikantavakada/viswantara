@@ -493,3 +493,13 @@
 #client-home :is(b, strong, .tag, .box, .btn, button, form label, footer b) {
   font-family: 'DM Sans', Arial, sans-serif;
 }
+
+/* Reuse the original globe animation in the company introduction. */
+#client-home #about .company-globe {
+  grid-column:1;grid-row:1;width:100%;min-width:0;overflow:hidden;
+  background:#092f24;border:0;border-radius:0;box-shadow:none;
+}
+#client-home #about .company-globe video {
+  display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;
+  border:0;border-radius:0;
+}

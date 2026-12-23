@@ -32,3 +32,25 @@ header.shared-navigation{height:68px;gap:14px}
 .shared-navigation .main-menu{width:24px}
 }
 @media(max-width:410px){header.shared-navigation{gap:10px}}
+
+/* Final corporate header specification. */
+header.shared-navigation {background:#fcf8f0;color:#0b2548;height:96px}
+.shared-navigation .main-logo img {width:clamp(220px,19vw,290px)}
+.shared-navigation #links a {font:500 16px/1.5 'DM Sans',Arial,sans-serif;color:#0b2548}
+.shared-navigation #links a:hover,.shared-navigation #links a[aria-current] {color:#0b2548}
+.shared-navigation #links a:after {height:1px;background:#bd9142}
+.shared-navigation .main-quote {font:500 15px/1.4 'DM Sans',Arial,sans-serif;background:#105732}
+.shared-navigation .main-quote:hover {background:#073a2f}
+.shared-navigation #links {gap:clamp(16px,1.8vw,30px)}
+@media(max-width:1100px){.shared-navigation #links {background:#fcf8f0}}
+@media(max-width:760px){
+  header.shared-navigation{height:78px;padding-inline:20px;gap:12px}
+  .shared-navigation .main-logo img {width:clamp(160px,40vw,205px)}
+  .shared-navigation .main-quote {font-size:15px;padding-inline:16px;height:44px}
+  .shared-navigation #links a {font-size:16px}
+}
+@media(max-width:370px){
+  header.shared-navigation{padding-inline:12px;gap:8px}
+  .shared-navigation .main-logo img {width:145px}
+  .shared-navigation .main-quote {padding-inline:10px}
+}

@@ -238,3 +238,20 @@ header.site-head .quote:hover,.storefront .button:hover{background:#ba3823;color
  .storefront .world .motion-frame{max-width:420px}
 }
 @media(max-width:380px){.storefront .world .countries{grid-template-columns:1fr}}
+
+/* Reference hero copy and typography with the existing origin and carousel. */
+.storefront .harvest h1 {
+  font:700 clamp(40px,4.4vw,68px)/1.08 Georgia,'Times New Roman',serif;
+  letter-spacing:-.035em;color:#0a2245;margin:24px 0;
+}
+.storefront .harvest h1 em {color:#105732;font-style:italic;font-weight:700}
+.storefront .harvest p {font:400 16px/1.6 'DM Sans',Arial,sans-serif;max-width:48ch;text-wrap:initial}
+.storefront .harvest .actions {gap:12px;flex-wrap:wrap}
+.storefront .harvest .actions .button {background:#105732;color:white;font-size:14px;height:46px;padding-inline:22px}
+.storefront .harvest .actions .hero-partner {background:transparent;color:#105732;border:1px solid #b68122}
+@media(max-width:760px){
+  .storefront .harvest h1 {font-size:clamp(34px,8vw,46px);margin:0;text-align:center}
+  .storefront .harvest p {font-size:15px;line-height:1.6;margin:0 auto}
+  .storefront .harvest .actions {margin:0;gap:10px}
+  .storefront .harvest .actions .button {font-size:13px;padding-inline:17px;height:44px}
+}
