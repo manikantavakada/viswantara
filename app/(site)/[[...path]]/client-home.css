@@ -497,9 +497,10 @@
 /* Reuse the original globe animation in the company introduction. */
 #client-home #about .company-globe {
   grid-column:1;grid-row:1;width:100%;min-width:0;overflow:hidden;
-  background:#092f24;border:0;border-radius:0;box-shadow:none;
+  background:transparent;border:0;border-radius:0;box-shadow:none;
 }
 #client-home #about .company-globe video {
   display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;
+  mask-image:radial-gradient(circle closest-side, #000 81%, transparent 84%);
   border:0;border-radius:0;
 }

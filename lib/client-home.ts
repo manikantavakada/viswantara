@@ -48,7 +48,7 @@ export const clientHome = String.raw`
 <h2 class=word>
 <svg class="Vishvanta" viewBox="235 193 725 590" role="img" aria-label="Vishvanta"><image width="1200" height="896" href="/images/home/wordmark.webp"/></svg></h2>
 <p>Vishvanta™ is the flagship consumer brand of Vishwvantara Exports Pvt Ltd. Our range begins with pure cow and buffalo ghee, bringing the flavours of Indian cooking to households around the world.</p>
-<a class="btn light" href="/products/ghee">Explore Vishvanta →</a></div>
+<a class="btn light" href="/vishvanta">Explore Vishvanta →</a></div>
 <a class="stage" href="/products/ghee" aria-label="Explore Vishvanta cow and buffalo ghee">
 <svg viewBox="0 0 1100 740" width="100%" role="img" aria-label="Vishvanta cow and buffalo ghee on a golden podium">
 <defs>
@@ -163,8 +163,8 @@ export const clientHome = String.raw`
 <a class="" href="#main">Home</a>
 <a class="" href="#about">About Us</a>
 <a class="" href="#products">Our Products ⌄</a>
-<a class="" href="#brand">Vishvanta</a>
-<a class="" href="#contact">Trade Enquiry</a>
+<a class="" href="/vishvanta">Vishvanta</a>
+<a class="" href="/vishvanta#enquiry">Trade Enquiry</a>
 <div class="social">
 <a href="https://www.instagram.com/vishwvantara/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @vishwvantara" title="Instagram @vishwvantara">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>

@@ -78,7 +78,7 @@ export default async function PublicPage({params,searchParams}:Props) {
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <link rel="stylesheet" href="/screens/navigation.css?v=final"/>
-    <link rel="stylesheet" href="/screens/typography.css?v=final"/>
+    <link rel="stylesheet" href="/screens/typography.css?v=enquiries"/>
     <div style={{display:'contents'}} dangerouslySetInnerHTML={{__html:navigation(section,c.logo)}}/>
     <Script src="/screens/navigation.js" strategy="afterInteractive"/>
     {isCatalog?<main className="storefront" id="main" tabIndex={-1}><Catalog data={data} category={category} product={product}/></main>:<main className="storefront" id="main" tabIndex={-1} dangerouslySetInnerHTML={{__html:html}}/>}
@@ -86,7 +86,7 @@ export default async function PublicPage({params,searchParams}:Props) {
     <footer className="site-foot"><div className="footgrid">
       <div><a className="logo" href="/"><Image src={c.logo} width={250} height={75} alt="Vishwvantara Exports"/></a>
       <p>Indian food exports from Upparagudem, Andhra Pradesh.</p><div className="social">{[['Instagram',c.instagram],['YouTube',c.youtube],['Facebook',c.facebook]].filter(([,url])=>url).map(([label,url])=><a key={label} href={url}>{label}</a>)}</div></div>
-      <div><b>Quick Links</b><a href="/">Home</a>{['about','products','brand'].map(key=><a key={key} href={key==='brand'?'/products/ghee':'/'+key}>{labels[key]}</a>)}<a href="/#contact">Trade Enquiry</a></div>
+      <div><b>Quick Links</b><a href="/">Home</a>{['about','products','brand'].map(key=><a key={key} href={key==='brand'?'/vishvanta':'/'+key}>{labels[key]}</a>)}<a href="/vishvanta#enquiry">Trade Enquiry</a></div>
       <div><b>Our products</b>{data.categories.map(item=><a href={'/products/'+item.slug} key={item.id}>{item.name}</a>)}</div>
       <div><b>Business enquiries</b><a href="/partner">Partner With Us</a><a href="/contact">Contact Us</a><a href={'mailto:'+c.email}>{c.email}</a>{[c.phone,c.phoneAlt].filter(Boolean).map(number=><a key={number} href={'tel:'+tel(number)}>{number}</a>)}</div>
     </div><div className="base">© 2026 Vishwvantara Exports Pvt Ltd. All Rights Reserved. <a href="#main">Back to top ↑</a> <a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a></div></footer>

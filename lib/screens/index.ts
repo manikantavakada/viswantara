@@ -3,12 +3,12 @@ import path from 'node:path'
 import { navigation } from './navigation'
 
 // Keep the supplied documents isolated from the site's global typography and layout.
-function documentResponse(html: string, section: string) {
-  html = html.replace(/<body([^>]*)>/, '<body data-screen="' + (section === 'about' ? 'about' : 'products') + '"$1>')
+function documentResponse(html: string, section: string, screen = section) {
+  html = html.replace(/<body([^>]*)>/, '<body data-screen="' + screen + '"$1>')
     .replace('href="/screens/about.css"', 'href="/screens/about.css?v=balanced-desktop"')
     .replace(/src="\/screens\/(about|products)\.js"/g, 'src="/screens/$1.js?v=shared-navigation"')
     .replace(/<header[\s\S]*?<\/header>/, navigation(section))
-    .replace('</head>', '<link rel="stylesheet" href="/screens/navigation.css?v=final"><link rel="stylesheet" href="/screens/typography.css?v=final"></head>')
+    .replace('</head>', '<link rel="stylesheet" href="/screens/navigation.css?v=final"><link rel="stylesheet" href="/screens/typography.css?v=enquiries"></head>')
     .replace('</body>', '<script src="/screens/navigation.js"></script></body>')
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
 }
@@ -23,5 +23,20 @@ export async function productScreen(view: 'products' | 'rice' | 'chilli' | 'ghee
   const html = template.replace(/<section class="view" id="(\w+)"/g, (_, id) =>
     `<section class="view" id="${id}" ${id === view ? 'data-default' : 'hidden'}`
   )
-  return documentResponse(html, view === 'ghee' ? 'brand' : 'products')
+  return documentResponse(html, view === 'ghee' ? 'brand' : 'products', 'products')
+}
+
+
+const enquiryResults: Record<string, string> = {
+  received: 'Thank you. We received your enquiry.',
+  invalid: 'The enquiry could not be saved. Please check your details and try again.',
+  limited: 'You have reached the enquiry limit. Please try again later.',
+}
+
+export async function enquiryScreen(screen: 'contact' | 'vishvanta', result = '') {
+  let html = await readFile(path.join(process.cwd(), 'lib/screens', screen + '.html'), 'utf8')
+  if (screen === 'contact' && Object.hasOwn(enquiryResults, result)) {
+    html = html.replace('<!-- enquiry-result -->', '<p role="status" class="enquiry-result">' + enquiryResults[result] + '</p>')
+  }
+  return documentResponse(html, screen === 'vishvanta' ? 'brand' : 'contact', screen)
 }
