@@ -130,23 +130,23 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
   privacy:()=>intro('Draft · pending review','Privacy <i>Policy</i>',c.privacy),
   terms:()=>intro('Draft · pending review','Terms &amp; <i>Conditions</i>',c.terms),
  }
- const certificationTopics = [
+ const certificationTopics: { name: string; match: RegExp; image?: string }[] = [
    { name: 'APEDA', match: /apeda/i },
    { name: 'IEC', match: /\biec\b/i },
    { name: 'FSSAI', match: /fssai/i },
-   { name: 'Spices Board', match: /spices board/i },
-   { name: 'Halal', match: /halal/i },
+   { name: 'Spices Board', match: /spices board/i, image: '/images/certificates/spices-board.png' },
+   { name: 'Halal', match: /halal/i, image: '/images/certificates/halal-mark.svg' },
  ]
  const documentation = '/contact?topic=documentation#write'
  const certifications = page === 'home' ? `<section id="certifications" aria-labelledby="certifications-title">
    <h2 id="certifications-title">Certifications</h2>
    <p>Committed to quality, food safety and regulatory compliance.</p>
    <div class="certificate-cards">
-     ${certificationTopics.map(({ name, match }) => {
+     ${certificationTopics.map(({ name, match, image }) => {
        const index = marks.findIndex(([, title]) => match.test(title))
        return index >= 0
-         ? `<button type="button" data-mark="${index}">${picture(marks[index][0], '', 256, true)}<span>${name}</span></button>`
-         : `<a href="${documentation}"><span>${name}</span><small>Ask about documentation</small></a>`
+         ? `<button type="button" data-mark="${index}">${picture(marks[index][0], '', 256, true)}<span>${name}</span><small>View details</small></button>`
+         : `<a href="${documentation}">${image ? `<img src="${image}" width="68" height="68" alt="" loading="lazy">` : '<span class="certificate-placeholder" aria-hidden="true"></span>'}<span>${name}</span><small>Ask about documentation</small></a>`
      }).join('')}
    </div>
    <p>All relevant certificates and supporting documents are available to buyers and business partners upon request.</p>

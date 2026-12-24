@@ -561,36 +561,40 @@
   gap: 12px;
   margin: 24px auto;
 }
-#client-home .certificate-cards > * {
+#client-home #certifications .certificate-cards > * {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
+  width: 100%;
   min-width: 0;
-  min-height: 130px;
+  min-height: 150px;
   padding: 12px 8px;
   border: 1px solid #e6dcc9;
   border-radius: 12px;
   background: #fffdf8;
   color: #10294a;
-  font-weight: 600;
+  font: 600 16px/1.4 var(--site-body);
+  text-align: center;
 }
-#client-home .certificate-cards img {
+#client-home .certificate-cards img,
+#client-home .certificate-placeholder {
   width: 68px;
   height: 68px;
   object-fit: contain;
 }
-#client-home .certificate-cards small { font-size: 13px; font-weight: 400; }
+#client-home .certificate-cards small { min-height: 2.8em; font-size: 13px; font-weight: 400; }
 #client-home .certificate-cards > :hover { border-color: #bd9142; }
-#client-home #certifications .btn { background: #10294a; }
+#client-home #certifications .btn { background: #10294a; margin-inline: auto; }
 @media (max-width: 700px) {
   #client-home #about { grid-template-columns: minmax(0, 1fr); }
   #client-home #about h2 { --site-heading-size: 33px; }
   #client-home #about .company-globe { grid-column: 1; grid-row: 2; }
-  #client-home #quality + .line,
-  #client-home .certificate-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #client-home #quality + .line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #client-home .certificate-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #client-home .certificate-cards > * { grid-column: span 2; }
   #client-home #quality + .line .box:last-child { flex-direction: column; }
-  #client-home #quality + .line .box:last-child,
-  #client-home .certificate-cards > :last-child { grid-column: 1 / -1; }
+  #client-home #quality + .line .box:last-child { grid-column: 1 / -1; }
+  #client-home .certificate-cards > :last-child { grid-column: 2 / span 2; }
 }
