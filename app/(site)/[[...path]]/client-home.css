@@ -503,11 +503,11 @@
 #client-home #about .company-globe::before {
   content:"";
   position:absolute;
-  inset:0 2%;
+  inset:0;
   z-index:-1;
-  background:#476b83;
-  mask:url(/motion/world-map.svg) center / contain no-repeat;
-  opacity:.16;
+  background:linear-gradient(105deg, #438ec2 5%, #40a7a0 38%, #82b94d 68%, #d9a33f 100%);
+  mask:url(/motion/world-map-filled.svg) center / contain no-repeat;
+  opacity:.48;
   pointer-events:none;
 }
 #client-home #about .globe-filter { position: absolute; }
@@ -520,10 +520,7 @@
 }
 
 #client-home #about {
-  grid-template-columns: minmax(0, 53fr) minmax(0, 43fr);
-}
-#client-home #about .company-globe {
-  grid-column: 2;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 53fr);
 }
 #client-home #about .tag { justify-content: flex-start; }
 #client-home #about h2 { --site-heading-size: 49px; }
@@ -604,7 +601,6 @@
 @media (max-width: 700px) {
   #client-home #about { grid-template-columns: minmax(0, 1fr); }
   #client-home #about h2 { --site-heading-size: 33px; }
-  #client-home #about .company-globe { grid-column: 1; grid-row: 2; }
   #client-home #quality + .line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #client-home .certificate-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #client-home .certificate-cards > * { grid-column: span 2; }

@@ -12,11 +12,6 @@ export const clientHome = String.raw`
 <div class=box><span class=badge>
 <svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M1 7l4-4 4 2 6-1 4 2 4 5-4 4-5 6-4-2-7-5ZM16 6l-6 5q-5 0-1-4l3-2M13 9l6 6M6 17l3-3m0 5 3-3m0 5 3-3"/></svg></span><span>Trade<br>Partnerships</span></div></div>
 <section id=about class=row>
-<div>
-<div class=tag>The Company</div>
-<h2>Indian Roots.<br>International Vision.</h2>
-<p>Vishwvantara Exports Pvt Ltd is an India-based food export company. We source and supply agricultural commodities, food products and consumer goods under our own brand, Vishvanta.<br><br>From whole red chillies and rice to Vishvanta ghee, we build lasting relationships through consistent quality and dependable service.</p>
-<a class="btn light" href="#markets">Discover Vishwvantara →</a></div>
 <div class="company-globe motion-frame">
 <svg class="globe-filter" width="0" height="0" aria-hidden="true" focusable="false">
   <filter id="globe-blue-teal" color-interpolation-filters="sRGB">
@@ -36,6 +31,11 @@ export const clientHome = String.raw`
   </filter>
 </svg>
 <video muted playsinline loop preload="none" aria-label="Animated globe showing trade routes from India" poster="/motion/routes.webp" src="/motion/routes.mp4"></video></div>
+<div>
+<div class=tag>The Company</div>
+<h2>Indian Roots.<br>International Vision.</h2>
+<p>Vishwvantara Exports Pvt Ltd is an India-based food export company. We source and supply agricultural commodities, food products and consumer goods under our own brand, Vishvanta.<br><br>From whole red chillies and rice to Vishvanta ghee, we build lasting relationships through consistent quality and dependable service.</p>
+<a class="btn light" href="#markets">Discover Vishwvantara →</a></div>
 </section>
 <section id=products>
 <div class=tag>Our Business Portfolio</div>
