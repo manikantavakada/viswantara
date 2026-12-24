@@ -571,6 +571,7 @@
   margin: 12px auto 22px;
 }
 #client-home .certificate-cards {
+  direction: ltr;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - 48px) / 5);
@@ -612,6 +613,7 @@
   font: 600 16px/1.4 var(--site-body);
   text-align: center;
 }
+[dir="rtl"] #client-home .certificate-cards > * { direction: rtl; }
 #client-home .certificate-cards img {
   width: 68px;
   height: 68px;
@@ -623,6 +625,7 @@
 @media (max-width: 700px) {
   #client-home #about { grid-template-columns: minmax(0, 1fr); }
   #client-home #about h2 { --site-heading-size: 33px; }
+  #client-home #about .globe-backdrop { inset-inline: -4%; }
   #client-home #quality + .line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #client-home .certificate-cards { grid-auto-columns: calc((100% - 12px) / 2); }
   #client-home #quality + .line .box:last-child { flex-direction: column; }
