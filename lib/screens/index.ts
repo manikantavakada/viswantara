@@ -8,8 +8,8 @@ function documentResponse(html: string, section: string, screen = section) {
     .replace('href="/screens/about.css"', 'href="/screens/about.css?v=company-type"')
     .replace(/src="\/screens\/(about|products)\.js"/g, 'src="/screens/$1.js?v=shared-navigation"')
     .replace(/<header[\s\S]*?<\/header>/, navigation(section))
-    .replace('</head>', '<link rel="stylesheet" href="/screens/navigation.css?v=final"><link rel="stylesheet" href="/screens/typography.css?v=heading-weight"></head>')
-    .replace('</body>', '<script src="/screens/navigation.js"></script></body>')
+    .replace('</head>', '<link rel="stylesheet" href="/screens/navigation.css?v=languages"><link rel="stylesheet" href="/screens/typography.css?v=heading-weight"></head>')
+    .replace('</body>', '<script src="/screens/navigation.js?v=languages"></script><script src="/screens/language.js" defer></script></body>')
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
 }
 
