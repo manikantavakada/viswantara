@@ -151,11 +151,6 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
          : `<a href="${documentation}"><img src="/images/certificates/${image}" width="68" height="68" alt="" loading="lazy"><span>${name}</span><small>Ask about documentation</small></a>`
      }).join('')}
    </div>
-   <div class="certificate-controls" role="group" aria-label="Certificate slideshow controls">
-     <button type="button" data-certificate-step="-1" aria-label="Previous certificate" aria-controls="certificate-slides">←</button>
-     <button type="button" data-certificate-pause aria-controls="certificate-slides">Pause slideshow</button>
-     <button type="button" data-certificate-step="1" aria-label="Next certificate" aria-controls="certificate-slides">→</button>
-   </div>
    <p>All relevant certificates and supporting documents are available to buyers and business partners upon request.</p>
    <a class="btn" href="${documentation}">Request Documentation →</a>
  </section>` : ''

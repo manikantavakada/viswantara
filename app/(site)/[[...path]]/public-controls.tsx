@@ -2,6 +2,93 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+function startCertificateLoop(
+  reduced: MediaQueryList,
+  options: AddEventListenerOptions,
+  hasOpenDialog: () => boolean,
+) {
+  const rail = document.querySelector<HTMLElement>('#certificate-slides')
+  if (!rail) return
+  const track = rail
+
+  const originals = Array.from(track.children) as HTMLElement[]
+  if (originals.length < 2) return
+
+  const copies = originals.map(card => {
+    const copy = card.cloneNode(true) as HTMLElement
+    copy.tabIndex = -1
+    copy.setAttribute('aria-hidden', 'true')
+    return copy
+  })
+  let frame = 0
+  let visible = false
+  let previousTime = 0
+  let position = 0
+  let lastScroll = 0
+  let resumeAt = 0
+
+  function tick(time: number) {
+    frame = requestAnimationFrame(tick)
+    const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0
+    previousTime = time
+    if (Math.abs(track.scrollLeft - lastScroll) > 1) {
+      position = track.scrollLeft
+      lastScroll = position
+      resumeAt = time + 1400
+    }
+    if (time < resumeAt || document.hidden || hasOpenDialog() || track.matches(':focus-visible, :has(:focus-visible)')) return
+
+    const repeatAt = copies[0].offsetLeft - originals[0].offsetLeft
+    if (repeatAt <= 0) return
+    // Keep the fractional position so the speed stays consistent across displays.
+    position = (position + elapsed * 0.018) % repeatAt
+    track.scrollLeft = position
+    lastScroll = track.scrollLeft
+  }
+
+  function stop() {
+    cancelAnimationFrame(frame)
+    frame = 0
+    previousTime = 0
+  }
+
+  function update() {
+    if (reduced.matches) {
+      stop()
+      copies.forEach(copy => copy.remove())
+      delete track.dataset.looping
+      return
+    }
+    if (!track.hasAttribute('data-looping')) {
+      track.append(...copies)
+      track.dataset.looping = ''
+    }
+    if (visible && !frame) {
+      position = track.scrollLeft
+      lastScroll = position
+      frame = requestAnimationFrame(tick)
+    } else if (!visible) stop()
+  }
+
+  const observer = new IntersectionObserver(([entry])=>{
+    visible = entry.isIntersecting
+    update()
+  })
+  observer.observe(track)
+  reduced.addEventListener('change', update, options)
+  track.addEventListener('pointerdown', ()=>{
+    resumeAt = performance.now() + 2000
+  }, options)
+  update()
+
+  return ()=>{
+    stop()
+    observer.disconnect()
+    copies.forEach(copy => copy.remove())
+    delete track.dataset.looping
+  }
+}
+
 export function PublicControls({marks}:{marks:string[][]}) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [mark,setMark] = useState<number|null>(null)
@@ -52,10 +139,12 @@ export function PublicControls({marks}:{marks:string[][]}) {
     stack?.addEventListener('pointerup',event=>{
       if(stack.hasPointerCapture(event.pointerId)) showPhoto(slide+(event.clientX-startX>35?-1:1))
     },options)
-    document.querySelectorAll<HTMLButtonElement>('[data-mark]').forEach(button=>button.addEventListener('click',()=>{
+    document.addEventListener('click', event=>{
+      const button = (event.target as Element).closest<HTMLButtonElement>('button[data-mark]')
+      if (!button) return
       setMark(Number(button.dataset.mark))
       dialog.current?.showModal()
-    },options))
+    }, options)
     // Let buyers hold a scene while reading. Closing it restores the seven-scene loop.
     const stages = document.querySelectorAll<HTMLDetailsElement>('.steps details')
     const journey = document.querySelector<HTMLElement>('.journey-film')
@@ -66,45 +155,7 @@ export function PublicControls({marks}:{marks:string[][]}) {
       else journey.dataset.stage=String(index)
     },options))
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const certificateTrack = document.querySelector<HTMLElement>('#certificate-slides')
-    const certificateControls = document.querySelector<HTMLElement>('.certificate-controls')
-    const pauseCertificates = certificateControls?.querySelector<HTMLButtonElement>('[data-certificate-pause]')
-    let certificatesPaused = false
-    let lastCertificateInteraction = 0
-
-    function moveCertificate(direction: number) {
-      if (!certificateTrack) return
-      const [first, second] = certificateTrack.children
-      if (!first || !second) return
-      const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left
-      const limit = certificateTrack.scrollWidth - certificateTrack.clientWidth
-      const position = certificateTrack.scrollLeft
-      const target = direction > 0 && position >= limit - 2 ? 0
-        : direction < 0 && position <= 2 ? limit
-        : position + step * direction
-      certificateTrack.scrollTo({left: target, behavior: reduced.matches ? 'instant' : 'smooth'})
-    }
-
-    certificateControls?.querySelectorAll<HTMLButtonElement>('[data-certificate-step]').forEach(button=>{
-      button.addEventListener('click', ()=>{
-        lastCertificateInteraction = Date.now()
-        moveCertificate(Number(button.dataset.certificateStep))
-      }, options)
-    })
-    pauseCertificates?.addEventListener('click', ()=>{
-      certificatesPaused = !certificatesPaused
-      pauseCertificates.textContent = certificatesPaused ? 'Play slideshow' : 'Pause slideshow'
-    }, options)
-    certificateTrack?.addEventListener('pointerdown', ()=>{
-      lastCertificateInteraction = Date.now()
-    }, options)
-    const certificateTimer = certificateTrack ? window.setInterval(()=>{
-      const bounds = certificateTrack.getBoundingClientRect()
-      if (certificatesPaused || reduced.matches || document.hidden || bounds.top >= innerHeight || bounds.bottom <= 0 ||
-          Date.now() - lastCertificateInteraction < 6000 ||
-          certificateTrack.closest('#certifications')?.matches(':hover, :focus-within') || dialog.current?.open) return
-      moveCertificate(1)
-    }, 4200) : undefined
+    const stopCertificateLoop = startCertificateLoop(reduced, options, () => Boolean(dialog.current?.open))
 
     const heroTimer = window.setInterval(()=>{
       if(prints.length && !reduced.matches && !document.hidden && !document.querySelector('.album:hover') && !document.querySelector('.album:focus-within')) showPhoto(slide+1)
@@ -149,7 +200,7 @@ export function PublicControls({marks}:{marks:string[][]}) {
     }
     return ()=>{
       window.clearInterval(heroTimer)
-      window.clearInterval(certificateTimer)
+      stopCertificateLoop?.()
       controller.abort()
       observer?.disconnect()
       playback.disconnect()

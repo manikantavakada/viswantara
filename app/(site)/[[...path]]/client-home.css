@@ -583,27 +583,13 @@
   scrollbar-width: thin;
   scrollbar-color: #cdb78d transparent;
 }
-#client-home #certifications .certificate-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-#client-home #certifications .certificate-controls button {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 6px 12px;
-  background: #fffdf8;
-  color: #10294a;
-  border-color: #d4c4a6;
+#client-home .certificate-cards[data-looping] {
+  scroll-snap-type: none;
+  scrollbar-width: none;
 }
 #client-home #certifications :is(button, a, .certificate-cards):focus-visible {
   outline: 2px solid #105732;
   outline-offset: 1px;
-}
-@media (prefers-reduced-motion: reduce) {
-  #client-home #certifications [data-certificate-pause] { display: none; }
 }
 @media (max-width: 1000px) {
   #client-home .certificate-cards { grid-auto-columns: calc((100% - 24px) / 3); }
