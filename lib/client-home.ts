@@ -20,7 +20,19 @@ export const clientHome = String.raw`
 <div class="company-globe motion-frame">
 <svg class="globe-filter" width="0" height="0" aria-hidden="true" focusable="false">
   <filter id="globe-blue-teal" color-interpolation-filters="sRGB">
-    <feColorMatrix type="matrix" values="1 0 0 0 0  .18 .82 0 0 0  -.60 .60 1 0 0  0 0 0 1 0"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer result="ocean-and-land">
+      <feFuncR type="table" tableValues=".02 .04 .13 .56 .76 .94"/>
+      <feFuncG type="table" tableValues=".25 .58 .71 .80 .89 .96"/>
+      <feFuncB type="table" tableValues=".47 .82 .91 .28 .20 .55"/>
+    </feComponentTransfer>
+    <feColorMatrix in="SourceGraphic" type="matrix" result="warm-highlight-mask"
+      values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2 0 -2 0 -.30"/>
+    <feComposite in="SourceGraphic" in2="warm-highlight-mask" operator="in" result="warm-highlights"/>
+    <feMerge>
+      <feMergeNode in="ocean-and-land"/>
+      <feMergeNode in="warm-highlights"/>
+    </feMerge>
   </filter>
 </svg>
 <video muted playsinline loop preload="none" aria-label="Animated globe showing trade routes from India" poster="/motion/routes.webp" src="/motion/routes.mp4"></video></div>

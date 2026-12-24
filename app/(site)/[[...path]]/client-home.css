@@ -497,12 +497,23 @@
 /* Reuse the original globe animation in the company introduction. */
 #client-home #about .company-globe {
   grid-column:1;grid-row:1;width:100%;min-width:0;overflow:hidden;
+  position:relative;isolation:isolate;
   background:transparent;border:0;border-radius:0;box-shadow:none;
+}
+#client-home #about .company-globe::before {
+  content:"";
+  position:absolute;
+  inset:0 2%;
+  z-index:-1;
+  background:#476b83;
+  mask:url(/motion/world-map.svg) center / contain no-repeat;
+  opacity:.16;
+  pointer-events:none;
 }
 #client-home #about .globe-filter { position: absolute; }
 #client-home #about .company-globe video {
   display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;
-  /* Add blue to the teal globe while retaining the warm route highlights. */
+  /* Map the globe to blue oceans and green land, retaining warm route highlights. */
   filter:url(#globe-blue-teal);
   mask-image:radial-gradient(circle closest-side, #000 81%, transparent 84%);
   border:0;border-radius:0;
