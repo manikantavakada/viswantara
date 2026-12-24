@@ -17,7 +17,13 @@ export const clientHome = String.raw`
 <h2>Indian Roots.<br>International Vision.</h2>
 <p>Vishwvantara Exports Pvt Ltd is an India-based food export company. We source and supply agricultural commodities, food products and consumer goods under our own brand, Vishvanta.<br><br>From whole red chillies and rice to Vishvanta ghee, we build lasting relationships through consistent quality and dependable service.</p>
 <a class="btn light" href="#markets">Discover Vishwvantara →</a></div>
-<div class="company-globe motion-frame"><video muted playsinline loop preload="none" aria-label="Animated globe showing trade routes from India" poster="/motion/routes.webp" src="/motion/routes.mp4"></video></div>
+<div class="company-globe motion-frame">
+<svg class="globe-filter" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="globe-blue-teal" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="1 0 0 0 0  .18 .82 0 0 0  -.60 .60 1 0 0  0 0 0 1 0"/>
+  </filter>
+</svg>
+<video muted playsinline loop preload="none" aria-label="Animated globe showing trade routes from India" poster="/motion/routes.webp" src="/motion/routes.mp4"></video></div>
 </section>
 <section id=products>
 <div class=tag>Our Business Portfolio</div>

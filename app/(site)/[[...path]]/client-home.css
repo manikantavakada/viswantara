@@ -499,8 +499,11 @@
   grid-column:1;grid-row:1;width:100%;min-width:0;overflow:hidden;
   background:transparent;border:0;border-radius:0;box-shadow:none;
 }
+#client-home #about .globe-filter { position: absolute; }
 #client-home #about .company-globe video {
   display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;
+  /* Add blue to the teal globe while retaining the warm route highlights. */
+  filter:url(#globe-blue-teal);
   mask-image:radial-gradient(circle closest-side, #000 81%, transparent 84%);
   border:0;border-radius:0;
 }
