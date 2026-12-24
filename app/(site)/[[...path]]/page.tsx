@@ -77,11 +77,11 @@ export default async function PublicPage({params,searchParams}:Props) {
   }
   return <>
     <a className="skip" href="#main">Skip to content</a>
-    <link rel="stylesheet" href="/screens/navigation.css?v=languages"/>
+    <link rel="stylesheet" href="/screens/navigation.css?v=language-menu"/>
     <link rel="stylesheet" href="/screens/typography.css?v=heading-weight"/>
     <div style={{display:'contents'}} dangerouslySetInnerHTML={{__html:navigation(section,c.logo)}}/>
     <Script src="/screens/navigation.js?v=languages" strategy="afterInteractive"/>
-    <Script src="/screens/language.js" strategy="afterInteractive"/>
+    <Script src="/screens/language.js?v=language-menu" strategy="afterInteractive"/>
     {isCatalog?<main className="storefront" id="main" tabIndex={-1}><Catalog data={data} category={category} product={product}/></main>:<main className="storefront" id="main" tabIndex={-1} dangerouslySetInnerHTML={{__html:html}}/>}
     {section === 'home' ? <div id="client-home" dangerouslySetInnerHTML={{__html:clientHome.replace('<!-- certifications -->', () => certifications)}}/> : <>
     <footer className="site-foot"><div className="footgrid">

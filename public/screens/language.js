@@ -4,7 +4,10 @@
   picker.dataset.ready = 'true'
 
   const status = document.querySelector('.site-language-status')
-  const supported = new Set(Array.from(picker.options, option => option.value))
+  const trigger = picker.querySelector('summary')
+  const current = picker.querySelector('.site-language-current')
+  const choices = new Map(Array.from(picker.querySelectorAll('[data-language]'),
+    button => [button.dataset.language, button]))
   const storageKey = 'vishwvantara-language'
   const ignored = 'script, style, svg, template, noscript, textarea, pre, [translate="no"]'
   const attributes = ['placeholder', 'aria-label', 'alt', 'title']
@@ -18,7 +21,7 @@
   function readPreference() {
     try {
       const saved = localStorage.getItem(storageKey)
-      return supported.has(saved) ? saved : 'en'
+      return choices.has(saved) ? saved : 'en'
     } catch {
       return 'en'
     }
@@ -93,7 +96,8 @@
   })
 
   async function selectLanguage(code) {
-    if (!supported.has(code)) return
+    const choice = choices.get(code)
+    if (!choice) return
     const request = ++selection
     picker.setAttribute('aria-busy', 'true')
     status.textContent = ''
@@ -109,8 +113,13 @@
       observer.disconnect()
       document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code
       document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr'
-      picker.value = code
-      picker.setAttribute('aria-label', translate('Language'))
+      const name = choice.querySelector('bdi')
+      current.textContent = name.textContent
+      current.lang = name.lang
+      trigger.setAttribute('aria-label', translate('Language') + ': ' + name.textContent)
+      for (const button of choices.values()) {
+        button.setAttribute('aria-pressed', String(button === choice))
+      }
       translateBranch(document.body)
       const title = document.querySelector('title')
       if (title) translateBranch(title)
@@ -118,14 +127,31 @@
       try { localStorage.setItem(storageKey, code) } catch {}
     } catch {
       if (request !== selection) return
-      picker.value = activeLanguage
       status.textContent = translate('Translation unavailable. Please try again.')
     } finally {
       if (request === selection) picker.removeAttribute('aria-busy')
     }
   }
 
-  picker.addEventListener('change', () => void selectLanguage(picker.value))
+  for (const [code, button] of choices) {
+    button.addEventListener('click', () => {
+      picker.open = false
+      trigger.focus()
+      void selectLanguage(code)
+    })
+  }
+  picker.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !picker.open) return
+    event.stopPropagation()
+    picker.open = false
+    trigger.focus()
+  })
+  document.addEventListener('pointerdown', event => {
+    if (picker.open && !picker.contains(event.target)) picker.open = false
+  })
+  picker.addEventListener('focusout', event => {
+    if (event.relatedTarget && !picker.contains(event.relatedTarget)) picker.open = false
+  })
   const saved = readPreference()
   if (saved !== 'en') void selectLanguage(saved)
 })()
