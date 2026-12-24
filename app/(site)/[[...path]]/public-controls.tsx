@@ -66,6 +66,46 @@ export function PublicControls({marks}:{marks:string[][]}) {
       else journey.dataset.stage=String(index)
     },options))
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const certificateTrack = document.querySelector<HTMLElement>('#certificate-slides')
+    const certificateControls = document.querySelector<HTMLElement>('.certificate-controls')
+    const pauseCertificates = certificateControls?.querySelector<HTMLButtonElement>('[data-certificate-pause]')
+    let certificatesPaused = false
+    let lastCertificateInteraction = 0
+
+    function moveCertificate(direction: number) {
+      if (!certificateTrack) return
+      const [first, second] = certificateTrack.children
+      if (!first || !second) return
+      const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left
+      const limit = certificateTrack.scrollWidth - certificateTrack.clientWidth
+      const position = certificateTrack.scrollLeft
+      const target = direction > 0 && position >= limit - 2 ? 0
+        : direction < 0 && position <= 2 ? limit
+        : position + step * direction
+      certificateTrack.scrollTo({left: target, behavior: reduced.matches ? 'instant' : 'smooth'})
+    }
+
+    certificateControls?.querySelectorAll<HTMLButtonElement>('[data-certificate-step]').forEach(button=>{
+      button.addEventListener('click', ()=>{
+        lastCertificateInteraction = Date.now()
+        moveCertificate(Number(button.dataset.certificateStep))
+      }, options)
+    })
+    pauseCertificates?.addEventListener('click', ()=>{
+      certificatesPaused = !certificatesPaused
+      pauseCertificates.textContent = certificatesPaused ? 'Play slideshow' : 'Pause slideshow'
+    }, options)
+    certificateTrack?.addEventListener('pointerdown', ()=>{
+      lastCertificateInteraction = Date.now()
+    }, options)
+    const certificateTimer = certificateTrack ? window.setInterval(()=>{
+      const bounds = certificateTrack.getBoundingClientRect()
+      if (certificatesPaused || reduced.matches || document.hidden || bounds.top >= innerHeight || bounds.bottom <= 0 ||
+          Date.now() - lastCertificateInteraction < 6000 ||
+          certificateTrack.closest('#certifications')?.matches(':hover, :focus-within') || dialog.current?.open) return
+      moveCertificate(1)
+    }, 4200) : undefined
+
     const heroTimer = window.setInterval(()=>{
       if(prints.length && !reduced.matches && !document.hidden && !document.querySelector('.album:hover') && !document.querySelector('.album:focus-within')) showPhoto(slide+1)
     },2000)
@@ -109,6 +149,7 @@ export function PublicControls({marks}:{marks:string[][]}) {
     }
     return ()=>{
       window.clearInterval(heroTimer)
+      window.clearInterval(certificateTimer)
       controller.abort()
       observer?.disconnect()
       playback.disconnect()

@@ -130,24 +130,31 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
   privacy:()=>intro('Draft · pending review','Privacy <i>Policy</i>',c.privacy),
   terms:()=>intro('Draft · pending review','Terms &amp; <i>Conditions</i>',c.terms),
  }
- const certificationTopics: { name: string; match: RegExp; image?: string }[] = [
-   { name: 'APEDA', match: /apeda/i },
-   { name: 'IEC', match: /\biec\b/i },
-   { name: 'FSSAI', match: /fssai/i },
-   { name: 'Spices Board', match: /spices board/i, image: '/images/certificates/spices-board.png' },
-   { name: 'Halal', match: /halal/i, image: '/images/certificates/halal-mark.svg' },
+ const certificationTopics = [
+   { name: 'MSME', match: /msme/i, image: 'msme.png' },
+   { name: 'IEC', match: /\biec\b/i, image: 'iec.png' },
+   { name: 'Incorporation', match: /incorporation|companies act/i, image: 'incorporation.png' },
+   { name: 'FSSAI', match: /fssai/i, image: 'fssai.jpg' },
+   { name: 'APEDA', match: /apeda/i, image: 'apeda.jpg' },
+   { name: 'Spices Board', match: /spices board/i, image: 'spices-board.png' },
+   { name: 'Halal', match: /halal/i, image: 'halal-mark.svg' },
  ]
  const documentation = '/contact?topic=documentation#write'
  const certifications = page === 'home' ? `<section id="certifications" aria-labelledby="certifications-title">
    <h2 id="certifications-title">Certifications</h2>
    <p>Committed to quality, food safety and regulatory compliance.</p>
-   <div class="certificate-cards">
+   <div class="certificate-cards" id="certificate-slides" role="group" aria-label="Certificate cards" tabindex="0">
      ${certificationTopics.map(({ name, match, image }) => {
        const index = marks.findIndex(([, title]) => match.test(title))
        return index >= 0
          ? `<button type="button" data-mark="${index}">${picture(marks[index][0], '', 256, true)}<span>${name}</span><small>View details</small></button>`
-         : `<a href="${documentation}">${image ? `<img src="${image}" width="68" height="68" alt="" loading="lazy">` : '<span class="certificate-placeholder" aria-hidden="true"></span>'}<span>${name}</span><small>Ask about documentation</small></a>`
+         : `<a href="${documentation}"><img src="/images/certificates/${image}" width="68" height="68" alt="" loading="lazy"><span>${name}</span><small>Ask about documentation</small></a>`
      }).join('')}
+   </div>
+   <div class="certificate-controls" role="group" aria-label="Certificate slideshow controls">
+     <button type="button" data-certificate-step="-1" aria-label="Previous certificate" aria-controls="certificate-slides">←</button>
+     <button type="button" data-certificate-pause aria-controls="certificate-slides">Pause slideshow</button>
+     <button type="button" data-certificate-step="1" aria-label="Next certificate" aria-controls="certificate-slides">→</button>
    </div>
    <p>All relevant certificates and supporting documents are available to buyers and business partners upon request.</p>
    <a class="btn" href="${documentation}">Request Documentation →</a>

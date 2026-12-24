@@ -573,9 +573,41 @@
 }
 #client-home .certificate-cards {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 48px) / 5);
   gap: 12px;
-  margin: 24px auto;
+  margin: 24px auto 12px;
+  padding: 4px 3px 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 3px;
+  scrollbar-width: thin;
+  scrollbar-color: #cdb78d transparent;
+}
+#client-home #certifications .certificate-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+#client-home #certifications .certificate-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: #fffdf8;
+  color: #10294a;
+  border-color: #d4c4a6;
+}
+#client-home #certifications :is(button, a, .certificate-cards):focus-visible {
+  outline: 2px solid #105732;
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #client-home #certifications [data-certificate-pause] { display: none; }
+}
+@media (max-width: 1000px) {
+  #client-home .certificate-cards { grid-auto-columns: calc((100% - 24px) / 3); }
 }
 #client-home #certifications .certificate-cards > * {
   display: flex;
@@ -586,6 +618,7 @@
   width: 100%;
   min-width: 0;
   min-height: 150px;
+  scroll-snap-align: start;
   padding: 12px 8px;
   border: 1px solid #e6dcc9;
   border-radius: 12px;
@@ -594,8 +627,7 @@
   font: 600 16px/1.4 var(--site-body);
   text-align: center;
 }
-#client-home .certificate-cards img,
-#client-home .certificate-placeholder {
+#client-home .certificate-cards img {
   width: 68px;
   height: 68px;
   object-fit: contain;
@@ -607,9 +639,7 @@
   #client-home #about { grid-template-columns: minmax(0, 1fr); }
   #client-home #about h2 { --site-heading-size: 33px; }
   #client-home #quality + .line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #client-home .certificate-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  #client-home .certificate-cards > * { grid-column: span 2; }
+  #client-home .certificate-cards { grid-auto-columns: calc((100% - 12px) / 2); }
   #client-home #quality + .line .box:last-child { flex-direction: column; }
   #client-home #quality + .line .box:last-child { grid-column: 1 / -1; }
-  #client-home .certificate-cards > :last-child { grid-column: 2 / span 2; }
 }
