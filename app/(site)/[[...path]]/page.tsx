@@ -77,7 +77,7 @@ export default async function PublicPage({params,searchParams}:Props) {
   }
   return <>
     <a className="skip" href="#main">Skip to content</a>
-    <link rel="stylesheet" href="/screens/navigation.css?v=language-menu"/>
+    <link rel="stylesheet" href="/screens/navigation.css?v=language-menu-2"/>
     <link rel="stylesheet" href="/screens/typography.css?v=heading-weight"/>
     <div style={{display:'contents'}} dangerouslySetInnerHTML={{__html:navigation(section,c.logo)}}/>
     <Script src="/screens/navigation.js?v=languages" strategy="afterInteractive"/>

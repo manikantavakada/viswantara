@@ -60,6 +60,7 @@ header.shared-navigation {background:#fcf8f0;color:#0b2548;height:96px}
   width: max-content;
   max-width: 100%;
 }
+.shared-navigation .site-language details { border: 0; padding: 0; }
 .shared-navigation .site-language summary {
   display: flex;
   align-items: center;
@@ -77,6 +78,7 @@ header.shared-navigation {background:#fcf8f0;color:#0b2548;height:96px}
   cursor: pointer;
 }
 .shared-navigation .site-language summary::-webkit-details-marker { display: none; }
+.shared-navigation .site-language summary::after { content: none; }
 .shared-navigation .site-language summary svg { width: 18px; height: 18px; flex: none; }
 .shared-navigation .site-language summary .site-language-chevron { width: 14px; }
 .shared-navigation .site-language summary:hover,
@@ -152,6 +154,9 @@ html[dir="rtl"] body :is(h1, h2, h3, h4, h5, h6, p, li, a, button, label, legend
 html[dir="rtl"] :is(input[type="text"], input:not([type]), textarea, select) { direction: rtl; }
 [dir="rtl"] input:is([type="email"], [type="tel"]),
 [dir="rtl"] address a[href^="tel:"] { direction: ltr; unicode-bidi: isolate; }
+@media (min-width: 761px) {
+  html[dir="rtl"] .harvest-copy :is(h1, p) { text-align: left; }
+}
 @media (max-width: 1200px) {
   .shared-navigation #links {
     max-height: calc(100dvh - 96px);
