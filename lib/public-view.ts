@@ -65,7 +65,7 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
        <p>Vishwvantara connects India’s rich agricultural heritage with global markets through the sourcing and export of agricultural commodities and value-added food products, built on quality, integrity and lasting business partnerships.</p>
        <p>Through our consumer brand, Vishvanta, we bring the authentic flavours and traditions of India to households around the world, with a commitment to purity, consistency and trust.</p>
      </div>
-     <div class="actions"><a class="button" href="/products">Explore Our Products →</a><a class="button hero-partner" href="/#partner">Partner With Us</a></div>
+     <div class="actions"><a class="button" href="/products">Portfolio</a><a class="button hero-partner" href="/vishvanta">Vishvanta</a></div>
    </div>
    <div class="album" role="group" aria-label="From the farms">
      <div class="sun-art" aria-hidden="true"></div>
