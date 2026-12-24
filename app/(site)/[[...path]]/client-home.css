@@ -496,24 +496,23 @@
 
 /* Reuse the original globe animation in the company introduction. */
 #client-home #about .company-globe {
-  grid-column:1;grid-row:1;width:100%;min-width:0;overflow:hidden;
+  grid-column:1;grid-row:1;width:100%;min-width:0;overflow:visible;
   position:relative;isolation:isolate;
   background:transparent;border:0;border-radius:0;box-shadow:none;
 }
 #client-home #about .globe-backdrop {
   position:absolute;
-  inset:0;
+  inset:0 -7%;
   z-index:-1;
   pointer-events:none;
-  filter:drop-shadow(0 0 1px #44667e);
 }
 #client-home #about .globe-backdrop::before {
   content:"";
   position:absolute;
   inset:0;
-  background:radial-gradient(circle, #62849c 0.65px, transparent 0.9px) 0 0 / 4px 4px, #dbe6ec;
-  mask:url(/motion/world-map-filled.svg?v=coastlines) center / contain no-repeat;
-  opacity:.75;
+  background:#b7cfdd;
+  mask:url(/motion/world-map-silhouette.svg) center / contain no-repeat;
+  opacity:.88;
 }
 #client-home #about .globe-filter { position: absolute; }
 #client-home #about .company-globe video {
