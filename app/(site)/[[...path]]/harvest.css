@@ -255,3 +255,24 @@ header.site-head .quote:hover,.storefront .button:hover{background:#ba3823;color
   .storefront .harvest .actions {margin:0;gap:10px}
   .storefront .harvest .actions .button {font-size:13px;padding-inline:17px;height:44px}
 }
+
+/* Keep both text paragraphs together alongside the banner images. */
+.storefront .harvest {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.harvest-description {
+  max-width: 55ch;
+  margin-bottom: 26px;
+}
+.storefront .harvest .harvest-description p {
+  max-width: none;
+  margin: 0;
+}
+.storefront .harvest .harvest-description p + p {
+  margin-top: 14px;
+}
+@media (max-width: 760px) {
+  .storefront .harvest { grid-template-columns: minmax(0, 1fr); }
+  .harvest-description { grid-row: 4; margin: 0 auto; }
+  .storefront .harvest .harvest-description p { text-align: center; }
+}

@@ -121,6 +121,6 @@ export function PublicControls({marks}:{marks:string[][]}) {
     return value.replace(/&(amp|quot|#39|lt|gt);/g,entity=>entities[entity])
   }
   return <dialog ref={dialog} aria-label="Registration details"><button aria-label="Close" onClick={()=>dialog.current?.close()}>×</button>{selected&&<div>
-    <img src={decode(selected[0])} alt={decode(selected[1])}/><h3>{decode(selected[1])}</h3><p>{decode(selected[2])}</p><a className="line" href="/contact">Request documentation</a>
+    <img src={decode(selected[0])} alt={decode(selected[1])}/><h3>{decode(selected[1])}</h3><p>{decode(selected[2])}</p><a className="line" href="/contact?topic=documentation#write">Request documentation</a>
   </div>}</dialog>
 }

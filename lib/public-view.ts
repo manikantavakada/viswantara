@@ -61,7 +61,10 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
    <div class="harvest-copy">
      <div class="origin">Indian food exports · Andhra Pradesh</div>
      <h1>From Our Roots<br>to <em>Your World.</em></h1>
-     <p>Connecting India with global markets through a diverse portfolio of agricultural commodities, food products and our own consumer brand, Vishvanta, driven by quality, integrity and lasting partnerships.</p>
+     <div class="harvest-description">
+       <p>Vishwvantara connects India’s rich agricultural heritage with global markets through the sourcing and export of agricultural commodities and value-added food products, built on quality, integrity and lasting business partnerships.</p>
+       <p>Through our consumer brand, Vishvanta, we bring the authentic flavours and traditions of India to households around the world, with a commitment to purity, consistency and trust.</p>
+     </div>
      <div class="actions"><a class="button" href="/products">Explore Our Products →</a><a class="button hero-partner" href="/#partner">Partner With Us</a></div>
    </div>
    <div class="album" role="group" aria-label="From the farms">
@@ -127,6 +130,28 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
   privacy:()=>intro('Draft · pending review','Privacy <i>Policy</i>',c.privacy),
   terms:()=>intro('Draft · pending review','Terms &amp; <i>Conditions</i>',c.terms),
  }
+ const certificationTopics = [
+   { name: 'APEDA', match: /apeda/i },
+   { name: 'IEC', match: /\biec\b/i },
+   { name: 'FSSAI', match: /fssai/i },
+   { name: 'Spices Board', match: /spices board/i },
+   { name: 'Halal', match: /halal/i },
+ ]
+ const documentation = '/contact?topic=documentation#write'
+ const certifications = page === 'home' ? `<section id="certifications" aria-labelledby="certifications-title">
+   <h2 id="certifications-title">Certifications</h2>
+   <p>Committed to quality, food safety and regulatory compliance.</p>
+   <div class="certificate-cards">
+     ${certificationTopics.map(({ name, match }) => {
+       const index = marks.findIndex(([, title]) => match.test(title))
+       return index >= 0
+         ? `<button type="button" data-mark="${index}">${picture(marks[index][0], '', 256, true)}<span>${name}</span></button>`
+         : `<a href="${documentation}"><span>${name}</span><small>Ask about documentation</small></a>`
+     }).join('')}
+   </div>
+   <p>All relevant certificates and supporting documents are available to buyers and business partners upon request.</p>
+   <a class="btn" href="${documentation}">Request Documentation →</a>
+ </section>` : ''
  const html = views[page]?.()??''
- return {html, marks}
+ return {html, marks, certifications}
 }

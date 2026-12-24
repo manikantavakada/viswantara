@@ -68,7 +68,7 @@ export default async function PublicPage({params,searchParams}:Props) {
     preload('/fonts/'+font+'.woff2',{as:'font',type:'font/woff2',crossOrigin:'anonymous'})
   }
   const isCatalog = ['products','category','product'].includes(page)
-  const {html,marks} = renderPublic(data,page,typeof query.product==='string'?query.product:'',typeof query.result==='string'?query.result:'')
+  const {html,marks,certifications} = renderPublic(data,page,typeof query.product==='string'?query.product:'',typeof query.result==='string'?query.result:'')
   const tel = (number:string) => number.replace(/[^+\d]/g,'')
   const structured = product ? {
     '@context':'https://schema.org','@type':'Product',name:product.name,description:product.description,image:productImages.map(url=>new URL(url,siteUrl()).href),brand:{'@type':'Brand',name:'Vishvanta'},
@@ -78,11 +78,11 @@ export default async function PublicPage({params,searchParams}:Props) {
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <link rel="stylesheet" href="/screens/navigation.css?v=final"/>
-    <link rel="stylesheet" href="/screens/typography.css?v=enquiries"/>
+    <link rel="stylesheet" href="/screens/typography.css?v=heading-weight"/>
     <div style={{display:'contents'}} dangerouslySetInnerHTML={{__html:navigation(section,c.logo)}}/>
     <Script src="/screens/navigation.js" strategy="afterInteractive"/>
     {isCatalog?<main className="storefront" id="main" tabIndex={-1}><Catalog data={data} category={category} product={product}/></main>:<main className="storefront" id="main" tabIndex={-1} dangerouslySetInnerHTML={{__html:html}}/>}
-    {section === 'home' ? <div id="client-home" dangerouslySetInnerHTML={{__html:clientHome}}/> : <>
+    {section === 'home' ? <div id="client-home" dangerouslySetInnerHTML={{__html:clientHome.replace('<!-- certifications -->', () => certifications)}}/> : <>
     <footer className="site-foot"><div className="footgrid">
       <div><a className="logo" href="/"><Image src={c.logo} width={250} height={75} alt="Vishwvantara Exports"/></a>
       <p>Indian food exports from Upparagudem, Andhra Pradesh.</p><div className="social">{[['Instagram',c.instagram],['YouTube',c.youtube],['Facebook',c.facebook]].filter(([,url])=>url).map(([label,url])=><a key={label} href={url}>{label}</a>)}</div></div>

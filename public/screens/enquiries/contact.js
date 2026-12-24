@@ -89,3 +89,7 @@ $("copy").onclick = async () => {
       "Use Copy on your device to copy the selected message.";
   }
 };
+
+if (new URLSearchParams(window.location.search).get("topic") === "documentation") {
+  $("topic").value = "Quality and certification documents";
+}

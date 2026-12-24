@@ -2,15 +2,15 @@
 export const clientHome = String.raw`
 <div class="line trust">
 <div class=box><span class=badge>
-<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 23V12Q1 12 2 3Q12 3 12 12Q12 2 22 2Q22 13 12 13M6 7L12 13L18 6"/></svg></span><span>Responsible<br>Sourcing</span></div>
+<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22V3m0 5C7 8 5 6 5 3c4 0 7 2 7 5Zm0 4c5 0 7-2 7-5-4 0-7 2-7 5Zm0 4c-5 0-7-2-7-5 4 0 7 2 7 5Zm0 4c5 0 7-2 7-5-4 0-7 2-7 5Z"/></svg></span><span>Agricultural<br>Commodities</span></div>
 <div class=box><span class=badge>
-<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2a8 8 0 1 0 .1 0M8 10l3 3 5-6M6 16l-2 7 5-2 2 2 1-5 2 5 3-2 3 2-2-7"/></svg></span><span>Quality<br>Assurance</span></div>
+<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12v4H6Zm1 4-3 4v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8l-3-4M4 13h16"/></svg></span><span>Value-Added<br>Foods</span></div>
 <div class=box><span class=badge>
-<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7l10-5 10 5v11l-10 5-10-5ZM2 7l10 5 10-5M12 12v11M7 5l10 5"/></svg></span><span>Product<br>Traceability</span></div>
+<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12l9-9h8l1 1v8l-9 9a2 2 0 0 1-3 0l-6-6a2 2 0 0 1 0-3Zm13-5h1"/></svg></span><span>Consumer<br>Brand</span></div>
 <div class=box><span class=badge>
-<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h20l-4 7H6ZM5 12V6h6v6m1 0V8h7v4M2 22q3-2 5 0t5 0t5 0t5 0"/></svg></span><span>Export<br>Excellence</span></div>
+<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M4 7h16M4 17h16M12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg></span><span>Global<br>Markets</span></div>
 <div class=box><span class=badge>
-<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M1 7l4-4 4 2 6-1 4 2 4 5-4 4-5 6-4-2-7-5ZM16 6l-6 5q-5 0-1-4l3-2M13 9l6 6M6 17l3-3m0 5 3-3m0 5 3-3"/></svg></span><span>Lasting<br>Partnerships</span></div></div>
+<svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M1 7l4-4 4 2 6-1 4 2 4 5-4 4-5 6-4-2-7-5ZM16 6l-6 5q-5 0-1-4l3-2M13 9l6 6M6 17l3-3m0 5 3-3m0 5 3-3"/></svg></span><span>Trade<br>Partnerships</span></div></div>
 <section id=about class=row>
 <div>
 <div class=tag>The Company</div>
@@ -85,7 +85,7 @@ export const clientHome = String.raw`
 <svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 14h8v8H2ZM14 14h8v8h-8ZM8 2h8v8H8ZM6 14v-2h12v2M12 10v2"/></svg><span>Export-Grade Packing<small>Product protection and presentation</small></span></div>
 <div class=box>
 <svg aria-hidden="true" class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2L3 5v8q0 6 9 10 9-4 9-10V5ZM7 12l4 4 6-7"/></svg><span>Reliable Global Supply<small>Coordinated packing and shipment</small></span></div></div>
-<section class=scene id=markets>
+<!-- certifications --><section class=scene id=markets>
 <div>
 <div class=tag>Global Markets</div>
 <h2>Connecting Markets.<br>Creating Opportunities.</h2><em>Building lasting trade relationships across international markets.</em>
