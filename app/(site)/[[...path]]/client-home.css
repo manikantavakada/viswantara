@@ -507,14 +507,14 @@
   z-index:-1;
   background:linear-gradient(105deg, #438ec2 5%, #40a7a0 38%, #82b94d 68%, #d9a33f 100%);
   mask:url(/motion/world-map-filled.svg) center / contain no-repeat;
-  opacity:.48;
+  opacity:.74;
   pointer-events:none;
 }
 #client-home #about .globe-filter { position: absolute; }
 #client-home #about .company-globe video {
   display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;
-  /* Map the globe to blue oceans and green land, retaining warm route highlights. */
-  filter:url(#globe-blue-teal);
+  /* Use navy oceans and pale blue land detail while retaining gold routes. */
+  filter:url(#globe-navy);
   mask-image:radial-gradient(circle closest-side, #000 81%, transparent 84%);
   border:0;border-radius:0;
 }

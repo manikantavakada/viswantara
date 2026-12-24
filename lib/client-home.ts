@@ -14,15 +14,15 @@ export const clientHome = String.raw`
 <section id=about class=row>
 <div class="company-globe motion-frame">
 <svg class="globe-filter" width="0" height="0" aria-hidden="true" focusable="false">
-  <filter id="globe-blue-teal" color-interpolation-filters="sRGB">
+  <filter id="globe-navy" color-interpolation-filters="sRGB">
     <feColorMatrix type="saturate" values="0"/>
     <feComponentTransfer result="ocean-and-land">
-      <feFuncR type="table" tableValues=".02 .04 .13 .56 .76 .94"/>
-      <feFuncG type="table" tableValues=".25 .58 .71 .80 .89 .96"/>
-      <feFuncB type="table" tableValues=".47 .82 .91 .28 .20 .55"/>
+      <feFuncR type="table" tableValues=".01 .035 .12 .40 .63 .88"/>
+      <feFuncG type="table" tableValues=".07 .23 .39 .61 .77 .90"/>
+      <feFuncB type="table" tableValues=".14 .39 .58 .78 .89 .98"/>
     </feComponentTransfer>
     <feColorMatrix in="SourceGraphic" type="matrix" result="warm-highlight-mask"
-      values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2 0 -2 0 -.30"/>
+      values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 -3 0 -.18"/>
     <feComposite in="SourceGraphic" in2="warm-highlight-mask" operator="in" result="warm-highlights"/>
     <feMerge>
       <feMergeNode in="ocean-and-land"/>
