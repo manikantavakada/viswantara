@@ -271,6 +271,19 @@ header.site-head .quote:hover,.storefront .button:hover{background:#ba3823;color
 .storefront .harvest .harvest-description p + p {
   margin-top: 14px;
 }
+@media (min-width: 761px) {
+  .storefront .harvest {
+    align-items: start;
+    padding-top: clamp(32px, 2.5vw, 46px);
+    padding-bottom: clamp(32px, 3.5vw, 60px);
+  }
+  .storefront .harvest .album {
+    width: min(92%, 625px);
+    justify-self: center;
+    gap: clamp(18px, 2vw, 34px);
+  }
+  .storefront .harvest .sun-art { top: -7%; }
+}
 @media (max-width: 760px) {
   .storefront .harvest { grid-template-columns: minmax(0, 1fr); }
   .harvest-description { grid-row: 4; margin: 0 auto; }
