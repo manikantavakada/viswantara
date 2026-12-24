@@ -500,15 +500,20 @@
   position:relative;isolation:isolate;
   background:transparent;border:0;border-radius:0;box-shadow:none;
 }
-#client-home #about .company-globe::before {
-  content:"";
+#client-home #about .globe-backdrop {
   position:absolute;
   inset:0;
   z-index:-1;
-  background:linear-gradient(105deg, #438ec2 5%, #40a7a0 38%, #82b94d 68%, #d9a33f 100%);
-  mask:url(/motion/world-map-filled.svg) center / contain no-repeat;
-  opacity:.74;
   pointer-events:none;
+  filter:drop-shadow(0 0 1px #44667e);
+}
+#client-home #about .globe-backdrop::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle, #62849c 0.65px, transparent 0.9px) 0 0 / 4px 4px, #dbe6ec;
+  mask:url(/motion/world-map-filled.svg?v=coastlines) center / contain no-repeat;
+  opacity:.75;
 }
 #client-home #about .globe-filter { position: absolute; }
 #client-home #about .company-globe video {
