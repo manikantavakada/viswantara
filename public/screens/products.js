@@ -28,7 +28,6 @@ function key() {
 }
 function update() {
   notice.textContent = "";
-  drafts[key()] = msg.value;
   $("#email").href =
     "mailto:enquiry@vishwvantara.com?subject=" +
     encodeURIComponent(key()) +
@@ -36,21 +35,26 @@ function update() {
     encodeURIComponent(msg.value);
 }
 function draft() {
-  let spec = prod.selectedOptions[0].dataset.spec;
+  const translate = window.vishwvantaraTranslate ?? ((text) => text);
+  const selected = prod.selectedOptions[0];
+  const request = kind.value + " request for {product}";
   msg.value =
     drafts[key()] ??
     [
-      "Dear Vishwvantara Exports,",
-      kind.value + " request for " + prod.value,
-      "Quantity and packing: ",
-      spec + ": ",
-      "Destination and delivery date: ",
-      "Company and contact: ",
+      translate("Dear Vishwvantara Exports,"),
+      translate(request).replace("{product}", selected.textContent.trim()),
+      translate("Quantity and packing:") + " ",
+      translate(selected.dataset.spec) + ": ",
+      translate("Destination and delivery date:") + " ",
+      translate("Company and contact:") + " ",
     ].join("\n");
   update();
 }
 prod.onchange = kind.onchange = draft;
-msg.oninput = update;
+msg.oninput = () => {
+  drafts[key()] = msg.value;
+  update();
+};
 all("[data-ask]").forEach(
   (b) =>
     (b.onclick = () => {

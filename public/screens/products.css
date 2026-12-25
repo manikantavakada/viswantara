@@ -346,6 +346,7 @@ dd {
   text-decoration: underline;
   margin: 5px 8px;
 }
+.catalogue-print-title { display: none; }
 dialog {
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -676,9 +677,9 @@ output {
   dl div {
     padding: 7px 0;
   }
-  .view:before {
-    content: "VISHWVANTARA EXPORTS PRIVATE LIMITED";
+  .view > .catalogue-print-title {
     display: block;
+    text-transform: uppercase;
     letter-spacing: 2px;
     padding-bottom: 12px;
     color: var(--blue);

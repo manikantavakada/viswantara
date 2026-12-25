@@ -27,16 +27,17 @@ $("edit").onclick = () => {
   $("topic").focus();
 };
 function validate() {
+  const translate = window.vishwvantaraTranslate ?? ((text) => text);
   for (const input of form.querySelectorAll("[required]"))
     input.setCustomValidity(
-      input.value && !input.value.trim() ? "Please enter a value." : "",
+      input.value && !input.value.trim() ? translate("Please enter a value.") : "",
     );
   const phone = $("phone"),
     s = phone.value.trim();
   phone.setCustomValidity(
     s &&
       (!/^\+?[0-9 ().-]+$/.test(s) || !/^\d{7,15}$/.test(s.replace(/\D/g, "")))
-      ? "Please enter a valid phone number."
+      ? translate("Please enter a valid phone number.")
       : "",
   );
 }

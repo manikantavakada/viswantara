@@ -29,9 +29,9 @@ const phoneIcon = icon('<path d="M3 3h5l2 6-3 2q2 4 6 6l2-3 6 2v5Q4 23 3 3Z"/>')
 const emailIcon = icon('<path d="M2 5h20v14H2ZM2 5l10 8 10-8"/>')
 const arrowIcon = icon('<path d="M12 20V4m-6 6 6-6 6 6"/>')
 
-export const footerStylesheet = '<link rel="stylesheet" href="/screens/footer.css">'
+export const footerStylesheet = '<link rel="stylesheet" href="/screens/footer.css?v=centered-statement">'
 
-export const enquiryMarquee = `<div class="enquiry-wordmark" aria-hidden="true" translate="no">
+export const enquiryMarquee = `<div class="enquiry-wordmark" aria-hidden="true">
   <div class="enquiry-wordmark-track"><span>Vishwvantara Exports</span><span>Vishwvantara Exports</span></div>
 </div>`
 
@@ -40,11 +40,10 @@ export function sharedFooter() {
     <div class="shared-footer-inner">
       <div class="shared-footer-columns">
         <div class="shared-footer-brand">
-          <a href="/" class="shared-footer-wordmark" aria-label="Vishwvantara home" translate="no">
-            <img src="/screens/emblem.png" alt="" width="86" height="86" loading="lazy">
+          <a href="/" class="shared-footer-wordmark" aria-label="Vishwvantara home">
+            <img src="/screens/emblem.png" alt="" width="108" height="108" loading="lazy">
             <span>Vishwvantara</span><small>Exports Pvt Ltd</small>
           </a>
-          <p translate="no" lang="en">Vishwvantara connects cultures through purity, ensuring every grain of rice, every drop of ghee, and every spice reflects India’s heritage and our farmers’ trust.</p>
           <div class="shared-footer-social">${socialLinks.map(([label, url, path]) =>
             `<a href="${url}" aria-label="${label}" target="_blank" rel="noopener noreferrer">${icon(path)}</a>`).join('')}</div>
         </div>
@@ -59,8 +58,9 @@ export function sharedFooter() {
           <a href="mailto:${email}">${emailIcon}<bdi>${email}</bdi></a>
         </div>`).join('')}
       </div>
+      <p class="shared-footer-statement">Vishwvantara connects cultures through purity, ensuring every grain of rice, every drop of ghee, and every spice reflects India’s heritage and our farmers’ trust.</p>
       <div class="shared-footer-base">
-        <p translate="no" lang="en">© 2026 Vishwvantara Exports - All Rights Reserved.</p>
+        <p>© 2026 Vishwvantara Exports - All Rights Reserved.</p>
         <a class="shared-footer-top" href="#">Back to top <span>${arrowIcon}</span></a>
       </div>
     </div>

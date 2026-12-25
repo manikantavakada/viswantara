@@ -9,7 +9,10 @@
   const choices = new Map(Array.from(picker.querySelectorAll('[data-language]'),
     button => [button.dataset.language, button]))
   const storageKey = 'vishwvantara-language'
-  const ignored = 'script, style, svg, template, noscript, textarea, pre, [translate="no"]'
+  const ignored = 'script, style, svg, template, noscript, time, [translate="no"]'
+  const ignoredText = ignored + ', textarea, pre, [contenteditable="true"]'
+  const literal = /^(?:[\p{N}\s\p{P}\p{S}]+|\d{1,2}:\d{2}\s*(?:am|pm)|[\w.+-]+@[\w.-]+\.[\w-]+|https?:\/\/\S+)$/iu
+  const protectedValues = /[\w.+-]+@[\w.-]+\.[\w-]+|https?:\/\/[^\s,;]+|\p{Nd}+(?:[.,:/-]\p{Nd}+)*/gu
   const attributes = ['placeholder', 'aria-label', 'alt', 'title']
   const originals = new WeakMap()
   const attributeRecords = new WeakMap()
@@ -29,14 +32,25 @@
 
   function translate(value, context = '') {
     let key = value.trim().replace(/\s+/g, ' ')
+    if (literal.test(key)) return value
+    const sourceValues = key.match(protectedValues)
     if (context && Object.hasOwn(dictionary, context + key)) key = context + key
     if (!Object.hasOwn(dictionary, key)) return value
-    return value.replace(/\S[\s\S]*\S|\S/, () => dictionary[key])
+    let translation = dictionary[key]
+    const translatedValues = sourceValues && translation.match(protectedValues)
+    if (sourceValues && translatedValues?.length === sourceValues.length &&
+        [...translatedValues].sort().join('\n') !== [...sourceValues].sort().join('\n')) {
+      let index = 0
+      translation = translation.replace(protectedValues, () => sourceValues[index++])
+    }
+    return value.replace(/\S[\s\S]*\S|\S/, () => translation)
   }
+
+  window.vishwvantaraTranslate = translate
 
   function translateText(node) {
     const element = node.parentElement
-    if (!element || element.closest(ignored)) return
+    if (!element || element.closest(ignoredText)) return
     const record = originals.get(node)
     const source = record?.rendered === node.data ? record.source : node.data
     if (!source.trim()) return
@@ -103,7 +117,7 @@
     status.textContent = ''
     try {
       if (code !== 'en' && !dictionaries.has(code)) {
-        const response = await fetch('/languages/' + code + '.json?v=1')
+        const response = await fetch('/languages/' + code + '.json?v=2')
         if (!response.ok) throw new Error('Translation unavailable')
         dictionaries.set(code, await response.json())
       }

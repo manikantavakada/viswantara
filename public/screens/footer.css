@@ -35,8 +35,8 @@ footer.shared-footer {
 .shared-footer a:is(:hover, :focus-visible) { color: #edcb83; }
 .shared-footer .shared-footer-brand { display: grid; justify-items: center; max-width: 252px; text-align: center; }
 .shared-footer .shared-footer-wordmark { display: grid; justify-items: center; }
-.shared-footer .shared-footer-wordmark img { display: block; border: 0; width: 86px; height: 86px; }
-.shared-footer .shared-footer-wordmark span { margin-top: 12px; font: 400 clamp(29px, 2.65vw, 38px)/1.15 Georgia, serif; }
+.shared-footer .shared-footer-wordmark img { display: block; border: 0; width: 108px; height: 108px; }
+.shared-footer .shared-footer-wordmark span { margin-top: 12px; font: 400 clamp(32px, 2.8vw, 42px)/1.15 Georgia, serif; }
 .shared-footer .shared-footer-wordmark small {
   margin-top: 4px;
   color: #edcb83;
@@ -45,13 +45,15 @@ footer.shared-footer {
   letter-spacing: .22em;
   text-transform: uppercase;
 }
-.shared-footer .shared-footer-brand p {
-  margin: 13px 0 16px;
+.shared-footer .shared-footer-statement {
+  max-width: 850px;
+  margin: clamp(24px, 3vw, 42px) auto 0;
   color: #bac9d6;
   font: inherit;
-  font-size: 13px;
+  text-align: center;
+  text-wrap: pretty;
 }
-.shared-footer .shared-footer-social { display: flex; gap: 12px; }
+.shared-footer .shared-footer-social { display: flex; gap: 12px; margin-top: 20px; }
 .shared-footer .shared-footer-social a,
 .shared-footer .shared-footer-top span {
   display: grid;
@@ -88,7 +90,7 @@ footer.shared-footer {
   justify-content: space-between;
   align-items: center;
   gap: 14px 24px;
-  margin-top: clamp(28px, 3.5vw, 48px);
+  margin-top: clamp(20px, 2.5vw, 34px);
   padding: 16px 0 20px;
   border-top: 1px solid #8496ae57;
   font-size: 13px;
@@ -111,8 +113,10 @@ footer.shared-footer {
 }
 .enquiry-wordmark .enquiry-wordmark-track span {
   flex: none;
+  min-width: 100vw;
   padding-right: .4em;
   font: 900 clamp(52px, 8.8vw, 150px)/1 "DM Sans", Arial, sans-serif;
+  text-align: center;
   text-transform: uppercase;
   white-space: nowrap;
 }

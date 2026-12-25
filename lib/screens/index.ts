@@ -8,10 +8,10 @@ import { consumerBrand, consumerBrandStylesheet } from './consumer-brand'
 function documentResponse(html: string, section: string, screen = section) {
   html = html.replace(/<body([^>]*)>/, '<body data-screen="' + screen + '"$1>')
     .replace('href="/screens/about.css"', 'href="/screens/about.css?v=company-type"')
-    .replace(/src="\/screens\/(about|products)\.js"/g, 'src="/screens/$1.js?v=shared-navigation"')
+    .replace(/src="\/screens\/(about|products)\.js"/g, 'src="/screens/$1.js?v=complete-locales"')
     .replace(/<header[\s\S]*?<\/header>/, navigation(section))
     .replace('</head>', '<link rel="stylesheet" href="/screens/navigation.css?v=language-menu-2"><link rel="stylesheet" href="/screens/typography.css?v=heading-weight">' + footerStylesheet + '</head>')
-    .replace('</body>', () => sharedFooter() + '<script src="/screens/navigation.js?v=languages"></script><script src="/screens/language.js?v=language-menu" defer></script></body>')
+    .replace('</body>', () => sharedFooter() + '<script src="/screens/navigation.js?v=languages"></script><script src="/screens/language.js?v=complete-locales" defer></script></body>')
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
 }
 
@@ -24,9 +24,9 @@ export async function productScreen(view: 'products' | 'rice' | 'chilli' | 'ghee
   // Select the initial view before first paint. Keep all four for catalogue printing.
   const html = template.replace('</head>', consumerBrandStylesheet + '</head>')
     .replace('<!-- consumer brand -->', () => consumerBrand)
-    .replace(/<section class="view" id="(\w+)"/g, (_, id) =>
-    `<section class="view" id="${id}" ${id === view ? 'data-default' : 'hidden'}`
-  )
+    .replace(/(<section class="view" id="(\w+)"[^>]*)>/g, (_, opening, id) =>
+      `${opening} ${id === view ? 'data-default' : 'hidden'}><p class="catalogue-print-title">Vishwvantara Exports Private Limited</p>`
+    )
   return documentResponse(html, view === 'ghee' ? 'brand' : 'products', 'products')
 }
 
