@@ -216,6 +216,6 @@ export function PublicControls({marks}:{marks:string[][]}) {
     <div lang="en" dir="ltr" translate="no">
       <img src={decode(selected[0])} alt={decode(selected[1])}/><h3>{decode(selected[1])}</h3><p>{decode(selected[2])}</p>
     </div>
-    <a className="line" href="/contact?topic=documentation#write">Request documentation</a>
+    <a className="line" href="/contact?topic=documentation#write">Request Documentation →</a>
   </div>}</dialog>
 }
