@@ -29,7 +29,7 @@ const phoneIcon = icon('<path d="M3 3h5l2 6-3 2q2 4 6 6l2-3 6 2v5Q4 23 3 3Z"/>')
 const emailIcon = icon('<path d="M2 5h20v14H2ZM2 5l10 8 10-8"/>')
 const arrowIcon = icon('<path d="M12 20V4m-6 6 6-6 6 6"/>')
 
-export const footerStylesheetHref = '/screens/footer.css?v=full-width-wordmark'
+export const footerStylesheetHref = '/screens/footer.css?v=balanced-footer'
 export const footerStylesheet = `<link rel="stylesheet" href="${footerStylesheetHref}">`
 
 export const enquiryMarquee = `<div class="enquiry-wordmark" aria-hidden="true">
@@ -42,11 +42,9 @@ export function sharedFooter() {
       <div class="shared-footer-columns">
         <div class="shared-footer-brand">
           <a href="/" class="shared-footer-wordmark" aria-label="Vishwvantara home">
-            <img src="/screens/emblem.png" alt="" width="108" height="108" loading="lazy">
+            <img src="/screens/emblem.png" alt="" width="112" height="112" loading="lazy">
             <span>Vishwvantara</span><small>Exports Pvt Ltd</small>
           </a>
-          <div class="shared-footer-social">${socialLinks.map(([label, url, path]) =>
-            `<a href="${url}" aria-label="${label}" target="_blank" rel="noopener noreferrer">${icon(path)}</a>`).join('')}</div>
         </div>
         <nav class="shared-footer-links" aria-label="Quick Links">
           <h2>Quick Links</h2>
@@ -60,6 +58,8 @@ export function sharedFooter() {
         </div>`).join('')}
       </div>
       <p class="shared-footer-statement">Vishwvantara connects cultures through purity, ensuring every grain of rice, every drop of ghee, and every spice reflects India’s heritage and our farmers’ trust.</p>
+      <div class="shared-footer-social">${socialLinks.map(([label, url, path]) =>
+        `<a href="${url}" aria-label="${label}" target="_blank" rel="noopener noreferrer">${icon(path)}</a>`).join('')}</div>
       <div class="shared-footer-base">
         <p>© 2026 Vishwvantara Exports - All Rights Reserved.</p>
         <a class="shared-footer-top" href="#">Back to top <span>${arrowIcon}</span></a>
