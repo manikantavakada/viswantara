@@ -7,7 +7,7 @@ import { consumerBrand, consumerBrandStylesheet } from './consumer-brand'
 // Keep the supplied documents isolated from the site's global typography and layout.
 function documentResponse(html: string, section: string, screen = section) {
   html = html.replace(/<body([^>]*)>/, '<body data-screen="' + screen + '"$1>')
-    .replace('href="/screens/about.css"', 'href="/screens/about.css?v=company-type"')
+    .replace('href="/screens/about.css"', 'href="/screens/about.css?v=company-leadership"')
     .replace(/src="\/screens\/(about|products)\.js"/g, 'src="/screens/$1.js?v=complete-locales"')
     .replace(/<header[\s\S]*?<\/header>/, navigation(section))
     .replace('</head>', '<link rel="stylesheet" href="/screens/navigation.css?v=language-menu-2"><link rel="stylesheet" href="/screens/typography.css?v=heading-weight">' + footerStylesheet + '</head>')
@@ -42,5 +42,6 @@ export async function enquiryScreen(screen: 'contact' | 'vishvanta', result = ''
   if (screen === 'contact' && Object.hasOwn(enquiryResults, result)) {
     html = html.replace('<!-- enquiry-result -->', '<p role="status" class="enquiry-result">' + enquiryResults[result] + '</p>')
   }
-  return documentResponse(html.replace('</main>', () => '</main>' + enquiryMarquee), screen === 'vishvanta' ? 'brand' : 'contact', screen)
+  const body = screen === 'contact' ? html.replace('</main>', () => '</main>' + enquiryMarquee) : html
+  return documentResponse(body, screen === 'vishvanta' ? 'brand' : 'contact', screen)
 }
