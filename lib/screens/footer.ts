@@ -29,7 +29,8 @@ const phoneIcon = icon('<path d="M3 3h5l2 6-3 2q2 4 6 6l2-3 6 2v5Q4 23 3 3Z"/>')
 const emailIcon = icon('<path d="M2 5h20v14H2ZM2 5l10 8 10-8"/>')
 const arrowIcon = icon('<path d="M12 20V4m-6 6 6-6 6 6"/>')
 
-export const footerStylesheet = '<link rel="stylesheet" href="/screens/footer.css?v=centered-statement">'
+export const footerStylesheetHref = '/screens/footer.css?v=full-width-wordmark'
+export const footerStylesheet = `<link rel="stylesheet" href="${footerStylesheetHref}">`
 
 export const enquiryMarquee = `<div class="enquiry-wordmark" aria-hidden="true">
   <div class="enquiry-wordmark-track"><span>Vishwvantara Exports</span><span>Vishwvantara Exports</span></div>

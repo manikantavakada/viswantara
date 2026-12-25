@@ -140,15 +140,15 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
    { name: 'Halal', match: /halal/i, image: 'halal-mark.svg' },
  ]
  const documentation = '/contact?topic=documentation#write'
- const certifications = page === 'home' ? `<section id="certifications" aria-labelledby="certifications-title" lang="en" dir="ltr" translate="no">
+ const certifications = page === 'home' ? `<section id="certifications" aria-labelledby="certifications-title">
    <h2 id="certifications-title">Certifications</h2>
    <p>Committed to quality, food safety and regulatory compliance.</p>
    <div class="certificate-cards" id="certificate-slides" role="group" aria-label="Certificate cards" tabindex="0">
      ${certificationTopics.map(({ name, match, image }) => {
        const index = marks.findIndex(([, title]) => match.test(title))
        return index >= 0
-         ? `<button type="button" data-mark="${index}">${picture(marks[index][0], '', 256, true)}<span>${name}</span><small>View details</small></button>`
-         : `<a href="${documentation}"><img src="/images/certificates/${image}" width="68" height="68" alt="" loading="lazy"><span>${name}</span><small>Ask about documentation</small></a>`
+         ? `<button type="button" data-mark="${index}" lang="en" dir="ltr" translate="no">${picture(marks[index][0], '', 256, true)}<span>${name}</span><small>View details</small></button>`
+         : `<a href="${documentation}" lang="en" dir="ltr" translate="no"><img src="/images/certificates/${image}" width="68" height="68" alt="" loading="lazy"><span>${name}</span><small>Ask about documentation</small></a>`
      }).join('')}
    </div>
    <p>All relevant certificates and supporting documents are available to buyers and business partners upon request.</p>

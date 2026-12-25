@@ -103,8 +103,13 @@ footer.shared-footer {
   overflow: hidden;
   direction: ltr;
   padding-block: clamp(10px, 1.4vw, 22px);
-  background: #fff;
-  color: #ececec;
+  background: transparent;
+  color: #10294a15;
+}
+.client-home-frame { container-type: inline-size; }
+.client-home-frame .enquiry-wordmark {
+  width: 100cqw;
+  margin-inline: calc(50% - 50cqw);
 }
 .enquiry-wordmark .enquiry-wordmark-track {
   display: flex;
