@@ -1106,21 +1106,22 @@ dialog h3 {
 }
 
 .story.heritage {
-  background: #fff;
-  box-shadow: 0 0 0 100vmax #fff;
-  clip-path: inset(0 -100vmax);
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
 }
 .story.heritage .heritage-image {
-  background: #fff;
+  background: transparent;
+  mix-blend-mode: multiply;
   border-radius: 0;
   width: 100%;
   height: auto;
-  max-width: 540px;
+  max-width: 500px;
   justify-self: center;
 }
 @media (max-width: 800px) {
   .story.heritage .heritage-image {
-    max-width: 400px;
+    max-width: 380px;
   }
   .story.heritage {
     row-gap: 14px;
@@ -1137,7 +1138,7 @@ dialog h3 {
     radial-gradient(ellipse 46% 62% at 18% 36%, rgba(255, 253, 248, 0.96), transparent 70%),
     linear-gradient(122deg, #fcf8ee 0%, #f6ead0 52%, #edd9b0 100%);
   border-top: 1px solid #ebdec0;
-  border-bottom: 1px solid #dec38c;
+  border-bottom: 1px solid #e5d2a7;
 }
 .hero-canvas {
   position: absolute;

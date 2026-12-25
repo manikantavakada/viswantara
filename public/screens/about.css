@@ -1241,12 +1241,17 @@ body {
   }
 }
 
-/* Seamless galaxy artwork in Who We Are: no framed rectangle */
+/* Seamless galaxy artwork in Who We Are: enlarged and free of white borders */
+.about {
+  overflow: hidden;
+}
 .about .photo.rice.galaxy-art {
   display: block;
-  width: 100%;
+  width: 116%;
+  max-width: none;
+  margin-left: -8%;
   height: auto;
-  max-height: 365px;
+  max-height: none;
   object-fit: contain;
   object-position: center;
   background: transparent;
@@ -1256,13 +1261,20 @@ body {
   mix-blend-mode: multiply;
 }
 .about .split {
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+  gap: 32px;
   align-items: center;
 }
 @media (max-width: 760px) {
+  .about .split {
+    grid-template-columns: 1fr;
+  }
   .about .photo.rice.galaxy-art {
     height: auto;
     max-height: none;
-    width: 100%;
+    width: 114%;
+    max-width: none;
+    margin-inline: -7%;
     object-fit: contain;
   }
 }
@@ -1380,6 +1392,18 @@ body {
   padding-top: 17px;
   padding-bottom: 20px;
 }
+.company-leadership .container {
+  display: grid;
+  gap: 12px;
+  padding: 28px 32px;
+  border: 1px solid #e5d9bf;
+  border-top: 2px solid #c5a15a;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fffdf8 0%, #f8f1e0 100%);
+}
+.company-leadership h3 { margin-top: 10px; }
+.company-leadership p { max-width: 78ch; }
+.company-leadership strong { color: #105732; }
 .copy p {
   margin-top: 11px;
 }
