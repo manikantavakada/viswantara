@@ -1220,15 +1220,15 @@ dialog h3 {
 .hero .lineup {
   position: relative;
   margin: 0;
-  padding: 4% 2% 2%;
+  padding: 4% 7% 2% 0;
   filter: none;
 }
 .hero .lineup::before {
   content: "";
   position: absolute;
   bottom: 3%;
-  left: 6%;
-  width: 88%;
+  left: 3%;
+  width: 86%;
   height: 11%;
   background: radial-gradient(ellipse at center, rgba(102, 71, 31, 0.34), rgba(102, 71, 31, 0) 72%);
   filter: blur(8px);
