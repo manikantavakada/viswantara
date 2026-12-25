@@ -140,7 +140,7 @@ export function renderPublic(data: Awaited<ReturnType<typeof siteContent>>, page
    { name: 'Halal', match: /halal/i, image: 'halal-mark.svg' },
  ]
  const documentation = '/contact?topic=documentation#write'
- const certifications = page === 'home' ? `<section id="certifications" aria-labelledby="certifications-title">
+ const certifications = page === 'home' ? `<section id="certifications" aria-labelledby="certifications-title" lang="en" dir="ltr" translate="no">
    <h2 id="certifications-title">Certifications</h2>
    <p>Committed to quality, food safety and regulatory compliance.</p>
    <div class="certificate-cards" id="certificate-slides" role="group" aria-label="Certificate cards" tabindex="0">

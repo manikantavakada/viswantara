@@ -183,12 +183,12 @@ svg {
 .hero img {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 62%;
+  width: 58%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 52%;
+  object-position: 46% 52%;
   z-index: -2;
-  mask-image: linear-gradient(to right, transparent, #000 28%);
+  mask-image: linear-gradient(to right, transparent, #000 16%);
 }
 .hero .wrap {
   min-height: clamp(440px, 34vw, 560px);
@@ -467,8 +467,7 @@ footer .legal {
     width: 46%;
   }
   .hero img {
-    width: 59%;
-    mask-image: linear-gradient(to right, transparent, #000 27%);
+    width: 55%;
   }
   .actions {
     gap: 14px;
@@ -498,7 +497,7 @@ footer .legal {
     width: 100%;
     height: auto;
     aspect-ratio: 2/1;
-    mask-image: linear-gradient(transparent, #000 24%);
+    mask-image: linear-gradient(transparent, #000 15%);
     object-position: center 57%;
     margin-top: -12px;
   }

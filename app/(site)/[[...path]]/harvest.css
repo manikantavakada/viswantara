@@ -274,12 +274,13 @@ header.site-head .quote:hover,.storefront .button:hover{background:#ba3823;color
 @media (min-width: 761px) {
   .storefront .harvest {
     align-items: start;
+    column-gap: clamp(18px, 1.5vw, 28px);
     padding-top: clamp(32px, 2.5vw, 46px);
     padding-bottom: clamp(32px, 3.5vw, 60px);
   }
   .storefront .harvest .album {
     width: min(92%, 625px);
-    justify-self: center;
+    justify-self: start;
     gap: clamp(18px, 2vw, 34px);
   }
   .storefront .harvest .sun-art { top: -7%; }

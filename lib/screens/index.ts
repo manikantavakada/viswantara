@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { navigation } from './navigation'
+import { enquiryMarquee, footerStylesheet, sharedFooter } from './footer'
+import { consumerBrand, consumerBrandStylesheet } from './consumer-brand'
 
 // Keep the supplied documents isolated from the site's global typography and layout.
 function documentResponse(html: string, section: string, screen = section) {
@@ -8,8 +10,8 @@ function documentResponse(html: string, section: string, screen = section) {
     .replace('href="/screens/about.css"', 'href="/screens/about.css?v=company-type"')
     .replace(/src="\/screens\/(about|products)\.js"/g, 'src="/screens/$1.js?v=shared-navigation"')
     .replace(/<header[\s\S]*?<\/header>/, navigation(section))
-    .replace('</head>', '<link rel="stylesheet" href="/screens/navigation.css?v=language-menu-2"><link rel="stylesheet" href="/screens/typography.css?v=heading-weight"></head>')
-    .replace('</body>', '<script src="/screens/navigation.js?v=languages"></script><script src="/screens/language.js?v=language-menu" defer></script></body>')
+    .replace('</head>', '<link rel="stylesheet" href="/screens/navigation.css?v=language-menu-2"><link rel="stylesheet" href="/screens/typography.css?v=heading-weight">' + footerStylesheet + '</head>')
+    .replace('</body>', () => sharedFooter() + '<script src="/screens/navigation.js?v=languages"></script><script src="/screens/language.js?v=language-menu" defer></script></body>')
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
 }
 
@@ -20,7 +22,9 @@ export async function aboutScreen() {
 export async function productScreen(view: 'products' | 'rice' | 'chilli' | 'ghee') {
   const template = await readFile(path.join(process.cwd(), 'lib/screens/products.html'), 'utf8')
   // Select the initial view before first paint. Keep all four for catalogue printing.
-  const html = template.replace(/<section class="view" id="(\w+)"/g, (_, id) =>
+  const html = template.replace('</head>', consumerBrandStylesheet + '</head>')
+    .replace('<!-- consumer brand -->', () => consumerBrand)
+    .replace(/<section class="view" id="(\w+)"/g, (_, id) =>
     `<section class="view" id="${id}" ${id === view ? 'data-default' : 'hidden'}`
   )
   return documentResponse(html, view === 'ghee' ? 'brand' : 'products', 'products')
@@ -38,5 +42,5 @@ export async function enquiryScreen(screen: 'contact' | 'vishvanta', result = ''
   if (screen === 'contact' && Object.hasOwn(enquiryResults, result)) {
     html = html.replace('<!-- enquiry-result -->', '<p role="status" class="enquiry-result">' + enquiryResults[result] + '</p>')
   }
-  return documentResponse(html, screen === 'vishvanta' ? 'brand' : 'contact', screen)
+  return documentResponse(html.replace('</main>', () => '</main>' + enquiryMarquee), screen === 'vishvanta' ? 'brand' : 'contact', screen)
 }

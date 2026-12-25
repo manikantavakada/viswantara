@@ -273,19 +273,6 @@ h2 {
   fill: none;
   stroke-width: 1.4;
 }
-.brandbox {
-  background: linear-gradient(115deg, #fff5e2, #fffdf9);
-  border-radius: 22px;
-  padding: 22px 6%;
-  margin-bottom: 35px;
-}
-.brandbox img {
-  width: 48%;
-  mix-blend-mode: multiply;
-}
-.brandbox h2 {
-  font-size: clamp(44px, 5.8vw, 76px);
-}
 .tag {
   font: italic 28px Georgia;
   color: var(--green);
@@ -299,6 +286,11 @@ h2 {
 }
 .spec .art {
   mix-blend-mode: multiply;
+}
+.spec .chilli-spec-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 dl {
   margin: 0;
@@ -345,18 +337,14 @@ dd {
   background: none;
   color: white;
 }
-footer {
+.catalogue-actions {
   text-align: center;
   padding: 16px;
   font-size: 13px;
 }
-footer a,
-footer button {
+.catalogue-actions button {
   text-decoration: underline;
   margin: 5px 8px;
-}
-footer p {
-  margin: 10px 0;
 }
 dialog {
   border: 1px solid var(--line);
@@ -544,15 +532,7 @@ output {
   .duo svg {
     width: 40px;
   }
-  .brandbox {
-    flex-direction: column;
-    text-align: center;
-  }
-  .brandbox img {
-    width: 100%;
-    max-width: 400px;
-  }
-  .spec .art {
+  .spec :is(.art, .chilli-spec-illustration) {
     display: none;
   }
   .spec {
@@ -667,7 +647,7 @@ output {
   .spec {
     grid-template-columns: 22% 1fr;
   }
-  .spec .art {
+  .spec :is(.art, .chilli-spec-illustration) {
     display: block;
   }
   .cards,
@@ -681,12 +661,6 @@ output {
   .three h3,
   .duo h3 {
     font-size: 20px;
-  }
-  .brandbox {
-    flex-direction: row;
-  }
-  .brandbox img {
-    width: 40%;
   }
   .duo {
     margin: 14px 0;
